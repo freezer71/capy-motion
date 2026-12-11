@@ -1,0 +1,4076 @@
+{
+ "_about": "Part 2 of 'Abstract Motion graphics' (I-Cheng Lee, CC BY 3.0): frames f264 -> f600. Read with the opening's blueprint (demo/blueprint.json), whose conventions hold unchanged: screen space, frame numbers of the whole film, background radial gradient centred (640,365), the two inks, the shading rule (multiply by the background falloff), motion blur shutter 180. Levels: M measured (script in notes/scripts/ or vre tool), O observed, I interpreted. Angles: 0 deg = pointing right, increasing clockwise (screen y down).",
+ "concept": "Middle of the film: a chain of radial figures, each born from a single small tick that flies from one figure to the next and changes ink in flight: target collapses -> tick ring explodes and implodes (palindrome) -> concentric rings -> magenta pie and arc -> blue starburst -> blue disc in a dashed orbit -> disc split blue/magenta whose rays sweep the screen -> network of dark lines with magenta dots -> dots flood the screen magenta -> a tunnel of dark diamond outlines -> the magenta field shrinks into a diamond on the light background.",
+ "tokens": {
+  "_levels": "colours M at rest; every colour is darkened by the opening's shading rule (effects.shading of demo/blueprint.json) unless said",
+  "blue": "#0668b1 (opening); M here: f400 disc centre #0466ad, f350 not used",
+  "magenta": "#e21977 (opening); M here: f350 pie disc centre #e31977, f540 full screen centre #e31977",
+  "line_ink": "#1c1e20 near-black neutral (M f528: darkest line pixels #021217..#1c1e20, d~300); lines are thin (FWHM 2.5-8 px incl. blur) and many are lighter grey = thinner or translucent",
+  "diamond_outline_in_magenta_field": "the magenta field multiplied by ~0.79 (M f561: stroke #b01761 between #e01b76 and #df1e78); soft band FWHM 13-55 px",
+  "tick": "rectangle 40 x 10 in the ring (M f283); the travelling tick measures 36 x 12-13 (M f326-f329, f296)"
+ },
+ "fonts": {},
+ "scenes": [
+  {
+   "id": "target_leaves",
+   "from": 264,
+   "to": 271,
+   "space": "screen",
+   "camera": "no camera: the background is identical to f330 within 0.07 grey levels (M); vre motion's 'zoom out x0.953 f265-f270' is the target collapsing",
+   "keyframes": [
+    265,
+    269
+   ]
+  },
+  {
+   "id": "tick_ring",
+   "from": 272,
+   "to": 300,
+   "space": "screen",
+   "camera": "no camera (background diff vs f330 0.06)",
+   "keyframes": [
+    276,
+    283
+   ]
+  },
+  {
+   "id": "rings",
+   "from": 301,
+   "to": 334,
+   "space": "screen",
+   "camera": "no camera; the zooms of vre motion f306-f333 are the rings expanding and shrinking",
+   "keyframes": [
+    305,
+    313,
+    322
+   ]
+  },
+  {
+   "id": "pie",
+   "from": 326,
+   "to": 373,
+   "space": "screen",
+   "camera": "no camera",
+   "keyframes": [
+    335,
+    350,
+    362
+   ]
+  },
+  {
+   "id": "starburst",
+   "from": 363,
+   "to": 385,
+   "space": "screen",
+   "camera": "no camera; vre motion's 'zoom in x1.718 f366-f370' and 'rotation +3.6 f370-f386' are the rays scaling and rotating",
+   "keyframes": [
+    368,
+    380
+   ]
+  },
+  {
+   "id": "orbit",
+   "from": 382,
+   "to": 413,
+   "space": "screen",
+   "camera": "no camera",
+   "keyframes": [
+    390,
+    404,
+    410
+   ]
+  },
+  {
+   "id": "split_disc_rays",
+   "from": 414,
+   "to": 474,
+   "space": "screen",
+   "camera": "no camera; vre motion's 'rotation +43.8 f430-f462' is the ray fan rotating",
+   "keyframes": [
+    419,
+    424,
+    440,
+    456
+   ]
+  },
+  {
+   "id": "network",
+   "from": 472,
+   "to": 531,
+   "space": "screen",
+   "camera": "no camera (background diff vs f330 <= 0.43 on free pixels)",
+   "keyframes": [
+    490,
+    528
+   ]
+  },
+  {
+   "id": "flood",
+   "from": 531,
+   "to": 537,
+   "space": "screen",
+   "camera": "no camera; the 'hard cut f533-f534' of vre shots is the dots exploding in one frame (no cut)",
+   "keyframes": [
+    533,
+    535
+   ]
+  },
+  {
+   "id": "magenta_tunnel",
+   "from": 537,
+   "to": 589,
+   "space": "screen",
+   "camera": "no camera; vre motion's zooms f557-f595 are the diamond outlines shrinking",
+   "keyframes": [
+    545,
+    561,
+    575
+   ]
+  },
+  {
+   "id": "diamond",
+   "from": 588,
+   "to": 600,
+   "space": "screen",
+   "camera": "no camera",
+   "keyframes": [
+    593,
+    597,
+    600
+   ]
+  }
+ ],
+ "components": {
+  "target_leaves": {
+   "target": {
+    "center": [
+     309,
+     381
+    ],
+    "diameter": 259,
+    "note": "two-ring target of the opening (outer ring 92.5-128.5, inner disc 52.5 with hole 28.5)"
+   }
+  },
+  "tick_ring": {
+   "ring": {
+    "center": [
+     968.6,
+     208.0
+    ],
+    "diameter": 274,
+    "ticks": 24,
+    "tick_angles_deg": "0,15,...,345 (one on each axis)",
+    "tick": "radial rectangle r 97 -> 137 (length 40), width 10",
+    "present": [
+     [
+      281,
+      284
+     ]
+    ]
+   }
+  },
+  "rings": {
+   "ring_set": {
+    "center": [
+     298,
+     561
+    ],
+    "diameter": 310,
+    "note": "max extent f309 (outer ring 143-156)"
+   }
+  },
+  "pie": {
+   "disc": {
+    "center": [
+     640,
+     363
+    ],
+    "diameter": 178,
+    "present": [
+     [
+      345,
+      356
+     ]
+    ]
+   },
+   "ring": {
+    "center": [
+     640,
+     363
+    ],
+    "diameter": 248,
+    "stroke": 15,
+    "inner_radius": 109,
+    "present": [
+     [
+      345,
+      356
+     ]
+    ]
+   },
+   "tick_landing": {
+    "point": [
+     641.3,
+     355.3
+    ],
+    "present": [
+     [
+      326,
+      329
+     ]
+    ]
+   }
+  },
+  "starburst": {
+   "rays": {
+    "center": [
+     639,
+     359.5
+    ],
+    "diameter": 624,
+    "count": 15,
+    "ray": "circular sector 12 deg wide, r 110 -> 312 (settled f380)",
+    "present": [
+     [
+      380,
+      382
+     ]
+    ]
+   }
+  },
+  "orbit": {
+   "disc": {
+    "center": [
+     640,
+     362
+    ],
+    "diameter": 252,
+    "present": [
+     [
+      397,
+      405
+     ]
+    ]
+   },
+   "dashes": {
+    "center": [
+     639,
+     359.5
+    ],
+    "diameter": 624,
+    "count": 15,
+    "dash": "arc 12 deg x r 294-312",
+    "present": [
+     [
+      391,
+      407
+     ]
+    ]
+   }
+  },
+  "split_disc_rays": {
+   "disc": {
+    "center": [
+     640,
+     362
+    ],
+    "diameter": 250,
+    "construction": "disc r 85 | white 85-89 | ring 89-98.5 | white 98.5-103 | ring 103-110.5 | white 110.5-115.5 | ring 115.5-125 (M f412, mean of 4 directions)",
+    "present": [
+     [
+      412,
+      474
+     ]
+    ]
+   },
+   "rays": {
+    "center": [
+     640,
+     362
+    ],
+    "count": 26,
+    "ray": "circular sector 4.3 deg wide from r 125",
+    "present": [
+     [
+      437,
+      469
+     ]
+    ]
+   }
+  },
+  "network": {
+   "disc": {
+    "center": [
+     640,
+     362
+    ],
+    "diameter": 250,
+    "note": "same 3-ring disc, all blue"
+   },
+   "dots": {
+    "points": [
+     [
+      1091.7,
+      424.9
+     ],
+     [
+      897.1,
+      463.5
+     ],
+     [
+      953.1,
+      658.3
+     ],
+     [
+      811.6,
+      619.5
+     ],
+     [
+      703.9,
+      602.2
+     ],
+     [
+      425.1,
+      666.2
+     ],
+     [
+      58.5,
+      552.9
+     ],
+     [
+      150.6,
+      435.4
+     ],
+     [
+      145.1,
+      230.2
+     ],
+     [
+      262.4,
+      102.2
+     ],
+     [
+      485.1,
+      127.3
+     ],
+     [
+      790.4,
+      26.2
+     ],
+     [
+      831.9,
+      154.4
+     ],
+     [
+      1157.0,
+      175.6
+     ],
+     [
+      1081.2,
+      256.8
+     ]
+    ],
+    "diameter": 48,
+    "count": 15
+   }
+  },
+  "diamond": {
+   "diamond_f600": {
+    "center": [
+     639.5,
+     359.5
+    ],
+    "size": [
+     283,
+     283
+    ],
+    "shape": "diamond, tips at +-141.5 (|dx|+|dy| <= 141.5)",
+    "hole": "diamond hole r ~55 at f600, soft edge, opening fast (r ~7 f599, ~110 f601)"
+   }
+  }
+ },
+ "mechanics": [
+  {
+   "id": "target_collapse",
+   "name": "The target collapses",
+   "scene": "target_leaves",
+   "from": 264,
+   "to": 272,
+   "principle": "inner hole closes, inner disc shrinks to a dot, outer ring thickens inward into a full disc (overshoot 131) which collapses to nothing with heavy blur",
+   "series": [
+    {
+     "title": "radii about (309,381), M radial.py (mean of 4 directions)",
+     "columns": [
+      "image",
+      "inner disc in",
+      "inner disc out",
+      "ring in",
+      "ring out"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       264,
+       15,
+       53,
+       90.5,
+       129.5
+      ],
+      [
+       265,
+       0,
+       58,
+       86.5,
+       129.5
+      ],
+      [
+       266,
+       0,
+       46,
+       86.5,
+       129.5
+      ],
+      [
+       267,
+       0,
+       6,
+       94.5,
+       128
+      ],
+      [
+       268,
+       0,
+       0,
+       46,
+       124
+      ],
+      [
+       269,
+       0,
+       0,
+       0,
+       131
+      ],
+      [
+       270,
+       0,
+       0,
+       0,
+       126
+      ],
+      [
+       271,
+       0,
+       0,
+       0,
+       45
+      ],
+      [
+       272,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tick_dart",
+   "name": "The travelling tick",
+   "scene": "tick_ring",
+   "from": 267,
+   "to": 329,
+   "principle": "a single tick (36 x 12) carries the action from figure to figure in a straight line, with motion blur and a colour cross-fade from the ink it leaves to the ink it reaches; it is oriented along its travel",
+   "tables": [
+    {
+     "title": "flights (M blob extents, O colours)",
+     "columns": [
+      "from",
+      "to",
+      "start point",
+      "end point",
+      "colour",
+      "extents per frame (x range)"
+     ],
+     "rows": [
+      [
+       267,
+       272,
+       "(309,381) target edge",
+       "(968.6,208) ring centre",
+       "blue -> magenta",
+       "f268 437-599 · f269 686-857 · f270 864-973 · f271 936-1019"
+      ],
+      [
+       295,
+       301,
+       "(968.6,208)",
+       "(298,561) rings centre",
+       "magenta -> blue",
+       "f295 944-1023 · f296 946-1001 · f297 896-977 · f298 694-831 · f299 440-611 · f300 314-415"
+      ],
+      [
+       321,
+       326,
+       "(298,561)",
+       "(641.3,355.3), held f326-f329, orientation -31 deg",
+       "blue -> magenta",
+       "f323 ~330-447 · f324 338-601 · f325 568-655"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tick_ring",
+   "name": "Ring of 24 ticks",
+   "scene": "tick_ring",
+   "from": 272,
+   "to": 294,
+   "principle": "the ticks shoot radially from the centre to their slots in a scattered order; the collapse is the exact time reverse (frame f(566-n) == frame n, M mean diff <= 0.15)",
+   "counts": {
+    "ticks": 24,
+    "pitch_deg": 15,
+    "first arrival": 273,
+    "last arrival": 281,
+    "held": "f281-f284"
+   },
+   "tables": [
+    {
+     "title": "arrival frame of each tick (>= 90% of its slot), departure = 566 - arrival",
+     "columns": [
+      "angle",
+      "arrival",
+      "departure"
+     ],
+     "rows": [
+      [
+       0,
+       274,
+       292
+      ],
+      [
+       15,
+       274,
+       292
+      ],
+      [
+       30,
+       277,
+       289
+      ],
+      [
+       45,
+       275,
+       291
+      ],
+      [
+       60,
+       277,
+       289
+      ],
+      [
+       75,
+       275,
+       291
+      ],
+      [
+       90,
+       279,
+       287
+      ],
+      [
+       105,
+       274,
+       292
+      ],
+      [
+       120,
+       275,
+       291
+      ],
+      [
+       135,
+       275,
+       291
+      ],
+      [
+       150,
+       278,
+       288
+      ],
+      [
+       165,
+       277,
+       289
+      ],
+      [
+       180,
+       275,
+       291
+      ],
+      [
+       195,
+       277,
+       289
+      ],
+      [
+       210,
+       275,
+       291
+      ],
+      [
+       225,
+       277,
+       289
+      ],
+      [
+       240,
+       275,
+       291
+      ],
+      [
+       255,
+       279,
+       287
+      ],
+      [
+       270,
+       276,
+       290
+      ],
+      [
+       285,
+       277,
+       289
+      ],
+      [
+       300,
+       281,
+       285
+      ],
+      [
+       315,
+       279,
+       287
+      ],
+      [
+       330,
+       274,
+       292
+      ],
+      [
+       345,
+       273,
+       293
+      ]
+     ],
+     "source": "notes/data/ticks_B.txt"
+    }
+   ]
+  },
+  {
+   "id": "rings",
+   "name": "Concentric blue rings",
+   "scene": "rings",
+   "from": 301,
+   "to": 334,
+   "principle": "rings are emitted from the centre one after another, expand decelerating, are pale (translucent) while small and fast and darken to solid; the stack then contracts and fades. Table = measured angular-mean profile: each row a ring present at that frame (opacity ~ blueness/125)",
+   "series": [
+    {
+     "title": "rings per frame about (298,561), M rings.py",
+     "columns": [
+      "image",
+      "r_in",
+      "r_out",
+      "blueness",
+      "opacity",
+      "kind"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       301,
+       0,
+       23,
+       77,
+       0.62,
+       "tick at centre"
+      ],
+      [
+       302,
+       0,
+       21,
+       118,
+       0.94,
+       "tick at centre"
+      ],
+      [
+       302,
+       37,
+       50,
+       17,
+       0.14,
+       "pale"
+      ],
+      [
+       303,
+       0,
+       20,
+       124,
+       0.99,
+       "tick at centre"
+      ],
+      [
+       303,
+       71,
+       90,
+       32,
+       0.26,
+       "pale"
+      ],
+      [
+       304,
+       0,
+       30,
+       116,
+       0.93,
+       "tick at centre"
+      ],
+      [
+       304,
+       104,
+       122,
+       64,
+       0.51,
+       "pale"
+      ],
+      [
+       305,
+       0,
+       21,
+       118,
+       0.94,
+       "tick at centre"
+      ],
+      [
+       305,
+       47,
+       62,
+       24,
+       0.19,
+       "pale"
+      ],
+      [
+       305,
+       126,
+       141,
+       111,
+       0.89,
+       "solid"
+      ],
+      [
+       306,
+       2,
+       19,
+       34,
+       0.27,
+       "pale"
+      ],
+      [
+       306,
+       79,
+       96,
+       43,
+       0.34,
+       "pale"
+      ],
+      [
+       306,
+       136,
+       148,
+       126,
+       1.0,
+       "solid"
+      ],
+      [
+       307,
+       29,
+       38,
+       17,
+       0.14,
+       "pale"
+      ],
+      [
+       307,
+       104,
+       118,
+       88,
+       0.7,
+       "pale"
+      ],
+      [
+       307,
+       137,
+       150,
+       125,
+       1.0,
+       "solid"
+      ],
+      [
+       308,
+       54,
+       69,
+       29,
+       0.23,
+       "pale"
+      ],
+      [
+       308,
+       117,
+       129,
+       118,
+       0.94,
+       "solid"
+      ],
+      [
+       308,
+       141,
+       154,
+       126,
+       1.0,
+       "solid"
+      ],
+      [
+       309,
+       80,
+       94,
+       62,
+       0.5,
+       "pale"
+      ],
+      [
+       309,
+       121,
+       133,
+       123,
+       0.98,
+       "solid"
+      ],
+      [
+       309,
+       143,
+       156,
+       126,
+       1.0,
+       "solid"
+      ],
+      [
+       310,
+       34,
+       45,
+       22,
+       0.18,
+       "pale"
+      ],
+      [
+       310,
+       97,
+       108,
+       108,
+       0.86,
+       "solid"
+      ],
+      [
+       310,
+       123,
+       135,
+       124,
+       0.99,
+       "solid"
+      ],
+      [
+       310,
+       138,
+       152,
+       118,
+       0.94,
+       "solid"
+      ],
+      [
+       311,
+       57,
+       70,
+       43,
+       0.34,
+       "pale"
+      ],
+      [
+       311,
+       103,
+       114,
+       118,
+       0.94,
+       "solid"
+      ],
+      [
+       311,
+       127,
+       145,
+       123,
+       0.98,
+       "solid"
+      ],
+      [
+       312,
+       21,
+       25,
+       13,
+       0.1,
+       "pale"
+      ],
+      [
+       312,
+       76,
+       86,
+       82,
+       0.66,
+       "pale"
+      ],
+      [
+       312,
+       105,
+       115,
+       121,
+       0.97,
+       "solid"
+      ],
+      [
+       312,
+       126,
+       147,
+       122,
+       0.98,
+       "solid"
+      ],
+      [
+       313,
+       38,
+       48,
+       26,
+       0.21,
+       "pale"
+      ],
+      [
+       313,
+       85,
+       95,
+       109,
+       0.87,
+       "solid"
+      ],
+      [
+       313,
+       107,
+       130,
+       124,
+       0.99,
+       "solid"
+      ],
+      [
+       313,
+       139,
+       152,
+       94,
+       0.75,
+       "solid"
+      ],
+      [
+       314,
+       56,
+       66,
+       58,
+       0.46,
+       "pale"
+      ],
+      [
+       314,
+       88,
+       97,
+       120,
+       0.96,
+       "solid"
+      ],
+      [
+       314,
+       109,
+       129,
+       123,
+       0.98,
+       "solid"
+      ],
+      [
+       314,
+       147,
+       159,
+       47,
+       0.38,
+       "pale"
+      ],
+      [
+       315,
+       23,
+       30,
+       23,
+       0.18,
+       "pale"
+      ],
+      [
+       315,
+       68,
+       76,
+       92,
+       0.74,
+       "solid"
+      ],
+      [
+       315,
+       89,
+       99,
+       118,
+       0.94,
+       "solid"
+      ],
+      [
+       315,
+       105,
+       116,
+       112,
+       0.9,
+       "solid"
+      ],
+      [
+       315,
+       121,
+       132,
+       90,
+       0.72,
+       "solid"
+      ],
+      [
+       316,
+       39,
+       47,
+       42,
+       0.34,
+       "pale"
+      ],
+      [
+       316,
+       73,
+       81,
+       111,
+       0.89,
+       "solid"
+      ],
+      [
+       316,
+       92,
+       111,
+       124,
+       0.99,
+       "solid"
+      ],
+      [
+       316,
+       127,
+       137,
+       47,
+       0.38,
+       "pale"
+      ],
+      [
+       317,
+       0,
+       11,
+       124,
+       0.99,
+       "tick at centre"
+      ],
+      [
+       317,
+       51,
+       59,
+       71,
+       0.57,
+       "pale"
+      ],
+      [
+       317,
+       73,
+       82,
+       105,
+       0.84,
+       "solid"
+      ],
+      [
+       317,
+       92,
+       113,
+       117,
+       0.94,
+       "solid"
+      ],
+      [
+       317,
+       139,
+       141,
+       12,
+       0.1,
+       "pale"
+      ],
+      [
+       318,
+       0,
+       12,
+       128,
+       1.0,
+       "tick at centre"
+      ],
+      [
+       318,
+       24,
+       31,
+       25,
+       0.2,
+       "pale"
+      ],
+      [
+       318,
+       58,
+       64,
+       98,
+       0.78,
+       "solid"
+      ],
+      [
+       318,
+       76,
+       84,
+       113,
+       0.9,
+       "solid"
+      ],
+      [
+       318,
+       87,
+       96,
+       117,
+       0.94,
+       "solid"
+      ],
+      [
+       318,
+       106,
+       116,
+       92,
+       0.74,
+       "solid"
+      ],
+      [
+       319,
+       0,
+       15,
+       123,
+       0.98,
+       "tick at centre"
+      ],
+      [
+       319,
+       36,
+       42,
+       48,
+       0.38,
+       "pale"
+      ],
+      [
+       319,
+       59,
+       66,
+       96,
+       0.77,
+       "solid"
+      ],
+      [
+       319,
+       77,
+       95,
+       116,
+       0.93,
+       "solid"
+      ],
+      [
+       319,
+       112,
+       122,
+       44,
+       0.35,
+       "pale"
+      ],
+      [
+       320,
+       0,
+       23,
+       122,
+       0.98,
+       "tick at centre"
+      ],
+      [
+       320,
+       43,
+       49,
+       75,
+       0.6,
+       "pale"
+      ],
+      [
+       320,
+       60,
+       67,
+       94,
+       0.75,
+       "solid"
+      ],
+      [
+       320,
+       74,
+       82,
+       101,
+       0.81,
+       "solid"
+      ],
+      [
+       320,
+       88,
+       97,
+       106,
+       0.85,
+       "solid"
+      ],
+      [
+       321,
+       0,
+       29,
+       97,
+       0.78,
+       "tick at centre"
+      ],
+      [
+       321,
+       46,
+       52,
+       83,
+       0.66,
+       "pale"
+      ],
+      [
+       321,
+       62,
+       69,
+       99,
+       0.79,
+       "solid"
+      ],
+      [
+       321,
+       71,
+       79,
+       107,
+       0.86,
+       "solid"
+      ],
+      [
+       321,
+       92,
+       101,
+       68,
+       0.54,
+       "pale"
+      ],
+      [
+       322,
+       0,
+       15,
+       72,
+       0.58,
+       "tick at centre"
+      ],
+      [
+       322,
+       30,
+       36,
+       57,
+       0.46,
+       "pale"
+      ],
+      [
+       322,
+       46,
+       53,
+       86,
+       0.69,
+       "pale"
+      ],
+      [
+       322,
+       62,
+       69,
+       99,
+       0.79,
+       "solid"
+      ],
+      [
+       322,
+       72,
+       80,
+       106,
+       0.85,
+       "solid"
+      ],
+      [
+       322,
+       99,
+       105,
+       21,
+       0.17,
+       "pale"
+      ],
+      [
+       323,
+       14,
+       17,
+       21,
+       0.17,
+       "pale"
+      ],
+      [
+       323,
+       34,
+       40,
+       65,
+       0.52,
+       "pale"
+      ],
+      [
+       323,
+       48,
+       54,
+       91,
+       0.73,
+       "solid"
+      ],
+      [
+       323,
+       58,
+       65,
+       98,
+       0.78,
+       "solid"
+      ],
+      [
+       323,
+       75,
+       82,
+       81,
+       0.65,
+       "pale"
+      ],
+      [
+       324,
+       19,
+       24,
+       46,
+       0.37,
+       "pale"
+      ],
+      [
+       324,
+       35,
+       41,
+       77,
+       0.62,
+       "pale"
+      ],
+      [
+       324,
+       49,
+       55,
+       95,
+       0.76,
+       "solid"
+      ],
+      [
+       324,
+       58,
+       64,
+       101,
+       0.81,
+       "solid"
+      ],
+      [
+       324,
+       79,
+       86,
+       39,
+       0.31,
+       "pale"
+      ],
+      [
+       325,
+       23,
+       28,
+       51,
+       0.41,
+       "pale"
+      ],
+      [
+       325,
+       36,
+       41,
+       65,
+       0.52,
+       "pale"
+      ],
+      [
+       325,
+       47,
+       53,
+       85,
+       0.68,
+       "pale"
+      ],
+      [
+       325,
+       59,
+       66,
+       85,
+       0.68,
+       "pale"
+      ],
+      [
+       326,
+       25,
+       30,
+       50,
+       0.4,
+       "pale"
+      ],
+      [
+       326,
+       37,
+       42,
+       80,
+       0.64,
+       "pale"
+      ],
+      [
+       326,
+       45,
+       51,
+       92,
+       0.74,
+       "solid"
+      ],
+      [
+       326,
+       62,
+       68,
+       55,
+       0.44,
+       "pale"
+      ],
+      [
+       327,
+       25,
+       30,
+       52,
+       0.42,
+       "pale"
+      ],
+      [
+       327,
+       37,
+       42,
+       73,
+       0.58,
+       "pale"
+      ],
+      [
+       327,
+       46,
+       52,
+       78,
+       0.62,
+       "pale"
+      ],
+      [
+       327,
+       67,
+       71,
+       19,
+       0.15,
+       "pale"
+      ],
+      [
+       328,
+       26,
+       31,
+       51,
+       0.41,
+       "pale"
+      ],
+      [
+       328,
+       35,
+       40,
+       66,
+       0.53,
+       "pale"
+      ],
+      [
+       328,
+       47,
+       53,
+       64,
+       0.51,
+       "pale"
+      ],
+      [
+       329,
+       26,
+       31,
+       49,
+       0.39,
+       "pale"
+      ],
+      [
+       329,
+       35,
+       40,
+       68,
+       0.54,
+       "pale"
+      ],
+      [
+       329,
+       50,
+       55,
+       30,
+       0.24,
+       "pale"
+      ],
+      [
+       330,
+       25,
+       30,
+       53,
+       0.42,
+       "pale"
+      ],
+      [
+       330,
+       35,
+       41,
+       73,
+       0.58,
+       "pale"
+      ],
+      [
+       331,
+       24,
+       29,
+       51,
+       0.41,
+       "pale"
+      ],
+      [
+       331,
+       38,
+       42,
+       37,
+       0.3,
+       "pale"
+      ],
+      [
+       332,
+       25,
+       29,
+       52,
+       0.42,
+       "pale"
+      ],
+      [
+       333,
+       26,
+       30,
+       35,
+       0.28,
+       "pale"
+      ],
+      [
+       334,
+       28,
+       30,
+       15,
+       0.12,
+       "pale"
+      ]
+     ],
+     "source": "notes/data/rings_C.txt"
+    }
+   ]
+  },
+  {
+   "id": "pie",
+   "name": "Magenta pie and arc",
+   "scene": "pie",
+   "from": 330,
+   "to": 373,
+   "principle": "a pie grows and sweeps clockwise from -3 deg; a white gap arc sweeps behind it and splits it into a disc and a ring; held; then both are erased clockwise from 0 deg",
+   "series": [
+    {
+     "title": "build (M sectors.py, percentile radius)",
+     "columns": [
+      "image",
+      "pie end angle",
+      "pie radius",
+      "white gap end angle"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       330,
+       2,
+       67,
+       0
+      ],
+      [
+       331,
+       15,
+       86,
+       0
+      ],
+      [
+       332,
+       38,
+       102,
+       0
+      ],
+      [
+       333,
+       75,
+       115,
+       0
+      ],
+      [
+       334,
+       127,
+       123.5,
+       0
+      ],
+      [
+       335,
+       186,
+       128,
+       0
+      ],
+      [
+       336,
+       242,
+       132,
+       0
+      ],
+      [
+       337,
+       288,
+       133,
+       132
+      ],
+      [
+       338,
+       321,
+       134,
+       184
+      ],
+      [
+       339,
+       343,
+       138,
+       232
+      ],
+      [
+       340,
+       355,
+       142,
+       276
+      ],
+      [
+       341,
+       360,
+       135,
+       308
+      ],
+      [
+       342,
+       360,
+       124,
+       332
+      ],
+      [
+       343,
+       360,
+       128,
+       348
+      ],
+      [
+       344,
+       360,
+       117,
+       356
+      ],
+      [
+       345,
+       360,
+       121,
+       360
+      ]
+     ]
+    },
+    {
+     "title": "disc and ring radii (M rings.py)",
+     "columns": [
+      "image",
+      "disc r",
+      "ring in",
+      "ring out"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       341,
+       97,
+       115,
+       135
+      ],
+      [
+       342,
+       95,
+       115,
+       124
+      ],
+      [
+       343,
+       94,
+       128,
+       129
+      ],
+      [
+       344,
+       92,
+       112,
+       117
+      ],
+      [
+       345,
+       89,
+       108,
+       121
+      ],
+      [
+       346,
+       85,
+       103,
+       124
+      ],
+      [
+       347,
+       82,
+       100,
+       124
+      ],
+      [
+       348,
+       85,
+       102,
+       124
+      ],
+      [
+       349,
+       87,
+       106,
+       124
+      ],
+      [
+       350,
+       89,
+       109,
+       124
+      ],
+      [
+       356,
+       89,
+       109,
+       124
+      ]
+     ]
+    },
+    {
+     "title": "erase: start angle of what remains (end stays at 356-358)",
+     "columns": [
+      "image",
+      "disc from",
+      "ring from"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       357,
+       2,
+       5
+      ],
+      [
+       358,
+       10,
+       13
+      ],
+      [
+       359,
+       23,
+       25
+      ],
+      [
+       360,
+       41,
+       42
+      ],
+      [
+       361,
+       64,
+       65
+      ],
+      [
+       362,
+       93,
+       93
+      ],
+      [
+       363,
+       128,
+       126
+      ],
+      [
+       364,
+       165,
+       163
+      ],
+      [
+       365,
+       203,
+       201
+      ],
+      [
+       366,
+       237,
+       237
+      ],
+      [
+       367,
+       268,
+       268
+      ],
+      [
+       368,
+       294,
+       295
+      ],
+      [
+       369,
+       315,
+       316
+      ],
+      [
+       370,
+       330,
+       333
+      ],
+      [
+       371,
+       342,
+       345
+      ],
+      [
+       372,
+       351,
+       353
+      ],
+      [
+       373,
+       360,
+       360
+      ]
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "title": "curves (vre ease)",
+     "columns": [
+      "move",
+      "from",
+      "to",
+      "curve"
+     ],
+     "rows": [
+      [
+       "pie sweep",
+       330,
+       341,
+       "easeInOutQuad, cubic-bezier(0.484,-0.011,0.462,0.938)"
+      ],
+      [
+       "erase",
+       357,
+       373,
+       "easeInOutQuad, cubic-bezier(0.454,0.036,0.466,0.855)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "starburst",
+   "name": "Blue starburst of 15 rays",
+   "scene": "starburst",
+   "from": 363,
+   "to": 388,
+   "principle": "15 rays (circular sectors 12 deg wide, pitch 24 deg) appear clockwise in the sector the pie erase clears, while the whole burst scales up from the centre with a spring; it rotates clockwise 0.235 deg/frame from f363 to f412 (rays then dashes)",
+   "counts": {
+    "rays": 15,
+    "pitch_deg": 24,
+    "ray_width_deg": 12,
+    "rotation_deg_per_frame": 0.235,
+    "ray centre angles at f380": "11.7 + 24k"
+   },
+   "series": [
+    {
+     "title": "radial extent and visible rays (M rays.py about (639,359.5))",
+     "columns": [
+      "image",
+      "r_in",
+      "r_out",
+      "rays visible"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       363,
+       19,
+       57,
+       2
+      ],
+      [
+       364,
+       30,
+       96,
+       3
+      ],
+      [
+       365,
+       46,
+       142,
+       5
+      ],
+      [
+       366,
+       64,
+       193,
+       6
+      ],
+      [
+       367,
+       81,
+       238,
+       8
+      ],
+      [
+       368,
+       95,
+       274,
+       10
+      ],
+      [
+       369,
+       104,
+       300,
+       12
+      ],
+      [
+       370,
+       112,
+       316,
+       14
+      ],
+      [
+       371,
+       115,
+       325,
+       15
+      ],
+      [
+       372,
+       116,
+       328,
+       15
+      ],
+      [
+       373,
+       119,
+       340,
+       15
+      ],
+      [
+       374,
+       123,
+       350,
+       15
+      ],
+      [
+       375,
+       119,
+       340,
+       15
+      ],
+      [
+       376,
+       108,
+       309,
+       15
+      ],
+      [
+       377,
+       104,
+       297,
+       15
+      ],
+      [
+       378,
+       105,
+       299,
+       15
+      ],
+      [
+       379,
+       108,
+       305,
+       15
+      ],
+      [
+       380,
+       110,
+       312,
+       15
+      ],
+      [
+       382,
+       110,
+       312,
+       15
+      ],
+      [
+       383,
+       110,
+       313,
+       15
+      ],
+      [
+       384,
+       110,
+       313,
+       15
+      ],
+      [
+       385,
+       144,
+       313,
+       15
+      ],
+      [
+       386,
+       259,
+       313,
+       15
+      ],
+      [
+       387,
+       294,
+       313,
+       15
+      ],
+      [
+       388,
+       288,
+       313,
+       15
+      ],
+      [
+       389,
+       281,
+       313,
+       15
+      ],
+      [
+       390,
+       288,
+       313,
+       15
+      ],
+      [
+       391,
+       294,
+       313,
+       15
+      ]
+     ]
+    },
+    {
+     "title": "phase: start edge of the ray nearest 0 deg at r 300 (M sectors.py)",
+     "columns": [
+      "image",
+      "angle"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       383,
+       6.5
+      ],
+      [
+       386,
+       7.0
+      ],
+      [
+       390,
+       8.0
+      ],
+      [
+       395,
+       9.0
+      ],
+      [
+       400,
+       10.5
+      ]
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "title": "order of appearance (ray centre angle at f369 -> first frame)",
+     "columns": [
+      "ray centre",
+      "first frame"
+     ],
+     "rows": [
+      [
+       9,
+       363
+      ],
+      [
+       33,
+       363
+      ],
+      [
+       57,
+       364
+      ],
+      [
+       81,
+       365
+      ],
+      [
+       105,
+       365
+      ],
+      [
+       129,
+       366
+      ],
+      [
+       153,
+       367
+      ],
+      [
+       177,
+       367
+      ],
+      [
+       201,
+       368
+      ],
+      [
+       225,
+       368
+      ],
+      [
+       249,
+       369
+      ],
+      [
+       273,
+       369
+      ],
+      [
+       297,
+       370
+      ],
+      [
+       345,
+       370
+      ],
+      [
+       321,
+       371
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orbit",
+   "name": "Blue disc in a dashed orbit",
+   "scene": "orbit",
+   "from": 382,
+   "to": 413,
+   "principle": "a disc grows from the centre (spring) while the rays retract to their outer ends and become 15 dashes (12 deg x r 294-312) that keep rotating; the disc gains white ring lines; the dashes swell outward then implode into the disc",
+   "series": [
+    {
+     "title": "disc radius (M rings.py)",
+     "columns": [
+      "image",
+      "r"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       382,
+       4
+      ],
+      [
+       383,
+       20
+      ],
+      [
+       384,
+       51
+      ],
+      [
+       385,
+       88
+      ],
+      [
+       386,
+       116
+      ],
+      [
+       387,
+       130
+      ],
+      [
+       388,
+       135
+      ],
+      [
+       389,
+       136
+      ],
+      [
+       390,
+       140
+      ],
+      [
+       391,
+       143
+      ],
+      [
+       392,
+       135
+      ],
+      [
+       393,
+       124
+      ],
+      [
+       394,
+       116
+      ],
+      [
+       395,
+       119
+      ],
+      [
+       396,
+       123
+      ],
+      [
+       397,
+       126
+      ],
+      [
+       405,
+       126
+      ]
+     ]
+    },
+    {
+     "title": "dash ring radii (M rings.py)",
+     "columns": [
+      "image",
+      "r_in",
+      "r_out",
+      "note"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       406,
+       291,
+       315,
+       ""
+      ],
+      [
+       407,
+       291,
+       315,
+       ""
+      ],
+      [
+       408,
+       302,
+       328,
+       ""
+      ],
+      [
+       409,
+       314,
+       341,
+       ""
+      ],
+      [
+       410,
+       348,
+       378,
+       ""
+      ],
+      [
+       411,
+       318,
+       362,
+       "pale, blurred inward"
+      ],
+      [
+       412,
+       209,
+       265,
+       "pale ~10%"
+      ],
+      [
+       413,
+       0,
+       0,
+       "gone"
+      ]
+     ]
+    },
+    {
+     "title": "disc ring lines forming (M radial.py, direction 0 deg; ink runs)",
+     "columns": [
+      "image",
+      "runs"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       400,
+       "0-126"
+      ],
+      [
+       401,
+       "0-90 92.5-126"
+      ],
+      [
+       403,
+       "0-92 98-126"
+      ],
+      [
+       404,
+       "0-94 98.5-104 106.5-126 (+ a pale ring r~50 inside, O)"
+      ],
+      [
+       406,
+       "0-86 90.5-106 112.5-126"
+      ],
+      [
+       408,
+       "0-86 90.5-105.5 108.5-119.5"
+      ],
+      [
+       410,
+       "0-86 90.5-99.5 104.5-122"
+      ],
+      [
+       411,
+       "0-86 90.5-99.5 104.5-118 122.5-126"
+      ],
+      [
+       412,
+       "0-86 90.5-99.5 104.5-111.5 116.5-126"
+      ]
+     ],
+     "source": "notes/data/disc_F.txt"
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "name": "Disc split blue / magenta",
+   "scene": "split_disc_rays",
+   "from": 415,
+   "to": 474,
+   "principle": "a magenta wedge with its apex at the centre opens downward (centred on 90 deg) until it is a half; a white bow-tie gap opens along the horizontal, closes, the boundary bends and settles horizontal (blue above, magenta below, rings included); at the end the magenta wedge closes back toward 90 deg",
+   "series": [
+    {
+     "title": "magenta sector (M sectors.py, r 40-80)",
+     "columns": [
+      "image",
+      "from",
+      "to",
+      "blue from",
+      "blue to"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       415,
+       89,
+       90,
+       null,
+       null
+      ],
+      [
+       416,
+       85.5,
+       95,
+       null,
+       null
+      ],
+      [
+       417,
+       77.5,
+       102.5,
+       null,
+       null
+      ],
+      [
+       418,
+       65,
+       115,
+       null,
+       null
+      ],
+      [
+       419,
+       49,
+       132,
+       null,
+       null
+      ],
+      [
+       420,
+       30,
+       150,
+       151,
+       29
+      ],
+      [
+       421,
+       14,
+       166,
+       167,
+       13
+      ],
+      [
+       422,
+       2,
+       178,
+       179,
+       1
+      ],
+      [
+       423,
+       1.5,
+       178.5,
+       186,
+       354
+      ],
+      [
+       424,
+       5.5,
+       174.5,
+       190,
+       350
+      ],
+      [
+       425,
+       7,
+       173,
+       191,
+       348.5
+      ],
+      [
+       426,
+       2,
+       178,
+       186.5,
+       353.5
+      ],
+      [
+       427,
+       8,
+       172.5,
+       173,
+       7
+      ],
+      [
+       428,
+       13,
+       167.5,
+       168.5,
+       12
+      ],
+      [
+       429,
+       10,
+       170.5,
+       171.5,
+       8.5
+      ],
+      [
+       430,
+       1.5,
+       178.5,
+       180.5,
+       359.5
+      ],
+      [
+       431,
+       -2,
+       182,
+       182.5,
+       357.5
+      ],
+      [
+       466,
+       -2,
+       182,
+       null,
+       null
+      ],
+      [
+       467,
+       -11,
+       191,
+       null,
+       null
+      ],
+      [
+       468,
+       -20,
+       200,
+       null,
+       null
+      ],
+      [
+       469,
+       -21,
+       201,
+       null,
+       null
+      ],
+      [
+       470,
+       -10.5,
+       190.5,
+       null,
+       null
+      ],
+      [
+       471,
+       11.5,
+       169,
+       null,
+       null
+      ],
+      [
+       472,
+       39.5,
+       140.5,
+       null,
+       null
+      ],
+      [
+       473,
+       70,
+       110.5,
+       null,
+       null
+      ],
+      [
+       474,
+       null,
+       null,
+       0,
+       360
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ray_fan",
+   "name": "26 rays sweeping the screen",
+   "scene": "split_disc_rays",
+   "from": 429,
+   "to": 470,
+   "principle": "26 rays (sectors 4.3 deg, pitch 13.846 deg) start at the outer ring (r 125); blue above the horizontal, magenta below; revealed by two sweeps going counter-clockwise from 180 deg and from 360 deg (f429-f437); they shoot past the screen edges, retract to r 317 with a spring, swell to r 368 and retract into the disc f469-f471; the whole fan rotates clockwise 1.576 deg/frame (f431-f470). Near the horizontal the rays are cut/thinned (O f444, f462)",
+   "counts": {
+    "rays": 26,
+    "pitch_deg": 13.846,
+    "ray_width_deg": 4.3,
+    "rotation_deg_per_frame": 1.576
+   },
+   "series": [
+    {
+     "title": "phase (ray start edge mod 13.846) and outer radius (median over rays; values > ~360 are clipped by the screen, max = corner 735)",
+     "columns": [
+      "image",
+      "phase",
+      "rays",
+      "outer median",
+      "outer max"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       429,
+       9.32,
+       8,
+       218,
+       222
+      ],
+      [
+       430,
+       9.38,
+       12,
+       322,
+       331
+      ],
+      [
+       431,
+       9.48,
+       16,
+       426,
+       442
+      ],
+      [
+       432,
+       10.87,
+       19,
+       422,
+       552
+      ],
+      [
+       433,
+       12.37,
+       22,
+       445,
+       639
+      ],
+      [
+       434,
+       0.11,
+       23,
+       441,
+       697
+      ],
+      [
+       435,
+       1.68,
+       25,
+       486,
+       734
+      ],
+      [
+       436,
+       3.35,
+       26,
+       482,
+       703
+      ],
+      [
+       438,
+       6.51,
+       26,
+       484,
+       686
+      ],
+      [
+       440,
+       9.6,
+       26,
+       502,
+       698
+      ],
+      [
+       442,
+       12.71,
+       26,
+       530,
+       731
+      ],
+      [
+       444,
+       2.07,
+       26,
+       485,
+       726
+      ],
+      [
+       445,
+       3.7,
+       26,
+       503,
+       659
+      ],
+      [
+       446,
+       5.31,
+       26,
+       493,
+       583
+      ],
+      [
+       447,
+       6.84,
+       26,
+       484,
+       507
+      ],
+      [
+       448,
+       8.41,
+       26,
+       426,
+       431
+      ],
+      [
+       449,
+       9.98,
+       26,
+       360,
+       364
+      ],
+      [
+       450,
+       11.56,
+       26,
+       318,
+       320
+      ],
+      [
+       451,
+       13.11,
+       26,
+       330,
+       331
+      ],
+      [
+       452,
+       0.88,
+       26,
+       348,
+       350
+      ],
+      [
+       453,
+       2.48,
+       26,
+       365,
+       369
+      ],
+      [
+       454,
+       4.09,
+       26,
+       377,
+       381
+      ],
+      [
+       455,
+       5.65,
+       26,
+       366,
+       369
+      ],
+      [
+       456,
+       7.18,
+       26,
+       348,
+       352
+      ],
+      [
+       457,
+       8.76,
+       26,
+       330,
+       334
+      ],
+      [
+       458,
+       10.34,
+       26,
+       317,
+       319
+      ],
+      [
+       465,
+       7.56,
+       26,
+       317,
+       320
+      ],
+      [
+       466,
+       9.13,
+       26,
+       333,
+       335
+      ],
+      [
+       467,
+       10.71,
+       26,
+       354,
+       357
+      ],
+      [
+       468,
+       12.24,
+       26,
+       368,
+       373
+      ],
+      [
+       469,
+       13.78,
+       26,
+       296,
+       301
+      ],
+      [
+       470,
+       1.55,
+       26,
+       191,
+       197
+      ],
+      [
+       471,
+       null,
+       0,
+       0,
+       0
+      ]
+     ],
+     "source": "notes/data/rays_G.txt"
+    }
+   ],
+   "tables": [
+    {
+     "title": "reveal: angular ranges covered at r 140-170 (M sectors.py)",
+     "columns": [
+      "image",
+      "lower (magenta) from..to",
+      "upper (blue) from..to"
+     ],
+     "rows": [
+      [
+       429,
+       "132..178",
+       "311..357"
+      ],
+      [
+       430,
+       "106..178",
+       "285..358"
+      ],
+      [
+       431,
+       "78..177",
+       "258..358"
+      ],
+      [
+       432,
+       "53..178",
+       "243..359"
+      ],
+      [
+       433,
+       "39..180",
+       "217..359"
+      ],
+      [
+       434,
+       "27..180",
+       "204..350"
+      ],
+      [
+       435,
+       "15..180",
+       "191..352"
+      ],
+      [
+       436,
+       "4..180",
+       "180..354 (complete)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "name": "Network of lines and dots",
+   "scene": "network",
+   "from": 472,
+   "to": 531,
+   "principle": "dark lines shoot out of the disc edge (r ~125) toward the screen edge or toward a dot, accelerating (e.g. 206 deg: r 135, 192, 262, 358, 486, 642 at f503-f508); a magenta dot (r 24.5) pops at the tip; lines do not rotate. Lines are near-radial (a line and its dot may differ by up to 3 deg)",
+   "counts": {
+    "lines": 32,
+    "dots": 15,
+    "dot radius": 24.5
+   },
+   "tables": [
+    {
+     "title": "lines (angle at r 170, f528)",
+     "columns": [
+      "angle",
+      "first frame",
+      "ends at",
+      "end r",
+      "darkness r170",
+      "darkness r300"
+     ],
+     "rows": [
+      [
+       6.6,
+       502,
+       "dot at 7.9 deg",
+       478,
+       145,
+       118
+      ],
+      [
+       11.75,
+       510,
+       "screen edge",
+       655,
+       214,
+       183
+      ],
+      [
+       22.15,
+       521,
+       "dot at 21.6 deg",
+       300,
+       191,
+       27
+      ],
+      [
+       29.85,
+       516,
+       "screen edge",
+       731,
+       131,
+       113
+      ],
+      [
+       41.9,
+       486,
+       "dot at 43.4 deg",
+       454,
+       147,
+       117
+      ],
+      [
+       55.85,
+       489,
+       "dot at 56.3 deg",
+       333,
+       98,
+       121
+      ],
+      [
+       64.4,
+       512,
+       "screen edge",
+       399,
+       180,
+       146
+      ],
+      [
+       74.5,
+       482,
+       "dot at 75.1 deg",
+       272,
+       48,
+       1
+      ],
+      [
+       93.55,
+       498,
+       "screen edge",
+       358,
+       120,
+       95
+      ],
+      [
+       107.1,
+       477,
+       "screen edge",
+       374,
+       188,
+       156
+      ],
+      [
+       121.4,
+       489,
+       "r 388",
+       388,
+       154,
+       129
+      ],
+      [
+       128.8,
+       516,
+       "r 394",
+       394,
+       113,
+       2
+      ],
+      [
+       141.25,
+       483,
+       "r 580",
+       580,
+       99,
+       81
+      ],
+      [
+       149.55,
+       503,
+       "screen edge",
+       726,
+       227,
+       184
+      ],
+      [
+       160.95,
+       483,
+       "dot at 161.8 deg",
+       636,
+       165,
+       139
+      ],
+      [
+       172.75,
+       498,
+       "dot at 171.5 deg",
+       519,
+       82,
+       69
+      ],
+      [
+       181.2,
+       509,
+       "r 466",
+       466,
+       185,
+       166
+      ],
+      [
+       195.55,
+       497,
+       "dot at 194.9 deg",
+       536,
+       156,
+       135
+      ],
+      [
+       206.0,
+       504,
+       "screen edge",
+       722,
+       220,
+       175
+      ],
+      [
+       214.9,
+       472,
+       "dot at 214.5 deg",
+       482,
+       178,
+       150
+      ],
+      [
+       237.0,
+       477,
+       "dot at 236.6 deg",
+       305,
+       151,
+       136
+      ],
+      [
+       248.1,
+       482,
+       "screen edge",
+       393,
+       143,
+       118
+      ],
+      [
+       263.8,
+       506,
+       "screen edge",
+       364,
+       121,
+       103
+      ],
+      [
+       282.75,
+       522,
+       "screen edge",
+       369,
+       162,
+       121
+      ],
+      [
+       295.5,
+       472,
+       "dot at 294.1 deg",
+       392,
+       214,
+       177
+      ],
+      [
+       303.0,
+       488,
+       "screen edge",
+       435,
+       138,
+       109
+      ],
+      [
+       312.45,
+       481,
+       "dot at 312.8 deg",
+       306,
+       159,
+       137
+      ],
+      [
+       324.6,
+       475,
+       "r 312",
+       312,
+       56,
+       6
+      ],
+      [
+       336.65,
+       504,
+       "r 385",
+       385,
+       200,
+       2
+      ],
+      [
+       345.2,
+       491,
+       "r 556",
+       556,
+       213,
+       17
+      ],
+      [
+       353.1,
+       503,
+       "screen edge",
+       642,
+       198,
+       172
+      ],
+      [
+       358.5,
+       498,
+       "r 286",
+       286,
+       75,
+       0
+      ]
+     ],
+     "source": "notes/data/lines_H_dates.txt, lines_H_ends.txt (darkness = local background luma minus line luma)"
+    },
+    {
+     "title": "dots",
+     "columns": [
+      "angle",
+      "r",
+      "x",
+      "y",
+      "first frame",
+      "note"
+     ],
+     "rows": [
+      [
+       7.9,
+       456,
+       1091.7,
+       424.9,
+       507,
+       ""
+      ],
+      [
+       21.6,
+       276,
+       897.1,
+       463.5,
+       522,
+       "grows faster in the flood"
+      ],
+      [
+       43.4,
+       431,
+       953.1,
+       658.3,
+       489,
+       ""
+      ],
+      [
+       56.3,
+       310,
+       811.6,
+       619.5,
+       493,
+       "translucent, alpha ~0.65 (M: G channel)"
+      ],
+      [
+       75.1,
+       249,
+       703.9,
+       602.2,
+       483,
+       ""
+      ],
+      [
+       125.2,
+       372,
+       425.1,
+       666.2,
+       517,
+       "grows faster in the flood"
+      ],
+      [
+       161.8,
+       612,
+       58.5,
+       552.9,
+       486,
+       ""
+      ],
+      [
+       171.5,
+       495,
+       150.6,
+       435.4,
+       500,
+       "grows faster in the flood"
+      ],
+      [
+       194.9,
+       512,
+       145.1,
+       230.2,
+       500,
+       ""
+      ],
+      [
+       214.5,
+       458,
+       262.4,
+       102.2,
+       474,
+       ""
+      ],
+      [
+       236.6,
+       281,
+       485.1,
+       127.3,
+       477,
+       ""
+      ],
+      [
+       294.1,
+       368,
+       790.4,
+       26.2,
+       474,
+       ""
+      ],
+      [
+       312.8,
+       283,
+       831.9,
+       154.4,
+       482,
+       "grows faster in the flood"
+      ],
+      [
+       340.2,
+       550,
+       1157.0,
+       175.6,
+       509,
+       ""
+      ],
+      [
+       346.6,
+       454,
+       1081.2,
+       256.8,
+       494,
+       "grows faster in the flood"
+      ]
+     ],
+     "source": "comps.py f528, dotpaths.py"
+    },
+    {
+     "title": "dot pop curve (radius / 24.5, from its first visible frame k; M dotpaths.py, mean of 15)",
+     "columns": [
+      "k",
+      "k+1",
+      "k+2",
+      "k+3",
+      "k+4",
+      "k+5"
+     ],
+     "rows": [
+      [
+       0.35,
+       0.9,
+       1.03,
+       1.08,
+       1.02,
+       1.0
+      ]
+     ]
+    },
+    {
+     "title": "common pulse of all dots before the flood (radius px)",
+     "columns": [
+      "image",
+      "radius"
+     ],
+     "rows": [
+      [
+       525,
+       24.5
+      ],
+      [
+       526,
+       25.2
+      ],
+      [
+       527,
+       26.6
+      ],
+      [
+       528,
+       23.5
+      ],
+      [
+       529,
+       19.0
+      ],
+      [
+       530,
+       17.4
+      ],
+      [
+       531,
+       21.5
+      ],
+      [
+       532,
+       39
+      ],
+      [
+       533,
+       70
+      ],
+      [
+       534,
+       120
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flood",
+   "name": "Magenta flood",
+   "scene": "flood",
+   "from": 531,
+   "to": 537,
+   "principle": "after the pulse, every dot inflates (x ~1.85 per frame, motion-blurred edges; 5 dots twice as fast: 21.6, 125.2, 171.5, 312.8, 346.6 deg) until they cover the screen; the disc keeps its size to f533, thins f534, collapses to a 29 px blob f535 with the lines converging as a white star; f536 a short dark dash at the centre; f537 fully magenta",
+   "series": [
+    {
+     "title": "magenta share of the frame (M)",
+     "columns": [
+      "image",
+      "share"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       535,
+       0.956
+      ],
+      [
+       536,
+       0.995
+      ],
+      [
+       537,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tunnel",
+   "name": "Tunnel of dark diamond outlines",
+   "scene": "magenta_tunnel",
+   "from": 539,
+   "to": 596,
+   "principle": "on the full magenta screen (shaded like the background: centre #e31977, d 300 #c1286e, d >= 550 #9a0e50), soft dark diamond outlines (|dx|+|dy| = R about (640,362)) come in from beyond the corners and shrink to the centre, accelerating proportionally; a new one every 5-9 frames; outline = field x ~0.79, soft band (FWHM ~50 px far out, ~15 px near the centre)",
+   "counts": {
+    "waves measured": 6,
+    "field static": "f537-f548 (only the corners darken from f539: wave 1 passing the corners)"
+   },
+   "series": [
+    {
+     "title": "outline radius R (half-diagonal, horizontal) per frame",
+     "columns": [
+      "image",
+      "wave",
+      "R"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       551,
+       1,
+       626
+      ],
+      [
+       552,
+       1,
+       567
+      ],
+      [
+       553,
+       1,
+       505
+      ],
+      [
+       554,
+       1,
+       427
+      ],
+      [
+       555,
+       1,
+       363
+      ],
+      [
+       556,
+       1,
+       305
+      ],
+      [
+       557,
+       1,
+       257
+      ],
+      [
+       558,
+       1,
+       211
+      ],
+      [
+       559,
+       1,
+       167
+      ],
+      [
+       559,
+       2,
+       567
+      ],
+      [
+       560,
+       1,
+       132
+      ],
+      [
+       560,
+       2,
+       493
+      ],
+      [
+       561,
+       1,
+       98
+      ],
+      [
+       561,
+       2,
+       413
+      ],
+      [
+       562,
+       1,
+       71
+      ],
+      [
+       562,
+       2,
+       343
+      ],
+      [
+       563,
+       1,
+       48
+      ],
+      [
+       563,
+       2,
+       281
+      ],
+      [
+       564,
+       1,
+       30
+      ],
+      [
+       564,
+       2,
+       225
+      ],
+      [
+       565,
+       1,
+       18
+      ],
+      [
+       565,
+       2,
+       172
+      ],
+      [
+       566,
+       1,
+       10
+      ],
+      [
+       566,
+       2,
+       133
+      ],
+      [
+       567,
+       2,
+       94
+      ],
+      [
+       568,
+       2,
+       68
+      ],
+      [
+       568,
+       3,
+       568
+      ],
+      [
+       569,
+       2,
+       44
+      ],
+      [
+       569,
+       3,
+       471
+      ],
+      [
+       570,
+       2,
+       26
+      ],
+      [
+       570,
+       3,
+       391
+      ],
+      [
+       571,
+       2,
+       14
+      ],
+      [
+       571,
+       3,
+       310
+      ],
+      [
+       572,
+       3,
+       236
+      ],
+      [
+       573,
+       3,
+       183
+      ],
+      [
+       574,
+       3,
+       133
+      ],
+      [
+       575,
+       3,
+       92
+      ],
+      [
+       575,
+       4,
+       607
+      ],
+      [
+       576,
+       3,
+       63
+      ],
+      [
+       576,
+       4,
+       507
+      ],
+      [
+       577,
+       3,
+       34
+      ],
+      [
+       577,
+       4,
+       411
+      ],
+      [
+       578,
+       3,
+       16
+      ],
+      [
+       578,
+       4,
+       327
+      ],
+      [
+       579,
+       3,
+       5
+      ],
+      [
+       579,
+       4,
+       238
+      ],
+      [
+       580,
+       4,
+       176
+      ],
+      [
+       581,
+       4,
+       120
+      ],
+      [
+       582,
+       4,
+       80
+      ],
+      [
+       582,
+       5,
+       607
+      ],
+      [
+       583,
+       4,
+       48
+      ],
+      [
+       583,
+       5,
+       515
+      ],
+      [
+       584,
+       4,
+       24
+      ],
+      [
+       584,
+       5,
+       415
+      ],
+      [
+       585,
+       4,
+       8
+      ],
+      [
+       585,
+       5,
+       327
+      ],
+      [
+       586,
+       5,
+       238
+      ],
+      [
+       587,
+       5,
+       173
+      ],
+      [
+       587,
+       6,
+       609
+      ],
+      [
+       588,
+       5,
+       122
+      ],
+      [
+       588,
+       6,
+       515
+      ],
+      [
+       589,
+       5,
+       78
+      ],
+      [
+       589,
+       6,
+       415
+      ],
+      [
+       590,
+       5,
+       48
+      ],
+      [
+       590,
+       6,
+       308
+      ],
+      [
+       591,
+       5,
+       24
+      ],
+      [
+       591,
+       6,
+       236
+      ],
+      [
+       592,
+       6,
+       176
+      ],
+      [
+       593,
+       6,
+       122
+      ],
+      [
+       594,
+       6,
+       79
+      ],
+      [
+       595,
+       6,
+       46
+      ],
+      [
+       596,
+       6,
+       24
+      ]
+     ],
+     "source": "notes/data/diamonds_J.txt"
+    }
+   ]
+  },
+  {
+   "id": "diamond_out",
+   "name": "The magenta field shrinks into a diamond",
+   "scene": "diamond",
+   "from": 588,
+   "to": 600,
+   "principle": "the whole magenta field is a diamond about (640,358) that shrinks from beyond the screen, with a spring (undershoot 94, overshoot 144), its edges motion-blurred; a diamond hole opens at its centre from f599",
+   "series": [
+    {
+     "title": "outer diamond radius (|dx|+|dy|) and hole",
+     "columns": [
+      "image",
+      "R outer",
+      "R hole"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       588,
+       995,
+       0
+      ],
+      [
+       589,
+       771,
+       0
+      ],
+      [
+       590,
+       619,
+       0
+      ],
+      [
+       591,
+       495,
+       0
+      ],
+      [
+       592,
+       380,
+       0
+      ],
+      [
+       593,
+       281,
+       0
+      ],
+      [
+       594,
+       200,
+       0
+      ],
+      [
+       595,
+       139,
+       0
+      ],
+      [
+       596,
+       107,
+       0
+      ],
+      [
+       597,
+       94,
+       0
+      ],
+      [
+       598,
+       120,
+       0
+      ],
+      [
+       599,
+       144,
+       7
+      ],
+      [
+       600,
+       141.5,
+       55
+      ],
+      [
+       601,
+       135.5,
+       110
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 264,
+   "element": "target",
+   "event": "collapses (mechanics.target_collapse) until f272"
+  },
+  {
+   "frame": 267,
+   "element": "tick",
+   "event": "flies to (968.6,208), blue -> magenta"
+  },
+  {
+   "frame": 272,
+   "element": "tick ring",
+   "event": "24 ticks explode f272-f281, hold f281-f284, implode f285-f294 (exact reverse)"
+  },
+  {
+   "frame": 295,
+   "element": "tick",
+   "event": "flies to (298,561), magenta -> blue"
+  },
+  {
+   "frame": 302,
+   "element": "rings",
+   "event": "concentric rings emitted, stack, contract and fade until f334"
+  },
+  {
+   "frame": 321,
+   "element": "tick",
+   "event": "flies to (641,355), blue -> magenta; held f326-f329"
+  },
+  {
+   "frame": 330,
+   "element": "pie",
+   "event": "pie sweeps clockwise f330-f341, gap arc splits it f337-f345, held f345-f356"
+  },
+  {
+   "frame": 357,
+   "element": "pie",
+   "event": "erased clockwise until f373"
+  },
+  {
+   "frame": 363,
+   "element": "starburst",
+   "event": "15 rays appear clockwise behind the erase, spring scale, held f380-f382"
+  },
+  {
+   "frame": 382,
+   "element": "disc",
+   "event": "grows (spring), rays become 15 dashes f385-f388"
+  },
+  {
+   "frame": 401,
+   "element": "disc",
+   "event": "white ring lines form until f412; dashes swell f408-f410 and implode f411-f412"
+  },
+  {
+   "frame": 415,
+   "element": "disc",
+   "event": "magenta wedge opens downward, bow-tie gap f423-f426, horizontal split settled f431"
+  },
+  {
+   "frame": 429,
+   "element": "rays",
+   "event": "26 rays revealed, sweep beyond the screen, retract f446-f450, rotate 1.576 deg/frame, retract into the disc f469-f471"
+  },
+  {
+   "frame": 471,
+   "element": "disc",
+   "event": "magenta wedge closes to 90 deg, disc all blue f474"
+  },
+  {
+   "frame": 472,
+   "element": "network",
+   "event": "32 lines shoot out f472-f522, 15 dots pop f474-f522"
+  },
+  {
+   "frame": 526,
+   "element": "dots",
+   "event": "pulse (26.6 -> 17.4 px) then flood f532-f537"
+  },
+  {
+   "frame": 537,
+   "element": "screen",
+   "event": "full magenta, shaded"
+  },
+  {
+   "frame": 539,
+   "element": "tunnel",
+   "event": "dark diamond outlines shrink to the centre, one every 5-9 frames, until f596"
+  },
+  {
+   "frame": 588,
+   "element": "diamond",
+   "event": "the field shrinks into a diamond on the light background; f600 diamond R 141.5 with a hole R ~55 opening"
+  }
+ ],
+ "media": [],
+ "effects": {
+  "background": "unchanged from the opening (M: free-pixel diff vs f330 <= 0.43 levels on f264-f600 except where blurred elements pass)",
+  "shading": "unchanged: multiply everything by the background falloff; it also holds for the full magenta screen (M f545: d 0 #e31977, 100 #e01c79, 200 #d62678, 300 #c1286e, 362 #b42365, 450 #a41858, >=550 #9a0e50)",
+  "motion_blur": "yes, 180 deg as in the opening (O: tick flights, ray reveal, dashes f411, flood f532-f535)",
+  "translucency": "new in this part: pale rings (sequence C, opacity ~0.15-0.5), one translucent dot (56.3 deg, ~0.65), faint network lines",
+  "glow": "none seen"
+ },
+ "priorities": [
+  "The travelling tick that links every figure, with its colour cross-fade and straight flights.",
+  "Exact radial counts and pitches: 24 ticks / 15 deg, 15 rays / 24 deg (12 deg sectors), 15 dashes, 26 rays / 13.846 deg (4.3 deg sectors), 32 lines, 15 dots.",
+  "Rotations: starburst and dashes 0.235 deg/frame clockwise; 26-ray fan 1.576 deg/frame clockwise.",
+  "The palindrome of the tick ring and the clockwise pie sweep and erase (easeInOutQuad).",
+  "The disc's three white ring lines and its blue/magenta split, the bow-tie gap.",
+  "The flood and the shaded full-magenta screen with the inward tunnel of dark diamonds.",
+  "The final diamond spring (94 -> 144 -> 141.5) and its opening hole at f600."
+ ]
+}
