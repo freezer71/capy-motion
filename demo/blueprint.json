@@ -1,0 +1,1985 @@
+{
+ "measured": {
+  "_note": "Section produced by `vre blueprint` from the measurements: do not edit by hand, run the command again.",
+  "format": {
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "n_frames": 264,
+   "duration_s": 8.8088,
+   "conventions": "frames numbered from f0; time = frame / fps; pixels, origin at the top left; camera: screen = zoom × world + (tx, ty)"
+  },
+  "segments": [
+   {
+    "id": 1,
+    "start_frame": 0,
+    "end_frame": 263,
+    "in": "start",
+    "out": "end"
+   }
+  ],
+  "cuts": [],
+  "transitions": [],
+  "pops": [],
+  "fades": [],
+  "color": {
+   "look": "bright (high-key) · near monochrome with accents · cool · lifted blacks (haze)",
+   "background": "#aeaeae",
+   "palette": [
+    {
+     "hex": "#b1b0b1",
+     "share": 0.424
+    },
+    {
+     "hex": "#cdcbca",
+     "share": 0.244
+    },
+    {
+     "hex": "#eeedec",
+     "share": 0.173
+    },
+    {
+     "hex": "#b72868",
+     "share": 0.059
+    },
+    {
+     "hex": "#19619a",
+     "share": 0.059
+    },
+    {
+     "hex": "#908aa6",
+     "share": 0.041
+    }
+   ],
+   "accents": [
+    {
+     "hex": "#0968b0",
+     "share_of_frame": 0.0565,
+     "name": "vivid cyan-blue"
+    },
+    {
+     "hex": "#dc2176",
+     "share_of_frame": 0.0703,
+     "name": "red"
+    }
+   ],
+   "luma": {
+    "luma_p01": 49.5,
+    "luma_p50": 182.0,
+    "luma_p99": 253.0
+   },
+   "grain": "very clean image (no grain or barely measurable)",
+   "edges": "no darkening of the edges"
+  },
+  "camera_moves": [
+   {
+    "kind": "drift",
+    "start_frame": 14,
+    "end_frame": 28,
+    "peak_frame": null,
+    "description": "tiny drift",
+    "net_zoom": 1.006,
+    "net_dx_px": 0.5,
+    "net_dy_px": 0.7,
+    "easing": null,
+    "cubic_bezier": null
+   },
+   {
+    "kind": "impulse",
+    "start_frame": 150,
+    "end_frame": 169,
+    "peak_frame": 164,
+    "description": "zoom in ×1.087; content to the right (camera to the left) + content downward (camera upward) by 125 px",
+    "net_zoom": 1.0866,
+    "net_dx_px": 49.5,
+    "net_dy_px": 115.3,
+    "easing": "easeInQuad",
+    "cubic_bezier": [
+     0.745,
+     -0.051,
+     0.481,
+     0.338
+    ]
+   },
+   {
+    "kind": "impulse",
+    "start_frame": 179,
+    "end_frame": 181,
+    "peak_frame": 180,
+    "description": "tiny drift",
+    "net_zoom": 0.9892,
+    "net_dx_px": -0.2,
+    "net_dy_px": 1.3,
+    "easing": null,
+    "cubic_bezier": null
+   },
+   {
+    "kind": "impulse",
+    "start_frame": 209,
+    "end_frame": 215,
+    "peak_frame": 211,
+    "description": "zoom in ×1.020; content downward (camera upward) by 39 px",
+    "net_zoom": 1.0202,
+    "net_dx_px": -0.6,
+    "net_dy_px": 38.6,
+    "easing": "easeOutCubic",
+    "cubic_bezier": [
+     0.666,
+     1.238,
+     0.353,
+     0.945
+    ]
+   },
+   {
+    "kind": "landing",
+    "start_frame": 244,
+    "end_frame": 256,
+    "peak_frame": 246,
+    "description": "zoom in ×1.571; content to the right (camera to the left) by 186 px",
+    "net_zoom": 1.5712,
+    "net_dx_px": 185.6,
+    "net_dy_px": -11.7,
+    "easing": "easeOutExpo",
+    "cubic_bezier": [
+     0.035,
+     1.805,
+     0.0,
+     0.778
+    ]
+   }
+  ],
+  "camera_model": "camera without roll (translation + zoom model)",
+  "texts": [],
+  "text_styles": [],
+  "sync": {
+   "verdict": "no stable pulse measured (or no sound): sync assessed on the sound events only"
+  },
+  "background_vignette": {
+   "kind": "radial gradient fixed on screen for the whole clip (M: profiles on f0, f30, f100, f160, f180, f230, f263)",
+   "center": [
+    640,
+    365
+   ],
+   "shape": "circle",
+   "luma_by_distance": [
+    [
+     0,
+     254
+    ],
+    [
+     40,
+     254
+    ],
+    [
+     80,
+     253
+    ],
+    [
+     120,
+     249
+    ],
+    [
+     160,
+     245
+    ],
+    [
+     200,
+     239
+    ],
+    [
+     240,
+     230
+    ],
+    [
+     280,
+     220
+    ],
+    [
+     320,
+     210
+    ],
+    [
+     360,
+     199
+    ],
+    [
+     400,
+     191
+    ],
+    [
+     440,
+     185
+    ],
+    [
+     480,
+     179
+    ],
+    [
+     520,
+     173
+    ]
+   ],
+   "beyond": "#adadad (173) flat to the corners",
+   "tint": "neutral; mid-tones 2-3 levels warmer (B below R)"
+  },
+  "no_camera": "align f90, f104, f110, f130, f140, f150, f158 -> f118: identity; background profiles identical on f0..f263: camera_moves above are element moves"
+ },
+ "concept": "Opening of an abstract flat motion-design piece with no text and no sound: a row of diamonds unfolds triangle by triangle on a light radial-vignette plate, grows into a 45-degree lattice of decorated tiles, breaks up tile by tile, and the last tile is transformed (rotate to a square, fill, stretch into a bar, shrink to a dash, dart into a target). Device: one geometric vocabulary (diamond tiles, two inks, stripes and concentric bands) and continuous metamorphosis, no cut, no camera.",
+ "tokens": {
+  "_levels": "M = measured, I = interpreted; colours are the values at rest near the screen centre (d = distance to (640,365)); every colour is then darkened by the shading rule (effects.shading)",
+  "background_base": "#fefefe (M at d<=40)",
+  "blue": "#0668b1 (M: f198 x 580-700, f176 square #0368b1)",
+  "magenta": "#e21977 (M: f52 centre tile)",
+  "light_band": "#e3e3e3 (M: f52 framed tile, d~120)",
+  "light_line": "#ffffff (O: hairlines inside framed / multi-outline tiles; thin, anti-aliased)",
+  "white_fill": "#fefefe (M: inside the (0,0) frame tile and the square, f118/f176)",
+  "tile_half_diagonal": 150,
+  "lattice_step": 152.5,
+  "row_y": 373,
+  "stroke_square": 12,
+  "dash": {
+   "length": 122,
+   "height": 13
+  },
+  "target_final_radii": [
+   128.5,
+   92.5,
+   52.5,
+   28.5
+  ]
+ },
+ "fonts": {
+  "_note": "no text in the video (vre text: 0 track; no text seen on any strip)"
+ },
+ "components": {
+  "row": {
+   "row tile x=30": {
+    "center": [
+     30,
+     373
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond, tips at +-150",
+    "design": "magenta solid (edge) -> outline from f53"
+   },
+   "row tile x=335": {
+    "center": [
+     335,
+     373
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond, tips at +-150",
+    "design": "blue solid -> thin hatch / from f37"
+   },
+   "row tile x=640": {
+    "center": [
+     640,
+     373
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond, tips at +-150",
+    "design": "magenta solid -> framed from f24"
+   },
+   "row tile x=945": {
+    "center": [
+     945,
+     373
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond, tips at +-150",
+    "design": "blue solid -> multi-outline from f44"
+   },
+   "row tile x=1250": {
+    "center": [
+     1250,
+     373
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond, tips at +-150",
+    "design": "magenta solid (edge) -> horizontal stripes from f55"
+   }
+  },
+  "lattice": {
+   "cell (-3,-1) magenta multi-outline": {
+    "center": [
+     182.5,
+     220.5
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "magenta multi-outline",
+    "present": [
+     [
+      102,
+      148
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (-1,-1) magenta hairline hatch \\": {
+    "center": [
+     487.5,
+     220.5
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "magenta hairline hatch \\",
+    "present": [
+     [
+      88,
+      137
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (0,-2) blue solid": {
+    "center": [
+     640.0,
+     68.0
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "blue solid",
+    "present": [
+     [
+      105,
+      124
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (1,-1) magenta framed": {
+    "center": [
+     792.5,
+     220.5
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "magenta framed",
+    "present": [
+     [
+      70,
+      156
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (3,-1) magenta solid": {
+    "center": [
+     1097.5,
+     220.5
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "magenta solid",
+    "present": [
+     [
+      95,
+      143
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (-4,0) blue framed": {
+    "center": [
+     30.0,
+     373.0
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "blue framed",
+    "present": [
+     [
+      93,
+      133
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (-2,0) blue thin hatch /": {
+    "center": [
+     335.0,
+     373.0
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "blue thin hatch /",
+    "present": [
+     [
+      42,
+      155
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (0,0) blue frame, white inside": {
+    "center": [
+     640.0,
+     373.0
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "blue frame, white inside",
+    "present": [
+     [
+      77,
+      157
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (2,0) blue thick hatch \\": {
+    "center": [
+     945.0,
+     373.0
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "blue thick hatch \\",
+    "present": [
+     [
+      102,
+      158
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (-3,1) magenta outline": {
+    "center": [
+     182.5,
+     525.5
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "magenta outline",
+    "present": [
+     [
+      79,
+      127
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (-1,1) magenta target": {
+    "center": [
+     487.5,
+     525.5
+    ],
+    "size": [
+     232,
+     232
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "magenta target",
+    "present": [
+     [
+      70,
+      160
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (1,1) magenta thin hatch /": {
+    "center": [
+     792.5,
+     525.5
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "magenta thin hatch /",
+    "present": [
+     [
+      90,
+      148
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (3,1) magenta horizontal stripes": {
+    "center": [
+     1097.5,
+     525.5
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "magenta horizontal stripes",
+    "present": [
+     [
+      87,
+      141
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (0,2) blue multi-outline": {
+    "center": [
+     640.0,
+     678.0
+    ],
+    "size": [
+     300,
+     300
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "blue multi-outline",
+    "present": [
+     [
+      78,
+      136
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   },
+   "cell (4,2) blue target": {
+    "center": [
+     1250.0,
+     678.0
+    ],
+    "size": [
+     232,
+     232
+    ],
+    "shape": "diamond (square rotated 45 deg), size = tip-to-tip",
+    "design": "blue target",
+    "present": [
+     [
+      82,
+      130
+     ]
+    ],
+    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+   }
+  },
+  "square": {
+   "square outline": {
+    "rect": [
+     564,
+     303,
+     154,
+     154
+    ],
+    "stroke": 12,
+    "color": "#0368b1",
+    "inside": "#fefefe",
+    "present": [
+     [
+      171,
+      179
+     ]
+    ]
+   }
+  },
+  "bar": {
+   "bar (widest)": {
+    "rect": [
+     0,
+     302,
+     1280,
+     155
+    ],
+    "present": [
+     [
+      209,
+      210
+     ]
+    ],
+    "_note": "left end and right end move: see mechanics bar"
+   },
+   "dash": {
+    "rect": [
+     918,
+     372,
+     122,
+     13
+    ],
+    "color_center": "#195f93",
+    "present": [
+     [
+      222,
+      235
+     ]
+    ]
+   }
+  },
+  "target": {
+   "target": {
+    "center": [
+     309,
+     381
+    ],
+    "radii": [
+     128.5,
+     92.5,
+     52.5,
+     28.5
+    ],
+    "fills": [
+     "blue",
+     "background",
+     "blue",
+     "background"
+    ],
+    "present": [
+     [
+      256,
+      263
+     ]
+    ]
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "empty",
+   "from": 0,
+   "to": 0,
+   "space": "screen",
+   "camera": "no camera: background fixed on screen; nothing else",
+   "keyframes": [
+    0
+   ]
+  },
+  {
+   "id": "row",
+   "from": 1,
+   "to": 58,
+   "space": "screen",
+   "camera": "no camera (align and background profiles): the elements are what moves",
+   "keyframes": [
+    36,
+    52
+   ]
+  },
+  {
+   "id": "lattice",
+   "from": 56,
+   "to": 156,
+   "space": "screen",
+   "camera": "no camera: align f90..f158 -> f118 is the identity; the 'zoom x1.087 f150-f169' of vre motion is tiles leaving",
+   "keyframes": [
+    104,
+    118,
+    140
+   ]
+  },
+  {
+   "id": "square",
+   "from": 156,
+   "to": 187,
+   "space": "screen",
+   "camera": "no camera",
+   "keyframes": [
+    162,
+    176,
+    184
+   ]
+  },
+  {
+   "id": "bar",
+   "from": 188,
+   "to": 238,
+   "space": "screen",
+   "camera": "no camera",
+   "keyframes": [
+    198,
+    211,
+    230
+   ]
+  },
+  {
+   "id": "target",
+   "from": 239,
+   "to": 263,
+   "space": "screen",
+   "camera": "no camera: the 'landing zoom x1.571 f244-f256' of vre motion is the target growing",
+   "keyframes": [
+    245,
+    263
+   ]
+  }
+ ],
+ "mechanics": [
+  {
+   "id": "designs",
+   "name": "The nine tile designs",
+   "scene": "lattice",
+   "from": 1,
+   "to": 175,
+   "principle": "concentric bands in the diamond metric |dx|+|dy| (r from the tile centre; [colour, r_outer, r_inner]), or stripes clipped to the tile; 'ink' = blue #0668b1 or magenta #e21977, 'bg' = nothing drawn; the whole frame is then shaded (effects.shading)",
+   "tables": [
+    {
+     "title": "Designs",
+     "columns": [
+      "design",
+      "construction"
+     ],
+     "rows": [
+      [
+       "D1 solid",
+       "[[\"ink\", 150, 0]]"
+      ],
+      [
+       "D2 framed",
+       "[[\"ink\", 150, 126], [\"#e3e3e3\", 126, 100], [\"ink\", 100, 91], [\"#ffffff\", 90, 86], [\"ink\", 86, 0]]"
+      ],
+      [
+       "D3 multi-outline",
+       "[[\"ink\", 150, 137], [\"#ffffff\", 136, 132], [\"ink\", 131, 122], [\"#ffffff\", 121, 117], [\"ink\", 116, 109], [\"#ffffff\", 108, 104], [\"ink\", 104, 0]]"
+      ],
+      [
+       "D4 outline",
+       "[[\"ink\", 150, 105], [\"bg or #fefefe\", 105, 0]]"
+      ],
+      [
+       "D5 target",
+       "[[\"ink\", 116, 83], [\"bg\", 83, 47], [\"ink\", 47, 24], [\"bg\", 24, 0]]"
+      ],
+      [
+       "D6 thin hatch /",
+       "{\"stripe_width\": 4, \"period_perpendicular\": 10.9, \"orientation\": \"parallel to the upper-left side (lower-left to upper-right)\", \"count\": 20, \"between\": \"bg\"}"
+      ],
+      [
+       "D7 hairline hatch \\",
+       "{\"stripe_width\": 2, \"period_perpendicular\": 13.7, \"orientation\": \"upper-left to lower-right\", \"between\": \"bg\"}"
+      ],
+      [
+       "D8 thick hatch \\",
+       "{\"border\": [\"ink\", 150, 142], \"line\": [\"#ffffff\", 141, 139], \"inside\": \"ink stripes upper-left to lower-right, light gaps 3 px, period 13.8 perpendicular\"}"
+      ],
+      [
+       "D9 horizontal stripes",
+       "{\"stripe_height\": 3.5, \"period\": 18.75, \"phase\": \"stripe centres y = 371.5 + 18.75 n (f118, x=1097)\", \"between\": \"bg\"}"
+      ]
+     ],
+     "source": "vre profile rows y=220/373/525/678 at f118 and y=373 at f52; zoom_f0118_6.png for orientations"
+    }
+   ]
+  },
+  {
+   "id": "fold",
+   "name": "Fold-out of the row",
+   "scene": "row",
+   "from": 1,
+   "to": 51,
+   "principle": "each half-diamond (triangle with its base on y=373) appears by unfolding about that base line: its visible height = 150 x h(k), apex moving away from the line; the base stays put. A tile = an upper and a lower triangle unfolded at different times.",
+   "counts": {
+    "triangles": 10,
+    "frames per fold": 6,
+    "overshoot": "7-8 %"
+   },
+   "tables": [
+    {
+     "title": "Fold curve (visible height / 150), from the first visible frame k",
+     "columns": [
+      "k+0",
+      "k+1",
+      "k+2",
+      "k+3",
+      "k+4",
+      "k+5",
+      "k+6"
+     ],
+     "rows": [
+      [
+       0.28,
+       0.88,
+       1.05,
+       1.07,
+       1.08,
+       1.04,
+       1.0
+      ]
+     ],
+     "source": "vre profile, vertical through each apex, every frame (notes/study.md)"
+    },
+    {
+     "title": "Order of the folds",
+     "columns": [
+      "k (first visible frame)",
+      "tile centre x",
+      "colour",
+      "half",
+      "direction"
+     ],
+     "rows": [
+      [
+       1,
+       640,
+       "magenta",
+       "upper",
+       "up"
+      ],
+      [
+       8,
+       335,
+       "blue",
+       "lower",
+       "down"
+      ],
+      [
+       13,
+       945,
+       "blue",
+       "lower",
+       "down"
+      ],
+      [
+       18,
+       640,
+       "magenta",
+       "lower",
+       "down"
+      ],
+      [
+       20,
+       1250,
+       "magenta",
+       "upper",
+       "up"
+      ],
+      [
+       24,
+       335,
+       "blue",
+       "upper",
+       "up"
+      ],
+      [
+       30,
+       30,
+       "magenta",
+       "upper",
+       "up"
+      ],
+      [
+       34,
+       945,
+       "blue",
+       "upper",
+       "up"
+      ],
+      [
+       41,
+       1250,
+       "magenta",
+       "lower",
+       "down"
+      ],
+      [
+       45,
+       30,
+       "magenta",
+       "lower",
+       "down"
+      ]
+     ],
+     "source": "vre profile per frame (k=13 read on the strip s1_a)"
+    }
+   ]
+  },
+  {
+   "id": "pop",
+   "name": "Tile pop-in",
+   "scene": "lattice",
+   "from": 56,
+   "to": 105,
+   "principle": "a tile is born as a dot at its cell centre and scales up uniformly about its centre to full size in 5 frames; motion blur softens it while it grows",
+   "tables": [
+    {
+     "title": "Scale per frame from the last empty frame",
+     "columns": [
+      "+0",
+      "+1",
+      "+2",
+      "+3",
+      "+4",
+      "+5"
+     ],
+     "rows": [
+      [
+       0,
+       0.07,
+       0.35,
+       0.74,
+       0.97,
+       1.0
+      ]
+     ],
+     "source": "profile half-widths of (0,0) f72-f77 and (-3,-1) f98-f103; vre ease: easeInOutQuad, cubic-bezier(0.459,-0.036,0.514,1.114)"
+    }
+   ]
+  },
+  {
+   "id": "tiles",
+   "name": "Life of the 15 lattice tiles",
+   "scene": "lattice",
+   "from": 1,
+   "to": 175,
+   "principle": "cells (a,b), centre (640+152.5a, 373+152.5b), a+b even. Each tile is born (fold, pop or wipe), gets its decoration grown from its centre, may jump to another cell, then leaves the frame in a straight line with an accelerating move. Dates: vre watch on each cell (arrive/leave windows), directions observed on every-frame strips.",
+   "counts": {
+    "tiles": 15,
+    "cells filled at f118": 15,
+    "tiles moved between cells": 4
+   },
+   "tables": [
+    {
+     "title": "Tiles",
+     "columns": [
+      "id",
+      "design",
+      "first cell",
+      "birth",
+      "decoration",
+      "move",
+      "exit"
+     ],
+     "rows": [
+      [
+       "T1",
+       "magenta framed",
+       "(0,0)",
+       "fold up f1, fold down f18",
+       "framed f24-f29",
+       "(0,0)->(1,-1) f63-f70",
+       "up-left f156-f164"
+      ],
+      [
+       "T2",
+       "blue thin hatch /",
+       "(-2,0)",
+       "fold down f8, fold up f24",
+       "hatch f37-f42",
+       "-",
+       "up-left, slow, fading f155-f175"
+      ],
+      [
+       "T3",
+       "blue multi-outline",
+       "(2,0)",
+       "fold down f13, fold up f34",
+       "rings f44-f53",
+       "(2,0)->(0,2) f70-f78",
+       "down f136-f143"
+      ],
+      [
+       "T4",
+       "magenta horizontal stripes",
+       "(4,0)",
+       "fold up f20, fold down f41",
+       "stripes f55-f59 (wipe from right)",
+       "(4,0)->(3,1) f76-f87 (pale f80-f84)",
+       "right f141-f147"
+      ],
+      [
+       "T5",
+       "magenta outline",
+       "(-4,0)",
+       "fold up f30, fold down f45",
+       "hole f53-f56",
+       "(-4,0)->(-3,1) f74-f79",
+       "down-left f127-f131"
+      ],
+      [
+       "T6",
+       "magenta target",
+       "(-1,1)",
+       "pop f56-f58",
+       "hole f60-f62, inner f63-f66, inner hole f67-f69",
+       "-",
+       "down-left f160-f168"
+      ],
+      [
+       "T7",
+       "blue frame white inside",
+       "(0,0)",
+       "pop f73-f77",
+       "white hole f76-f78",
+       "-",
+       "stays: morph f157"
+      ],
+      [
+       "T8",
+       "blue target",
+       "(4,2)",
+       "pop f76-f82",
+       "rings f80-f85",
+       "-",
+       "right f130-f136"
+      ],
+      [
+       "T9",
+       "magenta hairline hatch \\",
+       "(-1,-1)",
+       "lines wipe in f86-f88",
+       "-",
+       "-",
+       "up, pale f137-f143"
+      ],
+      [
+       "T10",
+       "magenta thin hatch /",
+       "(1,1)",
+       "lines wipe in f88-f90",
+       "-",
+       "-",
+       "down-left f148-f154"
+      ],
+      [
+       "T11",
+       "blue framed",
+       "(-4,0)",
+       "pop f90-f93",
+       "bands f94-f98",
+       "-",
+       "left f133-f141"
+      ],
+      [
+       "T12",
+       "magenta solid",
+       "(3,-1)",
+       "pop f92-f95",
+       "-",
+       "-",
+       "up-left f143-f147"
+      ],
+      [
+       "T13",
+       "magenta multi-outline",
+       "(-3,-1)",
+       "pop f99-f102",
+       "lines f104-f112",
+       "-",
+       "up-right f148-f153"
+      ],
+      [
+       "T14",
+       "blue thick hatch \\",
+       "(2,0)",
+       "stripes wipe in f100-f102",
+       "-",
+       "-",
+       "down-right f158-f168"
+      ],
+      [
+       "T15",
+       "blue solid",
+       "(0,-2)",
+       "pop f102-f105",
+       "-",
+       "-",
+       "up f124-f128"
+      ]
+     ],
+     "source": "notes/cell_watch.txt + strips build_a, build_b, exit_a, exit_b"
+    }
+   ],
+   "series": [
+    {
+     "title": "T2 exit: position of its lower-right edge along the diagonal x=y (index = distance from (0,0) along it)",
+     "columns": [
+      "image",
+      "index"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       154,
+       606
+      ],
+      [
+       155,
+       605
+      ],
+      [
+       156,
+       603
+      ],
+      [
+       157,
+       599
+      ],
+      [
+       158,
+       593
+      ],
+      [
+       159,
+       585
+      ],
+      [
+       160,
+       574
+      ],
+      [
+       161,
+       561
+      ],
+      [
+       162,
+       545
+      ],
+      [
+       163,
+       527
+      ],
+      [
+       164,
+       507
+      ],
+      [
+       165,
+       476
+      ],
+      [
+       166,
+       451
+      ],
+      [
+       167,
+       419
+      ],
+      [
+       168,
+       382
+      ],
+      [
+       169,
+       340
+      ],
+      [
+       170,
+       292
+      ],
+      [
+       171,
+       236
+      ],
+      [
+       172,
+       179
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "morph",
+   "name": "Last tile to square",
+   "scene": "square",
+   "from": 157,
+   "to": 171,
+   "principle": "frame tile fills from the centre, rotates 45 deg into an axis-aligned square while a hole opens, its outline vanishes as a new small square grows at the centre and hollows into a 154 px outline",
+   "tables": [
+    {
+     "title": "States",
+     "columns": [
+      "image",
+      "state"
+     ],
+     "rows": [
+      [
+       157,
+       "blue frame r150->105, white inside"
+      ],
+      [
+       158,
+       "solid blue diamond r~15 at centre; frame starts thinning outward"
+      ],
+      [
+       160,
+       "inner diamond r~55, frame thin"
+      ],
+      [
+       161,
+       "inner r~95, frame ~3 px"
+      ],
+      [
+       162,
+       "solid diamond r~150 (blurred)"
+      ],
+      [
+       163,
+       "rotating (octagon), white dot at centre"
+      ],
+      [
+       164,
+       "octagon, hole ~45 wide"
+      ],
+      [
+       165,
+       "rounded square, hole ~110"
+      ],
+      [
+       166,
+       "axis-aligned square ~300 wide, thick frame"
+      ],
+      [
+       167,
+       "thin outline ~300 wide, blue dot at centre"
+      ],
+      [
+       168,
+       "outline faint; solid square ~85 at centre"
+      ],
+      [
+       169,
+       "square ~140, white dot"
+      ],
+      [
+       170,
+       "square ~155, hole ~55"
+      ],
+      [
+       171,
+       "outline 154, stroke 12 (settled)"
+      ]
+     ],
+     "source": "strip morph.png (O, sizes approximate, read at x0.8) + regions f176 (M)"
+    }
+   ]
+  },
+  {
+   "id": "fill",
+   "name": "Liquid fill of the square",
+   "scene": "square",
+   "from": 180,
+   "to": 187,
+   "principle": "blue fills the inside of the outline from the top; the front is a soft wave (+-15 px) that changes side each frame",
+   "tables": [
+    {
+     "title": "Fill front y (inside 316-446)",
+     "columns": [
+      "image",
+      "x=590",
+      "x=640",
+      "x=690"
+     ],
+     "rows": [
+      [
+       180,
+       319,
+       338,
+       343
+      ],
+      [
+       181,
+       334,
+       359,
+       358
+      ],
+      [
+       182,
+       360,
+       368,
+       359
+      ],
+      [
+       183,
+       386,
+       388,
+       362
+      ],
+      [
+       184,
+       399,
+       409,
+       398
+      ],
+      [
+       185,
+       410,
+       437,
+       434
+      ],
+      [
+       186,
+       422,
+       456,
+       438
+      ],
+      [
+       187,
+       456,
+       456,
+       456
+      ]
+     ],
+     "source": "vre profile vertical, every frame"
+    }
+   ]
+  },
+  {
+   "id": "bar",
+   "name": "Square to bar to dash",
+   "scene": "bar",
+   "from": 188,
+   "to": 238,
+   "principle": "the filled square (x 564-717, y 302-456) stretches right off-screen, then its left end runs to x=0, it thins to 13 px, both ends close in to a 122 px dash which holds, breathes, contracts",
+   "series": [
+    {
+     "title": "left and right ends (x) along y=380",
+     "columns": [
+      "image",
+      "left",
+      "right"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       188,
+       564,
+       717
+      ],
+      [
+       189,
+       564,
+       767
+      ],
+      [
+       190,
+       564,
+       859
+      ],
+      [
+       191,
+       564,
+       964
+      ],
+      [
+       192,
+       564,
+       1080
+      ],
+      [
+       193,
+       564,
+       1204
+      ],
+      [
+       194,
+       564,
+       1280
+      ],
+      [
+       198,
+       564,
+       1280
+      ],
+      [
+       199,
+       557,
+       1280
+      ],
+      [
+       200,
+       535,
+       1280
+      ],
+      [
+       201,
+       494,
+       1280
+      ],
+      [
+       202,
+       430,
+       1280
+      ],
+      [
+       203,
+       345,
+       1280
+      ],
+      [
+       204,
+       247,
+       1280
+      ],
+      [
+       205,
+       152,
+       1280
+      ],
+      [
+       206,
+       81,
+       1280
+      ],
+      [
+       207,
+       35,
+       1280
+      ],
+      [
+       208,
+       9,
+       1280
+      ],
+      [
+       209,
+       1,
+       1280
+      ],
+      [
+       214,
+       0,
+       1280
+      ],
+      [
+       215,
+       26,
+       1275
+      ],
+      [
+       216,
+       112,
+       1254
+      ],
+      [
+       217,
+       270,
+       1212
+      ],
+      [
+       218,
+       464,
+       1155
+      ],
+      [
+       219,
+       671,
+       1100
+      ],
+      [
+       220,
+       817,
+       1063
+      ],
+      [
+       221,
+       896,
+       1044
+      ],
+      [
+       222,
+       918,
+       1039
+      ],
+      [
+       224,
+       911,
+       1039
+      ],
+      [
+       225,
+       905,
+       1039
+      ],
+      [
+       226,
+       905,
+       1039
+      ],
+      [
+       227,
+       911,
+       1039
+      ],
+      [
+       228,
+       918,
+       1039
+      ],
+      [
+       235,
+       918,
+       1039
+      ],
+      [
+       236,
+       921,
+       1036
+      ],
+      [
+       237,
+       931,
+       1027
+      ],
+      [
+       238,
+       933,
+       1023
+      ]
+     ]
+    },
+    {
+     "title": "top and bottom (y) at x=1000",
+     "columns": [
+      "image",
+      "top",
+      "bottom"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       207,
+       302,
+       456
+      ],
+      [
+       208,
+       310,
+       448
+      ],
+      [
+       209,
+       323,
+       435
+      ],
+      [
+       210,
+       337,
+       421
+      ],
+      [
+       211,
+       350,
+       407
+      ],
+      [
+       212,
+       363,
+       394
+      ],
+      [
+       213,
+       372,
+       385
+      ],
+      [
+       238,
+       372,
+       385
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Dart and target",
+   "scene": "target",
+   "from": 239,
+   "to": 256,
+   "principle": "the dash darts left and shrinks to a dot, which inflates into a disc; a hole opens (ring), a dot is born in it and inflates, its own hole opens",
+   "series": [
+    {
+     "title": "visible extent along y=380 during the dart (motion blur included)",
+     "columns": [
+      "image",
+      "left",
+      "right"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       238,
+       933,
+       1023
+      ],
+      [
+       239,
+       896,
+       976
+      ],
+      [
+       240,
+       729,
+       823
+      ],
+      [
+       241,
+       474,
+       590
+      ],
+      [
+       242,
+       328,
+       392
+      ],
+      [
+       243,
+       296,
+       330
+      ]
+     ]
+    },
+    {
+     "title": "radii about (309,381)",
+     "columns": [
+      "image",
+      "outer",
+      "hole",
+      "inner disc",
+      "inner hole"
+     ],
+     "space": "screen",
+     "points": [
+      [
+       243,
+       13,
+       0,
+       0,
+       0
+      ],
+      [
+       244,
+       75,
+       0,
+       0,
+       0
+      ],
+      [
+       245,
+       125.5,
+       0,
+       0,
+       0
+      ],
+      [
+       246,
+       130,
+       0,
+       0,
+       0
+      ],
+      [
+       247,
+       128,
+       28,
+       0,
+       0
+      ],
+      [
+       248,
+       128.5,
+       77,
+       0,
+       0
+      ],
+      [
+       249,
+       128.5,
+       96.5,
+       3.5,
+       0
+      ],
+      [
+       250,
+       128.5,
+       92,
+       30,
+       0
+      ],
+      [
+       251,
+       128.5,
+       92.5,
+       52.5,
+       0
+      ],
+      [
+       252,
+       128.5,
+       92.5,
+       52.5,
+       2
+      ],
+      [
+       253,
+       128.5,
+       92.5,
+       52.5,
+       16
+      ],
+      [
+       254,
+       128.5,
+       92.5,
+       52.5,
+       30
+      ],
+      [
+       255,
+       128.5,
+       92.5,
+       52.5,
+       31.5
+      ],
+      [
+       256,
+       128.5,
+       92.5,
+       52.5,
+       28.5
+      ],
+      [
+       263,
+       128.5,
+       92.5,
+       52.5,
+       28.5
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 0,
+   "element": "plate",
+   "event": "background only"
+  },
+  {
+   "frame": 1,
+   "element": "row",
+   "event": "folds start (mechanics.fold)"
+  },
+  {
+   "frame": 24,
+   "element": "row tiles",
+   "event": "decorations grow (f24-f59)"
+  },
+  {
+   "frame": 56,
+   "element": "lattice",
+   "event": "pops, wipes and cell jumps (mechanics.tiles) until f112"
+  },
+  {
+   "frame": 112,
+   "element": "lattice",
+   "event": "complete and still until f124"
+  },
+  {
+   "frame": 124,
+   "element": "lattice",
+   "event": "exits one by one until f175"
+  },
+  {
+   "frame": 157,
+   "element": "last tile",
+   "event": "morph to square (mechanics.morph)"
+  },
+  {
+   "frame": 180,
+   "element": "square",
+   "event": "liquid fill (mechanics.fill)"
+  },
+  {
+   "frame": 188,
+   "element": "bar",
+   "event": "stretch, thin, shrink to dash (mechanics.bar)"
+  },
+  {
+   "frame": 239,
+   "element": "dash",
+   "event": "dart left, disc, target (mechanics.target)"
+  },
+  {
+   "frame": 256,
+   "element": "target",
+   "event": "held to the end f263"
+  }
+ ],
+ "media": [],
+ "effects": {
+  "background": {
+   "kind": "radial gradient fixed on screen for the whole clip (M: profiles on f0, f30, f100, f160, f180, f230, f263)",
+   "center": [
+    640,
+    365
+   ],
+   "shape": "circle",
+   "luma_by_distance": [
+    [
+     0,
+     254
+    ],
+    [
+     40,
+     254
+    ],
+    [
+     80,
+     253
+    ],
+    [
+     120,
+     249
+    ],
+    [
+     160,
+     245
+    ],
+    [
+     200,
+     239
+    ],
+    [
+     240,
+     230
+    ],
+    [
+     280,
+     220
+    ],
+    [
+     320,
+     210
+    ],
+    [
+     360,
+     199
+    ],
+    [
+     400,
+     191
+    ],
+    [
+     440,
+     185
+    ],
+    [
+     480,
+     179
+    ],
+    [
+     520,
+     173
+    ]
+   ],
+   "beyond": "#adadad (173) flat to the corners",
+   "tint": "neutral; mid-tones 2-3 levels warmer (B below R)"
+  },
+  "shading": {
+   "rule": "every shape is darker the farther it is from (640,365), in screen space (a moving shape changes tone as it moves)",
+   "blue_by_distance": [
+    [
+     130,
+     "#0668b1"
+    ],
+    [
+     210,
+     "#176aa9"
+    ],
+    [
+     300,
+     "#19639b"
+    ],
+    [
+     345,
+     "#195f93"
+    ],
+    [
+     360,
+     "#155c90"
+    ],
+    [
+     450,
+     "#0a4e83"
+    ],
+    [
+     610,
+     "#01457a"
+    ]
+   ],
+   "magenta_by_distance": [
+    [
+     150,
+     "#e21977"
+    ],
+    [
+     480,
+     "#a21557"
+    ],
+    [
+     610,
+     "#9b0e51"
+    ]
+   ],
+   "how_to": "I: draw flat base colours, then multiply the whole frame by the background falloff (factor = luma/254: 1.0 at the centre, 0.68 beyond r 520). Far values match exactly (#0668b1 x 0.68 = #04477a vs #01457a measured); at d 200-360 the measured blues are slightly less saturated (R up to +15) than a pure multiply: check against the table."
+  },
+  "motion_blur": {
+   "present": true,
+   "shutter_deg": 180,
+   "level": "I: bar right end moving ~110 px/frame has a ~45-50 px soft edge (f190-f193)"
+  },
+  "fold_lighting": {
+   "level": "O, approximate",
+   "rule": "a triangle that is folding is lit during its first 3 frames: blue down-fold f8-f9 near hinge #6c9fcc, tip #89a8c1 (rest #2b6fa4); magenta up-fold f1 hinge #a4084e, tip #eba1c0; back to the flat colour at k+3"
+  },
+  "grain": "none (sigma 0.34)",
+  "glow": "none",
+  "chromatic_aberration": "none seen"
+ },
+ "priorities": [
+  "The look of the plate: light radial vignette fixed on screen, and the same darkening applied to every shape (dark edge tiles are the same magenta).",
+  "Timing to the frame of the 10 folds and their overshooting curve.",
+  "Lattice geometry: 300 px diamonds on a 152.5 px step, the 15 cells and their 9 designs, the stripe periods.",
+  "Order and direction of the tile exits; the slow fading exit of T2 overlapping the morph.",
+  "The bar sequence as measured end positions per frame, the dash breath and the dart.",
+  "Motion blur 180 deg on everything that moves."
+ ]
+}

@@ -19,8 +19,26 @@ You give it a link or a file (ad, explainer, motion design, reel, trailer). It m
 
 > You don't watch a video. You measure it.
 
+## See it work
+
+<p align="center">
+  <img src="demo/side-by-side.gif" alt="Left: the original video. Right: its reproduction from the blueprint alone." width="100%">
+</p>
+
+**Left**: the first 8.8 seconds of "Abstract Motion graphics" by I-Cheng Lee ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Abstract_Motion_graphics.webm)). **Right**: the same seconds remade by an agent that never saw the video, from the blueprint another agent wrote with this skill. It is a first pass: nothing was corrected or retouched.
+
+| What came through | What did not |
+|---|---|
+| the colors, the background gradient and the shading rule (palette within ΔE 0.9) | how 13 of the 14 tiles leave: only one exit curve was measured, the others were guessed |
+| the geometry: the row, the lattice of 15 tiles, the nine tile designs and their hatching | the tiles that fade while they move: seen, not measured |
+| the timing of the main moves, to the frame (activity curves correlate at 0.91, no lag) | the in-between shapes of a morph, described by eye |
+| motion blur | the lighting of a shape while it folds |
+
+On this video the tools also made mistakes of their own: `vre motion` reported a camera that does not exist, and `vre color` missed the background gradient. And the demo says nothing about sound or text, because this video has neither. The full account, with the blueprint, the numbers and the frames that went wrong, is in [`demo/`](demo/README.md).
+
 ## Contents
 
+- [See it work](#see-it-work)
 - [Install](#install)
 - [Use](#use)
 - [How it works](#how-it-works)
@@ -170,6 +188,7 @@ capy-motion/                  the repository
 │   ├── references/           tools, study method, typography, sound, analysis grid, reproduction, export, transposition, vocabulary
 │   ├── assets/               blueprint and analysis templates, briefs, render engine, review page
 │   └── scripts/              the toolbox: vre.sh (launcher), vre/ (Python package), heavy/ (heavy tools, isolated)
+├── demo/                     one video taken apart and remade: blueprint, comparison, what went wrong
 ├── brand/                    the logo, the colors, the banners (see brand/BRAND.md)
 └── README.md
 ```
