@@ -1,0 +1,13 @@
+{
+  "name": "vre-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic rendering of an HTML page animated by renderAt(t): frame-by-frame capture (headless Chromium), motion blur from sub-frames, ffmpeg encoding.",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

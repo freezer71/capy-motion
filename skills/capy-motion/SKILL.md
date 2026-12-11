@@ -1,0 +1,217 @@
+---
+name: capy-motion
+description: Capy Motion — complete reverse engineering of a video (ad, explainer, motion design, reel, trailer, AI-generated video) from a URL (X, YouTube, Instagram, TikTok…) or a file — cutting, camera moves and animation curves, palette, typography and fonts, on-screen text, music (tempo, key, structure), sound effects, voice, picture/sound sync — measured frame by frame with a local toolbox (`vre`), then gathered into a reproduction blueprint precise enough to remake the video without the original, an analysis (why it works, style and references, a recipe transposable to another product), a compact export package (card, documentation, resources, ready-to-paste prompts for a coding agent, a video model or a music model) and, on request, a clean-room reproduction compared in numbers, or a transposition for another product (inventory of its resources, scenario to fill in, energy measurement, side-by-side review kit). Use it whenever the user wants to break down, reverse-engineer, analyze in detail or understand how a video is made, extract its style, storyboard, rhythm, music, font or animations, take inspiration from it for their own product, or reproduce it — even if they only say "analyze this video", "how was this made?", "why does this work?", "I want the same one for my product", "what font / music / style is this?", or paste a video link asking what makes it effective, or name "Capy Motion".
+---
+
+# Capy Motion — video reverse engineering: you don't watch a video, you measure it
+
+Two ideas carry the whole method.
+
+1. **You do not see motion and you hear nothing.** You see still frames and you read numbers. The `vre` toolbox makes both: consecutive frames to read an animation, camera trajectories, easing curves, exact colors, texts dated to the frame, the beat grid of the music. Everything you write rests on a measurement (with its frame number, `f123`) or on a frame you actually opened.
+2. **A blueprint is complete when someone who has never seen the video can remake it.** That is the test: a "clean room" reproduction, made by an agent that has only the blueprint, then compared to the original with the same tools. Each gap points to a piece of information the blueprint was missing.
+
+## When to use this skill
+
+- Break down a video: how it is made, what style, what animations, what typography, what music, what rhythm.
+- Understand why it works and how it explains its product.
+- Draw a recipe from it for another product, or reproduce it.
+- Answer a precise question ("what font?", "what tempo?", "what does the camera do at 0:05?"): a single command is often enough, see the table of tools.
+
+This skill is not for writing the script of a new video or for generating shots: for that, the `video-pedagogique` and `prompt-video-ia` skills if they are installed. It supplies them with material.
+
+## Guiding principles for answers
+
+- **Measure before asserting.** Cite the frame (`f79`), the value, and the tool when it is not obvious.
+- **Three levels, never mixed**: *measured* (a tool says so), *observed* (it can be seen on a given frame), *interpreted* (hypothesis, with its clue). Sound is never "heard": it is measured or labeled by a model.
+- **Look at your check images.** Every tracking or measuring tool produces a sheet: open it before believing the number.
+- **Take notes as you go** in `notes/study.md` of the analysis folder: a complete study is long, and what is not written down is lost.
+- **Everything local.** The network is used only to download the video, free fonts and, once, models (transcription, sound tagging): it is announced each time.
+- **Have someone else judge what you cannot judge.** A made video (reproduction, transposition, new pass) is delivered with its review kit (`$VRE review`), not with a "it is well reproduced": the person watches the two videos side by side, jumps from one gap to the next, and their remarks come back to you dated to the frame.
+- **Deliver files**, and in the answer a short summary: what was found, where the files are, what was not checked.
+
+## Getting started
+
+The toolbox is in `scripts/` of this skill. A single entry point, which installs its Python environment on the first call (it needs `uv`, `ffmpeg`, `yt-dlp`):
+
+```bash
+VRE="<folder of this skill>/scripts/vre.sh"
+$VRE --help                      # all the commands
+$VRE selftest                    # checks the installation on a synthetic video with known ground truth (≈ 1 min)
+$VRE all "https://x.com/…/status/…"   # full extraction → ./analyses/<name>/
+```
+
+Each video has its **analysis folder**: `source/` (video and metadata of the post), `data/` (measurements in JSON), `frames/` (sheets, keyframes), `viz/` (timelines, palettes, spectrograms), `probes/` (outputs of the on-demand tools), `notes/`, then the deliverables `OVERVIEW.md`, `blueprint.json`, `BLUEPRINT.md`, `ANALYSIS.md`.
+
+## Standard workflow
+
+Do not skip a step: each one rests on the previous one. For a one-off question, steps 1 and 2 are enough, limited to what is asked.
+
+### 1. Extract
+
+```bash
+$VRE all <url or file>           # ingest, shots, sheets, keyframes, motion, color, audio, text, rhythm, overview
+$VRE transcribe <folder>         # if there may be a voice
+$VRE tags <folder>               # puts words on the music and the sound events
+```
+
+Read `OVERVIEW.md` in full, then open `frames/sheets/overview_*.png` and `viz/timeline.png`. You now know what kind of video it is (edited with cuts, continuous animation, mixed), its length in bars, its colors, its texts. Nothing is understood yet.
+
+### 2. Study, frame by frame
+
+Follow `references/study-method.md`. In short:
+
+1. Go through **the whole** video in frame strips (`$VRE strip`) and write what you see, frame by frame, in `notes/study.md`. You come out of it with a table of sequences.
+2. For each tableau (each shot, each state of a long take): **survey it in full**, summarizing nothing. `regions` cuts the frame into all its shapes; you file them into named elements and depth layers (background, midground, subject, foreground, overlay) in `notes/tableaux/<name>.json`; `layers` writes the card, one plan per layer and one detail per element, and rejects the survey as long as a share of the frame is left without an element. It is this survey, not a description in sentences, that carries the style: without it, whoever remakes the video can only guess the drawing. A card describes a still frame: once the tableaux are surveyed, `pieces --all` measures what moves around each one (how each element enters and exits, what lives while the tableau holds, what stays on screen when the scene slides) and writes its notice, the sheet of its states and one strip per moving piece.
+3. For each sequence: **look** (`strip`, `zoom`, `frame --grid`) → **name** each element and each move → **measure** (layout: `layout`, `measure`, `pick`; motion: `campath`, `track`, `watch --follow`, `ease`; text: `text`, `ocr`, `font`; sound: `spectro`) → **note**.
+4. Check your key events against the music: `$VRE rhythm <folder> --events "15:title,79:click,113:video revealed"`.
+
+The level of detail aimed at: anything a reproducer would have to guess is a gap.
+
+### 3. Write the reproduction blueprint
+
+```bash
+$VRE campath <folder> --from f61 --to f375 --ref f172 --every 3   # one trajectory per scene with a moving camera
+$VRE fonts-fetch ; $VRE font <folder> --t f40 --box x,y,w,h --text "…"   # closest font for each role
+$VRE cues <folder>                                                 # editable sound cue sheet
+$VRE blueprint <folder>                                            # gathers the measurements into blueprint.json
+```
+
+Then write `BLUEPRINT.md` from `assets/blueprint-template.md`: conventions and spaces, structure, visual system (colors, typography, effects), dimensioned components, frame-by-frame timeline of each scene, embedded media described, soundtrack, priorities. Fill in `blueprint.json` the sections that only the eye can fill (`tokens`, `fonts`…), and **store as data what another agent must not have to guess**: `scenes` (the space of each scene: the screen, or the world of a trajectory), `components` (the elements dimensioned in that space) and `mechanics` (each animated device as tables: counts, start and end frames, paths). What stays in sentences in the blueprint does not go into the export package: two agents who had only the package had to guess a layout and the number of pieces in a cycle that had in fact been measured. Shape of these sections: `references/export.md`, § 4.
+
+### 4. Analyze
+
+Write `ANALYSIS.md` from `assets/analysis-template.md`, with the grid of `references/analysis-grid.md`: the hook, the way the message is explained, the rhythm (bar-by-bar table), the mood, the references and the probable production, and above all **the transposable recipe** — what is the technique, separated from what is the brand.
+
+### 5. Reproduce and compare (when asked, or to prove the blueprint)
+
+Follow `references/reproduction.md`: a `reproductions/<name>/` folder that contains only the blueprint, the render engine (`assets/renderer/`), the fonts and the resynthesized soundtrack (`$VRE synth`); a fresh agent, launched with `assets/reproduction-brief.md`, which never sees the original; then
+
+```bash
+$VRE compare <analysis folder> reproductions/<name>/out/reproduction.mp4
+```
+
+A good score is not enough: read the exhaustive check, look at `details_full_resolution_*.png`, have all the frames reviewed (`compare --all-frames`) by a fresh agent, then measure the original where it diverges (`glow`, `bands`, `zoom`) and correct **the blueprint** with numbers. Start again. Two levels of proof, to be stated clearly: *strict clean room* (descriptions only, substitute media, resynthesized sound) and *with extracted resources* (`$VRE assets` for the embedded shots, original sound track). It is long and costly: warn the user before committing to it if they did not ask for it. To look at a precise frame of the rendered file without analyzing it, `$VRE stills`; to have it judged in playback by the user, `$VRE review <analysis folder> <reproduction>` (step 7, review).
+
+### 6. Export (to reuse the analysis)
+
+When the user wants to reuse the video — remake it elsewhere, transpose its recipe, give it to a generation model — condense the analysis into a package:
+
+```bash
+$VRE export <analysis folder> --init     # skeleton of notes/export.json: what is judged
+$VRE export <analysis folder> --zip      # card.json, CARD.md, prompts/, assets/, bricks/, sequences/ → export/
+$VRE export <analysis folder> --only transitions,sound --sequence 2   # only these modules → export-selection/
+$VRE export <analysis folder> --check    # rereads a package already written, without rewriting anything
+```
+
+The package is modular: one standalone brick per dimension (transitions, camera, layout, mechanics, music, style…) and one module per sequence, so as to take only what is of interest (`--list` shows them). Each piece of data and each file exists in it only once. Write `notes/export.json` from your analysis (theme, role of each sequence, transitions, motion vocabulary, rules, English versions for the video models) before running the export: without it the package contains only what is measured, and the command lists what is missing. The export rereads its package before handing back: it must not contradict itself, cut a text, or repeat itself, and the command exits with an error otherwise. A rejected package is corrected in the analysis (a written rule left on an old number, a misread text), not in the package. Then open the dimensioned plans of `bricks/layout/`: each box must fall on its element, otherwise a dimension or a space is wrong. This check does not see a written sentence that the measurements contradict: before handing over a package that will be used to remake the video, have it **read blind** by a fresh agent that has only this folder and about fifteen precise production questions (`references/export.md`, § 6); correct at the source what it finds. Reread `CARD.md` and the prompts, then give the user the path of the package and tell them which file to start with depending on their goal. Details: `references/export.md`.
+
+### 7. Transpose for another product ("the same one for my product")
+
+Follow `references/transposition.md`. It is not a reproduction: the story changes, only the kind of animation, the rhythm and the sound remain.
+
+```bash
+$VRE export <analysis folder> --transpose -o transpositions/<product>/modules   # the bricks without the subject, and SCENARIO.md to fill in
+$VRE kit <project folder> -o transpositions/<product>/product                  # what the product owns: animations, photos, fonts, colors, where it is used
+$VRE cutout <animation on a plain background> -o …                             # characters and objects cut out, frame by frame
+$VRE stills <the delivered video> --frames 1,7,15,300-312 -o …                  # check of the scenario: the frames it names, pulled from the final file
+$VRE review <analysis folder> <the delivered video> -o transpositions/<product>/review --open
+                                                                               # review: energy measurement, then the kit to have judged (side by side, sheets, page)
+```
+
+Four rules, each paid for by a failed trial. **Ask for the project folder**, not just the public website: the brand resources are there, in better quality. **Write the scenario from what the product really does**, on the grid and the key moments of the reference, inventing nothing. **Do not hand the energy meter to the agent that makes the video**: it receives the cue sheet (where the key moments are), the measurement is done at review. **Never judge the result on still frames**: `review` measures the energy and prepares the review kit; check the scenario on sheets, then open the kit's `index.html` for the user, telling them what you could not judge. Their remarks, copied from the page, each carry their frame number: it is these, translated into staging words, that you hand back to whoever makes the video. Review each new pass in the same folder: the table of passes builds itself.
+
+## The toolbox at a glance
+
+| Need | Command | Output |
+|---|---|---|
+| Extract everything at once | `all` | analysis folder + `OVERVIEW.md` |
+| Fetch and probe a video | `ingest` | `meta.json`, audio as wav |
+| Cuts, transitions, pops, pauses | `shots` | `data/shots.json` |
+| Overview / keyframes | `sheets`, `keyframes` | sheets in `frames/sheets/` |
+| Read an animation frame by frame | `strip` | strip of consecutive frames |
+| Sheet of frames from any video file or folder of images, without an analysis folder; a second video underneath | `stills` (`--against`) | numbered sheet: precise frames, ranges, cropped detail with markers |
+| See a detail, read positions | `zoom`, `frame --grid` | enlarged details, graduated frame |
+| What changed, which way it went | `diff`, `trail` | difference map, trail |
+| Camera moves and their curves | `motion` | `data/motion.json`, `viz/motion.png` |
+| Reproducible camera trajectory | `campath` | keyframes `zoom, tx, ty` relative to a reference frame |
+| Link two frames of the same scenery | `align` | exact zoom and offset, without drift |
+| Track an element, fit its curve | `track`, `ease` | trajectory, `cubic-bezier`, spring |
+| At which frame it changes in a zone | `watch --follow` | moments of change, successive states |
+| Palette, accents, background, grain | `color` | `data/color.json`, `viz/palette.png` |
+| Exact color, edge, gradient, glow | `pick`, `profile` | hexadecimal, segments along a line |
+| Dimensions of an element, inventory of a frame | `measure`, `layout` | box, radius, fill, glow; blocks and media |
+| All the shapes of a drawn frame | `regions` | each flat and each gradient: box, tint, stops, silhouette, nesting; numbered map, frame in flats |
+| List of the tableaux to survey, and status of the survey | `tableaux` | one held frame per shot and per state of a long take; `--status`: the table of surveyed tableaux, and what is left |
+| Survey of a tableau by depth layers | `layers` | card per layer and per element (box, share of the frame, tones, tints), one plan per layer, one detail per element; fails if the frame is not filed in full |
+| Construction rules of a video: what repeats from one tableau to the next | `rules` | `tableaux/rules/RULES.md`: the shading (a base, its shadow shape, its light shape, per material), the dimensions of the overlay, the templates per family, the detail density per role and per size, the shape vocabulary; one sheet of examples per role |
+| What moves in a surveyed tableau: dated entries and exits, entry curve frame by frame, moving pieces, pivot, loop, attachment to the scenery or to the screen | `pieces` | `tableaux/<name>/MOTION.md`, `motion.json`, `motion.jpg` (the states of the tableau, from the start to the end of its range), `pieces/` (one strip per element that enters, exits or moves); the card and the rules take it up |
+| Vector drawing of a tableau: its outlines, not just its boxes | `layers` (`drawing.svg`) | each measured shape as a path, filed by layer and by element, in its tint or its gradient; fidelity to the frame quantified in the card; `--all` redoes all the cards |
+| Glow around an element: permanent or flash | `glow` | resting level, flashes (start, peak, end), color, reach |
+| Animated background (bands of light sweeping the screen) | `bands` | position, strength, width, slant frame by frame |
+| Small objects in flight (coins, particles) | `dots` | position, size and count frame by frame, in world space |
+| Map of a scatter of objects (constellation, crowd) | `blobs` | position, size, color and frame of appearance of each object, in world space |
+| Texts over time, sizes, entries/exits | `text`, `ocr` | `data/text.json`, `viz/text_timeline.png` |
+| Closest font | `font`, `fonts-fetch` | measured ranking + comparison sheet |
+| Music, sound effects, levels, beat grid | `audio`, `spectro` | `data/audio.json`, annotated spectrograms |
+| Voice, nature of the music | `transcribe`, `tags` | `data/speech.json`, `data/audio_tags.json` |
+| Picture/sound sync, bar by bar | `rhythm` (`--events`) | `data/rhythm.json`, `viz/timeline.png` |
+| Numeric skeleton of the blueprint | `blueprint` | `blueprint.json` |
+| Remake a soundtrack | `cues`, `synth` | `audio_cues.json`, wav |
+| Substitute images for the embedded media | `media` | images generated locally from their descriptions |
+| Extract the background alone of a sequence (glows, bands, veils) | `plate` | series of small images of the background, without texts or objects |
+| Extract the embedded media themselves | `assets` | shot rectified frame by frame following the camera, thumbnails, logo |
+| Reusable package: card, documentation, prompts, resources | `export` | `export/` (3 to 5 MB, about ten with the sheets and the model tableaux): `card.json`, `CARD.md`, sixteen bricks, one module per sequence; reread by a consistency check (`--check`) |
+| Have something else drawn in the same style | `export --only drawing` (or `--transpose`) | `bricks/drawing/`: the direction page, the construction rules, one sheet per role, model tableaux as vector drawings, the brief to fill in |
+| Layout and mechanics, with nothing to guess | `export` (bricks `layout`, `mechanics`) | spaces, dimensioned elements, on-screen boxes at the keyframes, dimensioned plans; devices as tables and paths frame by frame |
+| Energy: key moments, what moves in the frame, density of the sound | `energy` | profile and cue sheet of the key moments; `--against`: the measurement alone of another video (gaps per sequence, second by second, key moments found) |
+| Review a made video and have it judged: transposition, reproduction, new pass | `review` | the energy measurement, then the kit: synchronized side-by-side video, sheets on each key moment and each gap, a page to jump from one gap to the next and write down remarks, table of passes |
+| Package for another subject: bricks without the story, scenario to fill in | `export --transpose` | `export-transposition/`: `SCENARIO.md`, `bricks/` |
+| Resources of a product: animations, images, fonts, colors, where they are used | `kit` | `INVENTORY.md`, sheets |
+| Cut out an animation or an image on a plain background | `cutout` | transparent PNG series, check sheet of the edge |
+| Fidelity of a reproduction | `compare` | scores per dimension, exhaustive check (frame by frame, motion, waveform), sheets and side-by-side video; `--all-frames` to review every frame |
+| Check the installation, quantify the precision | `selftest` | 53 checks on a synthetic video (48 without text reading), study, export, transposition and review tools included |
+
+Details of each command, options, limits: `references/tools.md`.
+
+## Architecture of the skill — where to look for what
+
+| Topic | File |
+|---|---|
+| Each command: role, options, outputs, limits | `references/tools.md` |
+| Studying frame by frame: strategy, measurements, traps already met | `references/study-method.md` |
+| Typography: reading the text tracks, identifying a font | `references/typography.md` |
+| Sound: reading the analysis, the cue sheet, what can and cannot be asserted | `references/audio.md` |
+| Why it works, references, transposable recipe | `references/analysis-grid.md` |
+| Clean-room reproduction, render engine, comparison | `references/reproduction.md` |
+| Export package: contents, layout and mechanics to store in `blueprint.json`, consistency check, what must be written, prompts | `references/export.md` |
+| Transposing for another product: resources, scenario, production, review | `references/transposition.md` |
+| Exact words to describe cuts, camera, animations, typography, sound | `references/vocabulary.md` |
+
+## Ready-to-use templates
+
+| Template | File |
+|---|---|
+| Reproduction blueprint | `assets/blueprint-template.md` |
+| Analysis report | `assets/analysis-template.md` |
+| Brief for the reproducing agent | `assets/reproduction-brief.md` |
+| Brief for an agent that surveys a batch of tableaux | `assets/tableau-survey-brief.md` |
+| Render engine (HTML page → video, motion blur) and animation library | `assets/renderer/` |
+| Review page, filled in by `review` (side-by-side player, timeline of the measurements, remarks to copy) | `assets/review/index.html` |
+
+## Cross-cutting warnings
+
+- **Sound is not listened to.** Tempo, key, levels and moments are measured; the genre and the nature of a sound effect are model labels; the timbre is not described. The track is not identified by its title.
+- **A font is "the closest available"**, with a score. Above 0.85 similarity and clearly ahead of the next one, it is very probably the right one; otherwise it is a substitute.
+- **Embedded media** (filmed or generated shots) are described, not remade: a reproduction replaces them with substitutes, and says so.
+- **Automatic measurements have blind spots**: thin text on a gradient, very blurry frames, very small events. The table of traps in `references/study-method.md` lists them; the study by eye catches them.
+- **Long videos** (more than two or three minutes): extract everything, but study frame by frame only the requested or representative passages, and say so.
+- **Rights.** A reproduction is for understanding. It takes up a third party's brand and texts: it is not published as is. For public use, apply the recipe to your own brand.
+- **Cost.** Every frame opened counts: prefer the numeric outputs when the question is "when" or "where", and crops over full frames.
+
+## Sources
+
+- ffmpeg and ffprobe: https://ffmpeg.org/documentation.html
+- yt-dlp: https://github.com/yt-dlp/yt-dlp
+- OpenCV: https://docs.opencv.org/
+- librosa: https://librosa.org/doc/latest/
+- Apple Vision, text recognition: https://developer.apple.com/documentation/vision/recognizing-text-in-images

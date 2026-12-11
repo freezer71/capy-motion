@@ -1,0 +1,177 @@
+<p align="center">
+  <img src="brand/banner.png" alt="Capy Motion — video reverse engineering" width="100%">
+</p>
+
+# Capy Motion
+
+A skill for [Claude Code](https://claude.com/claude-code) and other coding agents that takes a video apart frame by frame: how it is made, why it works, and how to make another one of the same kind.
+
+```bash
+npx skills add freezer71/capy-motion
+```
+
+You give it a link or a file (ad, explainer, motion design, reel, trailer). It measures everything that can be measured, locally, with its toolbox `vre`, then writes:
+
+- **a reproduction blueprint**: cuts, camera, animation curves, colors, fonts, on-screen text, music, sound effects, all timed to the frame;
+- **an analysis**: the hook, the rhythm, the references, and the recipe to reuse for another product;
+- **an export package**: summary card, drawing rules, model tableaux, prompts ready to hand to a coding agent or a video model;
+- and, on request, **a reproduction** made without seeing the original and then compared to it in numbers, or **a transposition** for your own product.
+
+> You don't watch a video. You measure it.
+
+## Contents
+
+- [Install](#install)
+- [Use](#use)
+- [How it works](#how-it-works)
+- [What you get](#what-you-get)
+- [Limits](#limits)
+- [The repository](#the-repository)
+
+## Install
+
+### What you need
+
+| Tool | Role | Install (macOS) |
+|---|---|---|
+| A coding agent | runs the skill | [Claude Code](https://claude.com/claude-code), or any agent supported by `npx skills` |
+| Node.js | runs `npx skills`, and the render engine when a video is remade | `brew install node` |
+| `uv` | creates the toolbox's Python environment | `brew install uv` |
+| `ffmpeg` | reads and encodes videos | `brew install ffmpeg` |
+| `yt-dlp` | downloads a video from a link | `brew install yt-dlp` |
+
+The skill is developed and tested on macOS (Apple Silicon). On-screen text is read with Apple Vision; elsewhere it falls back to `tesseract`, and that path has not been put to the test.
+
+### With `npx skills`
+
+```bash
+npx skills add freezer71/capy-motion                      # in the current project
+npx skills add freezer71/capy-motion -g                   # for every project (user directory)
+npx skills add freezer71/capy-motion -g -a claude-code    # for Claude Code only
+```
+
+Then open a new session of your agent: the skill `capy-motion` is in its list.
+
+### By hand
+
+```bash
+git clone https://github.com/freezer71/capy-motion.git
+mkdir -p ~/.claude/skills
+ln -s "$PWD/capy-motion/skills/capy-motion" ~/.claude/skills/capy-motion
+```
+
+### Check
+
+```bash
+~/.claude/skills/capy-motion/scripts/vre.sh selftest
+```
+
+The first call installs Python 3.12 and the dependencies into the skill's `scripts/.venv` (about 460 MB); `uv` also keeps its downloads in its own cache. The self-test then builds a synthetic video whose truth is known, analyzes it and compares: it must end on `53/53 checks passed`. It takes about a minute, plus the installation time the first time.
+
+For a project-level install, the path is `.claude/skills/capy-motion/scripts/vre.sh`.
+
+### Remove
+
+```bash
+npx skills remove capy-motion              # when installed with npx skills
+rm ~/.claude/skills/capy-motion            # when linked by hand (the link only)
+rm -rf ~/.cache/vre                        # the fonts downloaded by vre fonts-fetch
+```
+
+## Use
+
+### In Claude Code
+
+Ask in your own words, or call the skill by name:
+
+```
+/capy-motion https://www.youtube.com/watch?v=…
+```
+
+| You ask | You get |
+|---|---|
+| "Analyze this video: <link>" | the full extraction, the reproduction blueprint and the analysis |
+| "What font is this? What tempo? What does the camera do at 0:05?" | a measured answer, with the frame number |
+| "Why does it work?" | the hook, the rhythm, the references, the recipe |
+| "Export the analysis" | the reusable package, proofread by a consistency check |
+| "Reproduce it" | a reproduction made without seeing the original, compared in numbers |
+| "I want the same for my product" | a transposition: same techniques, your story, your assets |
+
+A full study is long: extracting a 20-second video takes a few minutes, the frame-by-frame study and the writing much longer. For a precise question, one measurement is often enough.
+
+### By hand
+
+The toolbox also works on its own. Run it from the folder where you want to keep your analyses:
+
+```bash
+VRE=~/.claude/skills/capy-motion/scripts/vre.sh
+
+$VRE --help                          # the 54 commands
+$VRE <command> --help                # the options of one command
+$VRE all "<link or file>"            # full extraction → ./analyses/<name>/
+$VRE strip analyses/<name> --from f60 --to f84     # an animation, frame by frame
+$VRE export analyses/<name> --zip    # the reusable package → analyses/<name>/export/
+$VRE review analyses/<name> my-video.mp4 --open    # your video against the reference, side by side
+```
+
+Every command is detailed in [`skills/capy-motion/references/tools.md`](skills/capy-motion/references/tools.md).
+
+## How it works
+
+Two ideas carry the method.
+
+1. **Claude does not see motion and hears nothing.** It sees still images and reads numbers. `vre` produces both: strips of consecutive frames, camera trajectories, easing curves, exact colors, dated text, the beat grid of the music. Every statement rests on a measurement, quoted with its frame number (`f123`), or on an image that was actually opened.
+2. **A blueprint is complete when someone who has never seen the video can remake it.** That is the test: an agent that only has the blueprint remakes the video, the two are compared, and every gap points to a piece of information that was missing.
+
+The work follows seven steps, described in [`skills/capy-motion/SKILL.md`](skills/capy-motion/SKILL.md):
+
+| Step | What happens | Main commands |
+|---|---|---|
+| 1. Extract | cuts, camera, colors, sound, text, rhythm | `all`, `transcribe`, `tags` |
+| 2. Study | every tableau surveyed in full, layer by layer; what moves, and how | `strip`, `regions`, `layers`, `pieces`, `rules` |
+| 3. Write the blueprint | trajectories, fonts, sound cue sheet, frame-by-frame timeline | `campath`, `font`, `cues`, `blueprint` |
+| 4. Analyze | why it works, the recipe to reuse | — |
+| 5. Reproduce | a fresh agent remakes the video from the blueprint alone; comparison | `synth`, `compare` |
+| 6. Export | the reusable package, brick by brick | `export` |
+| 7. Transpose | the same for another product, then a side-by-side review | `kit`, `cutout`, `review` |
+
+## What you get
+
+Each video has its analysis folder, created where you run the command:
+
+```
+analyses/<name>/
+├── OVERVIEW.md                    summary of the measurements
+├── BLUEPRINT.md, blueprint.json   the reproduction blueprint
+├── ANALYSIS.md                    why it works, references, recipe
+├── notes/study.md                 the study notes, frame by frame
+├── tableaux/                      one survey per tableau: card, vector drawing, motion notice, rules
+├── export/                        the reusable package: card, bricks, one module per sequence
+└── source/, data/, frames/, viz/, probes/    the video, the measurements, the sheets
+```
+
+## Limits
+
+- **Sound is not listened to.** Tempo, key, levels and timings are measured; the genre and the nature of a sound effect are labels from a model. The track is not identified by its title.
+- **Motion is not seen.** It is read from still frames and curves. A video that was made gets judged by a person, with the review kit (`vre review`).
+- **A font is "the closest one available"**, with a similarity score.
+- **Filmed or generated shots** embedded in a video are described, not remade.
+- **Long videos** (more than two or three minutes) are extracted in full, but reading the on-screen text becomes very slow and several outputs are designed for short videos driven by music.
+- **Rights.** A reproduction is a way to understand. It reuses a third party's brand and texts: it is not published as is. For public use, apply the recipe to your own brand.
+
+Everything runs locally. The network is only used to download the video, free fonts (`vre fonts-fetch`, into `~/.cache/vre/fonts`) and, the first time they are needed, the transcription model (about 2.5 GB) and the sound-tagging model (about 0.8 GB), kept in the Hugging Face cache; every download is announced.
+
+## The repository
+
+```
+capy-motion/                  the repository
+├── skills/capy-motion/       the skill
+│   ├── SKILL.md              the instructions the agent reads: the seven-step method, the table of tools
+│   ├── references/           tools, study method, typography, sound, analysis grid, reproduction, export, transposition, vocabulary
+│   ├── assets/               blueprint and analysis templates, briefs, render engine, review page
+│   └── scripts/              the toolbox: vre.sh (launcher), vre/ (Python package), heavy/ (heavy tools, isolated)
+├── brand/                    the logo, the colors, the banners (see brand/BRAND.md)
+└── README.md
+```
+
+Analyses, reproductions and trials are not versioned (`.gitignore`): they are heavy and made from third-party videos.

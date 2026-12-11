@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root {
+  color-scheme: dark;
+  --plane: #0b0b0b; --surface: #191919; --surface-2: #212121; --surface-3: #2b2b2b;
+  --line: rgba(255, 255, 255, .10); --line-2: rgba(255, 255, 255, .20);
+  --ink: #efefef; --ink-2: #9c9c9c; --ink-3: #747474;
+  --grid: #303030; --axis: #474747;
+  --trial: #338ced; --ref: #9c9c9c;
+  --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d;
+  --focus: #8ab8f5;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--plane); }
+body { margin: 0; background: var(--plane); color: var(--ink); font: 13px/1.45 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- top bar ---------- */
+.top { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.top h1 { font-size: 14px; font-weight: 600; }
+.top-what { display: flex; align-items: baseline; gap: 8px; min-width: 0; color: var(--ink-2); white-space: nowrap; }
+.top-what .file { color: var(--ink); font: 12px var(--mono); }
+.top-what .ref { overflow: hidden; text-overflow: ellipsis; }
+.top-actions { margin-left: auto; display: flex; gap: 8px; position: relative; }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); font-size: 12px; white-space: nowrap; }
+.btn:hover { background: var(--surface-3); border-color: var(--line-2); }
+.btn:active { background: var(--surface-2); }
+.btn[aria-pressed="true"] { background: rgba(255, 255, 255, .13); border-color: var(--line-2); }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: #111; font-weight: 600; }
+.btn.primary:hover { background: #fff; border-color: #fff; }
+.btn.icon { width: 32px; padding: 0; justify-content: center; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+.kbd { font: 11px var(--mono); color: var(--ink-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; line-height: 16px; }
+
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { height: 26px; padding: 0 10px; border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--ink-2); font-size: 12px; white-space: nowrap; }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { color: var(--ink); background: var(--surface-3); }
+.seg button[aria-pressed="true"] { background: rgba(255, 255, 255, .14); color: var(--ink); }
+.seg button:focus-visible { outline-offset: -2px; }
+.seg-label { color: var(--ink-2); font-size: 12px; }
+
+.help { position: absolute; right: 0; top: 36px; width: 300px; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .5); z-index: 30; }
+.help h3 { font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+.help li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; color: var(--ink-2); font-size: 12px; }
+
+/* ---------- grid ---------- */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 384px; gap: 16px; padding: 16px; align-items: start; }
+body.large .layout { grid-template-columns: minmax(0, 1fr); }
+body.large .panel { display: none; }
+@media (max-width: 1080px) { .layout { grid-template-columns: minmax(0, 1fr); } .panel { position: static !important; max-height: none !important; } }
+
+/* ---------- player ---------- */
+.player { position: relative; background: #000; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.player video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #101010; }
+.player video.off { visibility: hidden; }
+.player .novideo { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); padding: 24px; text-align: center; }
+.player:fullscreen { border: 0; border-radius: 0; display: grid; place-items: center; }
+.player:fullscreen video { position: static; width: 100vw; height: auto; max-height: 100vh; }
+
+.transport { display: flex; align-items: center; gap: 10px; padding: 10px 0; flex-wrap: wrap; }
+.transport .group { display: flex; align-items: center; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 4px 0 8px; border-radius: 13px; background: rgba(255, 255, 255, .10); font-size: 12px; white-space: nowrap; }
+.chip button { width: 20px; height: 20px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); line-height: 1; font-size: 14px; }
+.chip button:hover { background: rgba(255, 255, 255, .16); color: var(--ink); }
+.readout { margin-left: auto; display: flex; align-items: baseline; gap: 8px; font: 12px var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.readout .t { color: var(--ink-2); }
+.readout .s { color: var(--ink-2); font-family: var(--sans); max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- measurement timeline ---------- */
+.timeline { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 12px 10px; }
+.timeline-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.timeline-head h2 { font-size: 13px; font-weight: 600; }
+.timeline-head .sub { color: var(--ink-2); font-size: 12px; }
+.legend { margin-left: auto; display: flex; align-items: center; gap: 14px; color: var(--ink-2); font-size: 12px; }
+.legend .key { display: inline-flex; align-items: center; gap: 6px; }
+.legend .key i { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--ref); border-radius: 1px; }
+.legend .key i.trial { border-color: var(--trial); }
+.timeline svg { display: block; width: 100%; user-select: none; -webkit-user-select: none; touch-action: none; }
+.timeline text { font: 11px var(--sans); fill: var(--ink-2); }
+.timeline text.tick { font-variant-numeric: tabular-nums; }
+.timeline text.lane { font-size: 12px; }
+.timeline .hit { cursor: pointer; }
+.timeline .scrub { cursor: ew-resize; }
+.marks { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--ink-2); font-size: 12px; }
+.marks span { display: inline-flex; align-items: center; gap: 6px; }
+.marks svg { width: 12px; height: 12px; flex: none; }
+.tip { position: absolute; z-index: 5; pointer-events: none; min-width: 150px; max-width: 320px; background: var(--surface-3); border: 1px solid var(--line-2); border-radius: 6px; padding: 7px 9px; font-size: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
+.tip .th { font: 11px var(--mono); color: var(--ink-2); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.tip .tr { display: flex; align-items: center; gap: 6px; }
+.tip .tr i { width: 12px; border-top: 2px solid var(--ref); flex: none; }
+.tip .tr i.trial { border-color: var(--trial); }
+.tip .tr b { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 34px; }
+.tip .tr span { color: var(--ink-2); }
+.tip .tx { color: var(--ink); }
+.tip .ts { color: var(--ink-2); margin-top: 2px; }
+.timeline table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.tablewrap { max-height: 300px; overflow: auto; }
+
+/* ---------- panel ---------- */
+.panel { position: sticky; top: 64px; max-height: calc(100vh - 80px); display: flex; flex-direction: column; min-height: 0; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px 10px; }
+.kpi .l { color: var(--ink-2); font-size: 12px; }
+.kpi .v { font-size: 20px; font-weight: 600; line-height: 1.25; }
+.kpi .v small { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button { height: 34px; padding: 0 10px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent; color: var(--ink-2); font-size: 13px; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.tabs .n { color: var(--ink-2); font-weight: 400; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.pane { overflow: auto; min-height: 0; padding: 10px 2px 2px; }
+.empty { color: var(--ink-2); padding: 16px 4px; }
+
+.item { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); margin-bottom: 8px; position: relative; }
+.item.sel { border-color: var(--line-2); background: var(--surface-2); box-shadow: inset 2px 0 0 var(--ink); }
+.item-main { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 9px 12px 6px; border-radius: 8px 8px 0 0; }
+.item-main:hover { background: rgba(255, 255, 255, .04); }
+.item-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.pill { font: 11px var(--mono); font-variant-numeric: tabular-nums; background: rgba(255, 255, 255, .10); color: var(--ink); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+.item-top .t { font: 11px var(--mono); color: var(--ink-2); }
+.item-top .now { margin-left: auto; width: 6px; height: 6px; border-radius: 3px; background: var(--ink); visibility: hidden; }
+.item.now .item-top .now { visibility: visible; }
+.item-title { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.item-title svg { width: 12px; height: 12px; flex: none; }
+.item-text { display: block; color: var(--ink-2); margin-top: 2px; }
+.item-actions { display: flex; align-items: center; gap: 8px; padding: 4px 12px 10px; }
+.item-actions .link { margin-left: auto; }
+.link { border: 0; background: transparent; color: var(--ink-2); font-size: 12px; padding: 2px 4px; border-radius: 4px; }
+.link:hover { color: var(--ink); background: rgba(255, 255, 255, .06); }
+.item-strip { display: block; width: calc(100% - 24px); height: auto; margin: 0 12px 12px; border-radius: 4px; border: 1px solid var(--line); background: #101010; cursor: zoom-in; }
+
+.composer { display: flex; align-items: center; gap: 8px; padding: 2px 0 12px; }
+.composer input { flex: 1; min-width: 0; height: 30px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--plane); }
+.composer input::placeholder { color: var(--ink-3); }
+.composer input:focus-visible { outline-offset: 0; }
+.pane h3 { font-size: 12px; font-weight: 600; color: var(--ink-2); margin: 6px 0 6px; }
+.jug { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.jug:last-child { border-bottom: 0; }
+.jug .w { flex: 1; min-width: 0; }
+.jug .w small { display: block; color: var(--ink-2); font-size: 12px; }
+.rem { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.rem button.go { border: 0; background: transparent; padding: 0; margin-top: 1px; }
+.rem button.go:hover .pill { background: rgba(255, 255, 255, .2); }
+.rem .x { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rem .x small { display: block; color: var(--ink-2); }
+.rem .del { border: 0; background: transparent; color: var(--ink-3); width: 22px; height: 22px; border-radius: 4px; font-size: 15px; line-height: 1; }
+.rem .del:hover { color: var(--ink); background: rgba(255, 255, 255, .08); }
+.copyrow { display: flex; align-items: center; gap: 10px; padding: 12px 0 6px; flex-wrap: wrap; }
+.copyrow .hint { color: var(--ink-2); font-size: 12px; }
+details.preview { margin: 4px 0 8px; }
+details.preview summary { color: var(--ink-2); font-size: 12px; cursor: pointer; padding: 2px 0; }
+details.preview summary:hover { color: var(--ink); }
+details.preview textarea { width: 100%; height: 180px; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--plane); font: 12px/1.5 var(--mono); resize: vertical; }
+
+/* ---------- bottom sections ---------- */
+.section { padding: 8px 16px 20px; }
+.section > h2 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.section > p.sub { color: var(--ink-2); margin-bottom: 12px; max-width: 900px; }
+.moments { display: grid; grid-template-columns: repeat(auto-fill, minmax(640px, 1fr)); gap: 12px; }
+.moment { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.moment.sel { border-color: var(--line-2); box-shadow: inset 2px 0 0 var(--ink); }
+.moment button { display: block; width: 100%; border: 0; background: transparent; text-align: left; padding: 0; }
+.moment button.moment-go:hover { background: rgba(255, 255, 255, .05); }
+.moment button.moment-go:focus-visible, .moment button.moment-img:focus-visible { outline-offset: -2px; }
+.moment button.moment-img { cursor: zoom-in; }
+.moment-head { display: flex; align-items: center; gap: 10px; padding: 9px 12px; flex-wrap: wrap; }
+.moment-head .play { color: var(--ink-2); display: inline-flex; align-items: center; gap: 5px; }
+.moment-head .play svg { width: 10px; height: 10px; fill: currentColor; }
+.moment button.moment-go:hover .play { color: var(--ink); }
+.moment-head .q { color: var(--ink-2); }
+.moment-head .p { margin-left: auto; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.moment-head .p + .play { margin-left: 4px; }
+.moment-head .p b { color: var(--ink); font-weight: 600; }
+.badge { display: inline-flex; align-items: center; gap: 5px; }
+.badge svg { width: 12px; height: 12px; flex: none; }
+.moment img { display: block; width: 100%; height: auto; background: #101010; border-top: 1px solid var(--line); }
+.overview img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #101010; }
+
+table.data { border-collapse: collapse; width: 100%; }
+table.data th, table.data td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.data th { color: var(--ink-2); font-weight: 500; font-size: 12px; position: sticky; top: 0; background: var(--surface); }
+table.data th:first-child, table.data td:first-child { text-align: left; white-space: normal; }
+table.data td .r { color: var(--ink-2); }
+table.data td .f { color: var(--warning); margin-right: 4px; font-size: 10px; }
+.tablecard { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: auto; }
+.note { color: var(--ink-2); max-width: 900px; }
+.note b { color: var(--ink); font-weight: 600; }
+.note li { padding: 2px 0 2px 14px; position: relative; }
+.note li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 4px; height: 4px; border-radius: 2px; background: var(--ink-3); }
+
+body.no-measurements .timeline, body.no-measurements .kpis, body.no-measurements #pane-gaps, body.no-measurements #tab-gaps, body.no-measurements .measure { display: none !important; }
+
+.zoom { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .86); display: grid; place-items: center; padding: 24px; cursor: zoom-out; }
+.zoom img { max-width: 100%; max-height: 100%; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Review</h1>
+  <div class="top-what"><span class="file" id="t-file"></span><span>against</span><span class="ref" id="t-ref"></span></div>
+  <div class="top-actions">
+    <button class="btn" id="b-measurements" aria-pressed="true" title="Show or hide what was measured, to watch first without any hint">Measurements</button>
+    <button class="btn" id="b-large" aria-pressed="false" title="Hide the panel to enlarge the picture">Enlarge</button>
+    <button class="btn" id="b-help" aria-expanded="false">Shortcuts</button>
+    <div class="help" id="help" hidden>
+      <h3>Keyboard shortcuts</h3>
+      <ul>
+        <li><span>Play, pause</span><span class="kbd">Space</span></li>
+        <li><span>Previous, next frame</span><span><span class="kbd">←</span> <span class="kbd">→</span></span></li>
+        <li><span>Half a second</span><span><span class="kbd">Shift</span> + <span class="kbd">←</span> <span class="kbd">→</span></span></li>
+        <li><span>Speed 0.25 × · 0.5 × · 1 ×</span><span><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span></span></li>
+        <li><span>Previous, next gap</span><span><span class="kbd">P</span> <span class="kbd">N</span></span></li>
+        <li><span>Leave the loop</span><span class="kbd">L</span></li>
+        <li><span>Sound of the trial, of the reference</span><span class="kbd">S</span></li>
+        <li><span>Write a remark</span><span class="kbd">M</span></li>
+        <li><span>Full screen</span><span class="kbd">F</span></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Side-by-side playback">
+    <div class="player" id="player">
+      <video id="va" playsinline preload="auto"></video>
+      <video id="vb" class="off" playsinline preload="auto"></video>
+      <div class="novideo" id="novideo" hidden>The side-by-side video was not made (option --no-video). The sheets remain available in each point to review.</div>
+    </div>
+    <div class="transport" id="transport">
+      <div class="group">
+        <button class="btn icon" id="b-prev" title="Previous frame (←)" aria-label="Previous frame"><svg viewBox="0 0 16 16"><path d="M3 3h1.6v10H3zM13 3.2v9.6L6 8z"/></svg></button>
+        <button class="btn icon" id="b-play" title="Play, pause (Space)" aria-label="Play"><svg viewBox="0 0 16 16"><path id="i-play" d="M4.5 2.6v10.8L13 8z"/></svg></button>
+        <button class="btn icon" id="b-next" title="Next frame (→)" aria-label="Next frame"><svg viewBox="0 0 16 16"><path d="M11.4 3H13v10h-1.6zM3 3.2v9.6L10 8z"/></svg></button>
+      </div>
+      <div class="group"><span class="seg-label">Speed</span>
+        <div class="seg" id="seg-rate" role="group" aria-label="Playback speed">
+          <button data-rate="0.25" aria-pressed="false">0.25 ×</button><button data-rate="0.5" aria-pressed="false">0.5 ×</button><button data-rate="1" aria-pressed="true">1 ×</button>
+        </div>
+      </div>
+      <div class="group"><span class="seg-label">Sound</span>
+        <div class="seg" id="seg-sound" role="group" aria-label="Sound">
+          <button data-sound="trial" aria-pressed="false" id="sound-trial">Trial</button><button data-sound="reference" aria-pressed="false" id="sound-ref">Reference</button><button data-sound="muted" aria-pressed="false">Muted</button>
+        </div>
+      </div>
+      <span class="chip" id="loop" hidden><span>Loop <span class="mono" id="loop-t"></span></span><button id="loop-x" title="Leave the loop (L)" aria-label="Leave the loop">×</button></span>
+      <button class="btn icon" id="b-full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 16 16"><path d="M2 2h4.5v1.6H3.6v2.9H2zM9.5 2H14v4.5h-1.6V3.6H9.5zM2 9.5h1.6v2.9h2.9V14H2zM12.4 9.5H14V14H9.5v-1.6h2.9z"/></svg></button>
+      <div class="readout"><span class="s" id="r-seq"></span><span id="r-f">f0000</span><span class="t" id="r-t">0:00.000</span></div>
+    </div>
+
+    <figure class="timeline" id="timeline">
+      <div class="timeline-head">
+        <h2>Motion in the picture</h2>
+        <span class="sub" id="timeline-sub"></span>
+        <div class="legend">
+          <span class="key"><i></i>Reference</span><span class="key"><i class="trial"></i><span id="lg-trial">Trial</span></span>
+          <button class="btn" id="b-table" aria-pressed="false">Table</button>
+        </div>
+      </div>
+      <div id="timeline-plot"></div>
+      <div class="tablewrap" id="timeline-table" hidden></div>
+      <div class="marks" id="timeline-marks"></div>
+      <div class="tip" id="tip" hidden></div>
+    </figure>
+  </section>
+
+  <aside class="panel" aria-label="Gaps and remarks">
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-gaps" aria-selected="true" aria-controls="pane-gaps">To review<span class="n" id="n-gaps"></span></button>
+      <button role="tab" id="tab-rem" aria-selected="false" aria-controls="pane-rem">Remarks<span class="n" id="n-rem"></span></button>
+    </div>
+    <div class="pane" id="pane-gaps" role="tabpanel" aria-labelledby="tab-gaps"><ul id="items"></ul></div>
+    <div class="pane" id="pane-rem" role="tabpanel" aria-labelledby="tab-rem" hidden>
+      <form class="composer" id="composer">
+        <span class="pill" id="rem-at">f0000</span>
+        <input id="rem-in" type="text" autocomplete="off" placeholder="Your remark at this frame…" aria-label="Remark">
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+      <h3>What the measurement does not judge</h3>
+      <div id="jugs"></div>
+      <h3 style="margin-top:14px">Your remarks</h3>
+      <ul id="rems"></ul>
+      <div class="copyrow">
+        <button class="btn primary" id="b-copy">Copy for Claude</button>
+        <span class="hint" id="copy-hint">Then paste the text into the conversation.</span>
+      </div>
+      <details class="preview"><summary>See the text that will be copied</summary><textarea id="copy-text" readonly aria-label="Text to copy"></textarea></details>
+    </div>
+  </aside>
+</main>
+
+<section class="section measure" id="sec-moments">
+  <h2>Key moments of the reference</h2>
+  <p class="sub" id="moments-sub"></p>
+  <div class="moments" id="moments"></div>
+</section>
+
+<section class="section measure" id="sec-overview">
+  <h2>Overview, one frame per second</h2>
+  <p class="sub">The reference above, the reviewed video below, at the same instant.</p>
+  <div class="overview"><img id="overview" alt="Overview sheet: one frame per second, reference and reviewed video" loading="lazy"></div>
+</section>
+
+<section class="section measure" id="sec-seq">
+  <h2>By sequence</h2>
+  <p class="sub" id="seq-sub"></p>
+  <div class="tablecard"><table class="data" id="seq-table"></table></div>
+</section>
+
+<section class="section measure" id="sec-passes" hidden>
+  <h2>From one pass to the next</h2>
+  <p class="sub" id="passes-sub"></p>
+  <div class="tablecard"><table class="data" id="passes-table"></table></div>
+</section>
+
+<section class="section">
+  <h2>What this page does not judge</h2>
+  <ul class="note">
+    <li><b>The felt rhythm and pace.</b> Two videos can have the same key moments and not give the same impression.</li>
+    <li><b>The motion of the elements.</b> A character that slides, a jerk, a stiff trajectory cannot be read on any still frame.</li>
+    <li><b>The sound.</b> Its character, its felt level, the sync of a sound effect with the picture.</li>
+    <li><b>Legibility in motion.</b> A text that is sharp on a sheet may go by too fast to be read.</li>
+  </ul>
+  <p class="note" style="margin-top:8px">The measurements say where the video departs from the reference. They do not say whether it shows: your eye decides.</p>
+</section>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(() => {
+  'use strict';
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const SVG = 'http://www.w3.org/2000/svg';
+  const fps = D.reference.fps, N = D.reference.images;
+  const LABEL = D.video.label || 'TRIAL';
+  const label = LABEL.charAt(0) + LABEL.slice(1).toLowerCase();
+  const MARGIN = 12;
+
+  const fmt = (x, nd = 1) => (x === null || x === undefined || Number.isNaN(x)) ? '—' : Number(x).toLocaleString('en-US', { maximumFractionDigits: nd });
+  const fpad = f => 'f' + String(Math.max(0, Math.round(f))).padStart(4, '0');
+  const tcode = f => { const s = f / fps, m = Math.floor(s / 60); return m + ':' + (s - 60 * m).toFixed(3).padStart(6, '0'); };
+  const range = (a, b) => a === b ? fpad(a) : fpad(a) + '–' + fpad(b);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const k in attrs) { if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } if (text !== undefined) e.textContent = text; return e; };
+  const sv = (tag, attrs = {}, text) => { const e = document.createElementNS(SVG, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; return e; };
+  const seqAt = f => D.sequences.find(s => s.from <= f && f <= s.to);
+
+  /* ---------- state, kept from one opening to the next ---------- */
+  const KEY = 'vre.review:' + D.id;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  const st = { frame: 0, loop: null, rate: 1, sel: null, selKM: null, verdict: saved.verdict || {}, jug: saved.jug || {}, rem: saved.rem || [] };
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ verdict: st.verdict, jug: st.jug, rem: st.rem })); } catch (e) { /* storage unavailable: the page works without it */ } };
+
+  /* ---------- shapes: one per kind, always with its label ---------- */
+  const SHAPES = {
+    missed: c => `<circle cx="6" cy="6" r="4" fill="none" stroke="var(--critical)" stroke-width="2"/>`,
+    smaller: c => `<circle cx="6" cy="6" r="2.6" fill="none" stroke="var(--warning)" stroke-width="2"/>`,
+    extra: c => `<path d="M6 0.8 11.2 6 6 11.2 0.8 6z" fill="var(--serious)"/>`,
+    freeze: c => `<path d="M2.4 2h2.6v8H2.4zM7 2h2.6v8H7z" fill="var(--warning)"/>`,
+    less: c => `<path d="M1.5 3.2h9L6 10z" fill="var(--warning)"/>`,
+    more: c => `<path d="M1.5 8.8h9L6 2z" fill="var(--warning)"/>`,
+    sound_missed: c => `<rect x="2" y="2" width="8" height="8" fill="none" stroke="var(--critical)" stroke-width="2"/>`,
+    sound_extra: c => `<rect x="1.6" y="1.6" width="8.8" height="8.8" fill="var(--serious)"/>`,
+    found: c => `<path d="M1.6 6.4 4.6 9.4 10.4 3" fill="none" stroke="var(--good)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  };
+  const glyph = g => { const s = document.createElementNS(SVG, 'svg'); s.setAttribute('viewBox', '0 0 12 12'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = (SHAPES[g] || SHAPES.less)(); return s; };
+
+  /* ---------- header ---------- */
+  $('#t-file').textContent = D.video.file;
+  $('#t-ref').textContent = D.reference.title;
+  $('#lg-trial').textContent = label;
+  $('#sound-trial').textContent = label;
+  $('#timeline-sub').textContent = `mean over ${D.curves.window_frames} frames · mean change from one frame to the next, out of 255`;
+
+  /* ---------- player ---------- */
+  const va = $('#va'), vb = $('#vb'), player = $('#player');
+  const hasVideo = !!(D.videos && D.videos.trial);
+  let cur = va;
+  if (hasVideo) {
+    player.style.aspectRatio = D.videos.width + ' / ' + D.videos.height;
+    va.src = D.videos.trial;
+    if (D.videos.reference) vb.src = D.videos.reference;
+  } else {
+    player.style.aspectRatio = '1928 / 584';
+    $('#novideo').hidden = false; va.hidden = true; vb.hidden = true; $('#transport').hidden = true;
+  }
+  let sound = hasVideo && D.videos.trial_sound ? 'trial' : (hasVideo && D.videos.reference ? 'reference' : 'muted');
+  if (!hasVideo || !D.videos.trial_sound) $('#sound-trial').disabled = true;
+  if (!hasVideo || !D.videos.reference) $('#sound-ref').disabled = true;
+
+  const timeOf = f => (f + 0.5) / fps;
+  const frameOf = t => clamp(Math.floor(t * fps + 1e-4), 0, N - 1);
+  const playing = () => hasVideo && !cur.paused && !cur.ended;
+  const play = () => { if (!hasVideo) return; if (cur.ended || st.frame >= N - 1) seek(st.loop ? st.loop[0] : 0); cur.playbackRate = st.rate; const p = cur.play(); if (p && p.catch) p.catch(() => {}); };
+  const pause = () => { if (hasVideo) cur.pause(); };
+  const toggle = () => (playing() ? pause() : play());
+  function seek(f, keepLoop) {
+    f = clamp(Math.round(f), 0, N - 1);
+    if (st.loop && !keepLoop && (f < st.loop[0] || f > st.loop[1])) setLoop(null);
+    st.frame = f;
+    if (hasVideo) cur.currentTime = timeOf(f);
+    paint();
+  }
+  const step = d => { pause(); seek(st.frame + d); };
+  function tick(f) {
+    if (st.loop && playing() && f > st.loop[1]) { st.frame = st.loop[0]; cur.currentTime = timeOf(st.loop[0]); paint(); return; }
+    if (f !== st.frame) { st.frame = f; paint(); }
+  }
+  [va, vb].forEach(v => {
+    if (v.requestVideoFrameCallback) {
+      const cb = (now, meta) => { if (v === cur) tick(clamp(Math.round(meta.mediaTime * fps), 0, N - 1)); v.requestVideoFrameCallback(cb); };
+      v.requestVideoFrameCallback(cb);
+    } else {
+      v.addEventListener('timeupdate', () => { if (v === cur) tick(frameOf(v.currentTime)); });
+      v.addEventListener('seeked', () => { if (v === cur) tick(frameOf(v.currentTime)); });
+    }
+    v.addEventListener('play', paintPlay); v.addEventListener('pause', paintPlay);
+    v.addEventListener('ended', () => { if (v !== cur) return; if (st.loop) { seek(st.loop[0], true); play(); } else paintPlay(); });
+    v.addEventListener('click', toggle);
+  });
+  function paintPlay() {
+    const on = playing();
+    $('#i-play').setAttribute('d', on ? 'M3.6 2.6h3v10.8h-3zM9.4 2.6h3v10.8h-3z' : 'M4.5 2.6v10.8L13 8z');
+    $('#b-play').setAttribute('aria-label', on ? 'Pause' : 'Play');
+  }
+  function setRate(r) { st.rate = r; if (hasVideo) { va.playbackRate = r; vb.playbackRate = r; } $$('#seg-rate button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === r))); }
+  function setSound(mode) {
+    if (!hasVideo) return;
+    if (mode === 'trial' && !D.videos.trial_sound) return;
+    if (mode === 'reference' && !D.videos.reference) return;
+    const target = mode === 'reference' ? vb : mode === 'trial' ? va : cur;
+    if (target !== cur) {
+      const was = playing(), t = cur.currentTime;
+      cur.pause(); target.currentTime = t; target.playbackRate = st.rate;
+      cur.classList.add('off'); target.classList.remove('off'); cur = target;
+      if (was) { const p = cur.play(); if (p && p.catch) p.catch(() => {}); }
+    }
+    cur.muted = mode === 'muted';
+    sound = mode;
+    $$('#seg-sound button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sound === mode)));
+    paintPlay();
+  }
+  function setLoop(l) {
+    st.loop = l;
+    $('#loop').hidden = !l;
+    if (l) $('#loop-t').textContent = range(l[0], l[1]);
+    else { st.sel = null; st.selKM = null; paintSel(); }
+    paintLoop(); paintRemAt();
+  }
+
+  $('#b-play').addEventListener('click', toggle);
+  $('#b-prev').addEventListener('click', () => step(-1));
+  $('#b-next').addEventListener('click', () => step(1));
+  $('#loop-x').addEventListener('click', () => setLoop(null));
+  $('#b-full').addEventListener('click', fullscreen);
+  $$('#seg-rate button').forEach(b => b.addEventListener('click', () => setRate(Number(b.dataset.rate))));
+  $$('#seg-sound button').forEach(b => b.addEventListener('click', () => setSound(b.dataset.sound)));
+  function fullscreen() { if (document.fullscreenElement) document.exitFullscreen(); else if (player.requestFullscreen) player.requestFullscreen(); }
+
+  /* ---------- selection: a point to review, or a key moment ---------- */
+  const itemById = Object.fromEntries(D.to_review.map(x => [x.id, x]));
+  function select(id, opts = {}) {
+    const it = itemById[id]; if (!it) return;
+    st.sel = id; st.selKM = (it.kind === 'missed' || it.kind === 'smaller') ? it.from : null;
+    setLoopKeep(it.loop);
+    paintSel();
+    if (opts.scroll !== false) { const node = document.getElementById('it-' + id); if (node && node.scrollIntoView) node.scrollIntoView({ block: 'nearest' }); }
+    if (hasVideo) { seek(it.loop[0], true); if (opts.play !== false) play(); }
+    else openStrip(id, true);
+  }
+  function selectTF(f, opts = {}) {
+    const it = D.to_review.find(x => (x.kind === 'missed' || x.kind === 'smaller') && x.from === f);
+    st.sel = it ? it.id : null; st.selKM = f;
+    setLoopKeep([clamp(f - MARGIN, 0, N - 1), clamp(f + MARGIN, 0, N - 1)]);
+    paintSel();
+    if (hasVideo) { seek(st.loop[0], true); if (opts.play !== false) play(); }
+  }
+  function setLoopKeep(l) { st.loop = l; $('#loop').hidden = false; $('#loop-t').textContent = range(l[0], l[1]); paintLoop(); paintRemAt(); }
+  function paintSel() {
+    $$('.item').forEach(n => n.classList.toggle('sel', n.dataset.id === st.sel));
+    $$('.moment').forEach(n => n.classList.toggle('sel', Number(n.dataset.f) === st.selKM));
+    paintMarks();
+  }
+  function nextItem(d) {
+    const L = D.to_review; if (!L.length) return;
+    let i = L.findIndex(x => x.id === st.sel);
+    if (i < 0) { const j = L.findIndex(x => x.from > st.frame), after = j < 0 ? L.length : j; i = d > 0 ? after - 1 : after; }  // without a selection: the first one after the current frame, or the last one before
+    i = (i + d + L.length) % L.length;
+    showTab('gaps'); select(L[i].id);
+  }
+
+  /* ---------- headline numbers ---------- */
+  (function kpis() {
+    const b = D.summary, K = $('#kpis');
+    const tile = (l, v, s) => { const d = el('div', { class: 'kpi' }); d.append(el('div', { class: 'l' }, l)); const vv = el('div', { class: 'v' }, v); if (s) { vv.append(' '); vv.append(el('small', {}, s)); } d.append(vv); K.append(d); };
+    tile('Key moments found', String(b.key_moments.found), 'of ' + b.key_moments.reference);
+    tile('Extra jolts', String(b.key_moments.extra));
+    tile('Picture freezes', String(b.freezes.video), 'reference: ' + b.freezes.reference);
+    tile('Same motion profile', fmt(b.activity.similarity, 2), '1 = identical');
+  })();
+
+  /* ---------- "to review" list ---------- */
+  function openStrip(id, force) {
+    const node = document.getElementById('it-' + id); if (!node) return;
+    const img = $('.item-strip', node), b = $('.link', node); if (!img) return;
+    const open = force === undefined ? img.hidden : force;
+    img.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide the sheet' : 'See the sheet';
+  }
+  (function items() {
+    const U = $('#items');
+    $('#n-gaps').textContent = D.to_review.length;
+    if (!D.to_review.length) { U.append(el('li', { class: 'empty' }, 'The measurement found nothing: no key moment missed or extra, no freeze, no range outside the reference. It remains to watch and listen.')); return; }
+    for (const it of D.to_review) {
+      const li = el('li', { class: 'item', id: 'it-' + it.id }); li.dataset.id = it.id;
+      const main = el('button', { class: 'item-main', type: 'button' });
+      const top = el('span', { class: 'item-top' });
+      top.append(el('span', { class: 'pill' }, range(it.from, it.to)), el('span', { class: 't' }, tcode(it.from)), el('span', { class: 'now', title: 'Now playing' }));
+      const title = el('span', { class: 'item-title' }); title.append(glyph(it.kind), el('span', {}, it.title));
+      main.append(top, title, el('span', { class: 'item-text' }, it.text));
+      main.addEventListener('click', () => select(it.id, { scroll: false }));
+      li.append(main);
+      const act = el('div', { class: 'item-actions' });
+      const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Your verdict on this gap' });
+      for (const [k, t] of [['seen', 'It shows'], ['ok', 'Not a problem']]) {
+        const b = el('button', { type: 'button', 'aria-pressed': String(st.verdict[it.id] === k) }, t);
+        b.addEventListener('click', () => { st.verdict[it.id] = st.verdict[it.id] === k ? undefined : k; if (!st.verdict[it.id]) delete st.verdict[it.id]; persist(); $$('button', seg).forEach((x, i) => x.setAttribute('aria-pressed', String(st.verdict[it.id] === ['seen', 'ok'][i]))); paintCopy(); });
+        seg.append(b);
+      }
+      act.append(seg);
+      if (it.sheet) {
+        const b = el('button', { class: 'link', type: 'button', 'aria-expanded': 'false' }, 'See the sheet');
+        b.addEventListener('click', () => openStrip(it.id));
+        act.append(b);
+      } else act.append(el('span', { class: 'link', style: 'margin-left:auto;cursor:default' }, 'To listen to'));
+      li.append(act);
+      if (it.sheet) {
+        const size = (D.sheet_sizes || {})[it.sheet] || [];
+        const img = el('img', { class: 'item-strip', loading: 'lazy', src: it.sheet, alt: 'Sheet: ' + it.title + ', ' + range(it.from, it.to) + ' — reference above, ' + label.toLowerCase() + ' below' });
+        if (size.length) { img.width = size[0]; img.height = size[1]; }
+        img.hidden = true; img.addEventListener('click', () => zoom(it.sheet));
+        li.append(img);
+      }
+      U.append(li);
+    }
+  })();
+  function zoom(src) { const z = el('div', { class: 'zoom', role: 'dialog', 'aria-label': 'Enlarged sheet' }); z.append(el('img', { src, alt: '' })); z.addEventListener('click', () => z.remove()); document.body.append(z); }
+
+  /* ---------- tabs ---------- */
+  function showTab(name) {
+    const e = name === 'gaps';
+    $('#tab-gaps').setAttribute('aria-selected', String(e)); $('#tab-rem').setAttribute('aria-selected', String(!e));
+    $('#pane-gaps').hidden = !e; $('#pane-rem').hidden = e;
+  }
+  $('#tab-gaps').addEventListener('click', () => showTab('gaps'));
+  $('#tab-rem').addEventListener('click', () => showTab('rem'));
+
+  /* ---------- remarks ---------- */
+  const JUGS = [['rhythm', 'Rhythm and pace', 'the overall impression, at normal speed'], ['motion', 'Motion of the elements', 'slides, jerks, trajectories'],
+                ['sound', 'Sound', 'character, level, sync with the picture'], ['legibility', 'Legibility', 'texts stay sharp long enough']];
+  (function jugs() {
+    const J = $('#jugs');
+    for (const [k, t, h] of JUGS) {
+      const row = el('div', { class: 'jug' }), w = el('div', { class: 'w' }, t); w.append(el('small', {}, h));
+      const seg = el('div', { class: 'seg', role: 'group', 'aria-label': t });
+      for (const [v, tx] of [['ok', 'Good'], ['rework', 'To rework']]) {
+        const b = el('button', { type: 'button', 'aria-pressed': String(st.jug[k] === v) }, tx);
+        b.addEventListener('click', () => { if (st.jug[k] === v) delete st.jug[k]; else st.jug[k] = v; persist(); $$('button', seg).forEach((x, i) => x.setAttribute('aria-pressed', String(st.jug[k] === ['ok', 'rework'][i]))); paintCopy(); });
+        seg.append(b);
+      }
+      row.append(w, seg); J.append(row);
+    }
+  })();
+  const remTarget = () => st.loop && st.sel && itemById[st.sel] ? [itemById[st.sel].from, itemById[st.sel].to, st.sel] : st.loop ? [st.loop[0] + (st.selKM !== null ? MARGIN : 0), st.loop[1] - (st.selKM !== null ? MARGIN : 0), null] : [st.frame, st.frame, null];
+  function paintRemAt() { const [a, b] = remTarget(); $('#rem-at').textContent = range(Math.min(a, b), Math.max(a, b)); $('#rem-in').placeholder = a === b ? 'Your remark at this frame…' : 'Your remark on this range…'; }
+  function paintRems() {
+    const U = $('#rems'); U.textContent = '';
+    $('#n-rem').textContent = st.rem.length || '';
+    if (!st.rem.length) U.append(el('li', { class: 'empty' }, 'None so far. Pause the video where something bothers you, then write here (M key).'));
+    st.rem.sort((x, y) => x.from - y.from || x.t - y.t);
+    st.rem.forEach((r, i) => {
+      const li = el('li', { class: 'rem' });
+      const go = el('button', { class: 'go', type: 'button', title: 'Go to ' + range(r.from, r.to) }); go.append(el('span', { class: 'pill' }, range(r.from, r.to)));
+      go.addEventListener('click', () => { if (r.from !== r.to) { setLoopKeep([clamp(r.from - MARGIN, 0, N - 1), clamp(r.to + MARGIN, 0, N - 1)]); st.sel = null; st.selKM = null; paintSel(); seek(st.loop[0], true); play(); } else { pause(); seek(r.from); } });
+      const x = el('div', { class: 'x' }, r.text);
+      if (r.id && itemById[r.id]) x.append(el('small', {}, itemById[r.id].title));
+      const del = el('button', { class: 'del', type: 'button', title: 'Delete this remark', 'aria-label': 'Delete the remark ' + range(r.from, r.to) }, '×');
+      del.addEventListener('click', () => { st.rem.splice(i, 1); persist(); paintRems(); paintCopy(); });
+      li.append(go, x, del); U.append(li);
+    });
+  }
+  $('#composer').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#rem-in').value.trim(); if (!v) return;
+    const [a, b, id] = remTarget();
+    st.rem.push({ from: Math.min(a, b), to: Math.max(a, b), id, text: v, t: Date.now() });
+    $('#rem-in').value = ''; persist(); paintRems(); paintCopy();
+  });
+  $('#rem-in').addEventListener('focus', pause);
+  function copyText() {
+    const L = [`Review of ${D.video.file} (against ${D.reference.title})`, ''];
+    const J = JUGS.filter(([k]) => st.jug[k]);
+    if (J.length) { L.push('Overall judgment'); for (const [k, t] of JUGS) L.push(`- ${t}: ${st.jug[k] === 'ok' ? 'good' : st.jug[k] === 'rework' ? 'to rework' : 'not judged'}`); L.push(''); }
+    const A = D.to_review.filter(x => st.verdict[x.id]);
+    if (A.length) {
+      L.push('Measured gaps');
+      for (const x of A) L.push(`- ${range(x.from, x.to)}, ${x.title.toLowerCase()}: ${st.verdict[x.id] === 'seen' ? 'it shows' : 'not a problem'}`);
+      const rest = D.to_review.length - A.length; if (rest) L.push(`(${rest} other${rest > 1 ? 's' : ''} not judged)`);
+      L.push('');
+    }
+    if (st.rem.length) { L.push('Remarks'); for (const r of st.rem) L.push(`- ${range(r.from, r.to)}${r.id && itemById[r.id] ? ' (' + itemById[r.id].title.toLowerCase() + ')' : ''}: ${r.text}`); L.push(''); }
+    if (L.length === 2) L.push('(nothing noted so far)');
+    return L.join('\n').trim() + '\n';
+  }
+  function paintCopy() { $('#copy-text').value = copyText(); }
+  $('#b-copy').addEventListener('click', async () => {
+    const text = copyText(), hint = $('#copy-hint');
+    let ok = false;
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) { ok = false; }
+    if (!ok) { const d = $('details.preview'); d.open = true; const ta = $('#copy-text'); ta.value = text; ta.focus(); ta.select(); try { ok = document.execCommand('copy'); } catch (e) { ok = false; } }
+    hint.textContent = ok ? 'Copied. Paste the text into the conversation.' : 'Copying is not possible here: select the text below and copy it.';
+    setTimeout(() => { hint.textContent = 'Then paste the text into the conversation.'; }, 4000);
+  });
+
+  /* ---------- key moments ---------- */
+  (function moments() {
+    const G = $('#moments'), T = D.key_moments;
+    if (!T.length) { $('#sec-moments').hidden = true; return; }
+    const lost = T.filter(x => x.state !== 'found').length, small = T.filter(x => x.smaller).length;
+    $('#moments-sub').textContent = `A key moment is a frame where the screen changes at once: an entry, a spark, a cut, a camera jolt. ${T.length - lost} of ${T.length} are found within ± ${D.tolerance_frames} frames`
+      + (small ? `, of which ${small} smaller` : '') + `. Each sheet shows six consecutive frames: the reference above, the reviewed video below.`;
+    for (const x of T) {
+      const card = el('div', { class: 'moment' }); card.dataset.f = x.image;
+      const b = el('button', { type: 'button', class: 'moment-go', title: 'Play in a loop around ' + fpad(x.image) });
+      const h = el('div', { class: 'moment-head' });
+      const state = x.state === 'found' ? (x.smaller ? 'smaller' : 'found') : 'missed';
+      const badge = el('span', { class: 'badge' }); badge.append(glyph(state), el('span', {}, x.state === 'found' ? (x.smaller ? 'Found, smaller' : 'Found') : 'Missed'));
+      const p = el('span', { class: 'p' }); p.append('screen that changes: ', el('b', {}, fmt(x.reference_share) + '%'), ' → ', el('b', {}, fmt(x.video_share) + '%'));
+      h.append(el('span', { class: 'pill' }, fpad(x.image)), badge, el('span', { class: 'q' }, 'sequence ' + x.sequence), p);
+      if (hasVideo) { const pl = el('span', { class: 'play' }); const ic = document.createElementNS(SVG, 'svg'); ic.setAttribute('viewBox', '0 0 16 16'); ic.setAttribute('aria-hidden', 'true'); ic.innerHTML = '<path d="M4.5 2.6v10.8L13 8z"/>'; pl.append(ic, 'Play in a loop'); h.append(pl); }
+      b.append(h);
+      b.addEventListener('click', () => { selectTF(x.image); if (hasVideo) window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      card.append(b);
+      if (x.sheet) {
+        const size = (D.sheet_sizes || {})[x.sheet] || [];
+        const zb = el('button', { type: 'button', class: 'moment-img', title: 'Enlarge the sheet' });
+        const img = el('img', { loading: 'lazy', src: x.sheet, alt: `Key moment ${fpad(x.image)}: six consecutive frames, reference above, ${label.toLowerCase()} below` });
+        if (size.length) { img.width = size[0]; img.height = size[1]; }
+        zb.append(img); zb.addEventListener('click', () => zoom(x.sheet));
+        card.append(zb);
+      }
+      G.append(card);
+    }
+  })();
+  if (D.sheets && D.sheets.overview) { const s = $('#overview'); s.src = D.sheets.overview; const z = (D.sheet_sizes || {})[D.sheets.overview]; if (z) { s.width = z[0]; s.height = z[1]; } } else $('#sec-overview').hidden = true;
+
+  /* ---------- table by sequence ---------- */
+  (function seqTable() {
+    const COLS = [['activity', 'Activity'], ['inner_life', 'Life in the frame'], ['live_area', 'Live area (%)'], ['bursts_per_s', 'Jolts per second'], ['held_frame', 'Held frames (%)'],
+                  ['attacks_per_s', 'Sound attacks per second'], ['level_db', 'Sound level (dB)'], ['brightness', 'Sound brightness (%)']];
+    const T = $('#seq-table'); if (!D.by_sequence || !D.by_sequence.length) { $('#sec-seq').hidden = true; return; }
+    $('#seq-sub').textContent = `${label} / reference. An arrow marks a gap of more than 50% (3 dB for the sound level, 8 points for held frames).`;
+    const head = el('tr'); head.append(el('th', { scope: 'col' }, 'Sequence')); COLS.forEach(([, t]) => head.append(el('th', { scope: 'col' }, t)));
+    const thead = el('thead'); thead.append(head); const tb = el('tbody');
+    for (const r of D.by_sequence) {
+      const tr = el('tr'); tr.append(el('td', {}, r.name + ' · ' + range(r.from, r.to)));
+      for (const [k] of COLS) {
+        const c = r[k] || {}, td = el('td'); let flag = '';
+        if (c.measured != null && c.target != null) {
+          if (k === 'level_db') flag = Math.abs(c.measured - c.target) > 3 ? (c.measured > c.target ? '▲' : '▼') : '';
+          else if (k === 'held_frame') flag = c.measured - c.target > 8 ? '▲' : '';
+          else if (c.ratio != null) { const q = (c.measured + 1e-6) / (c.target + 1e-6); flag = q > 1.5 ? '▲' : q < 0.67 ? '▼' : ''; }  // the rounded ratio would lose gaps right at the threshold
+        }
+        if (flag) td.append(el('span', { class: 'f', title: flag === '▲' ? 'Clearly more than the reference' : 'Clearly less than the reference' }, flag));
+        td.append(fmt(c.measured, 2)); td.append(el('span', { class: 'r' }, ' / ' + fmt(c.target, 2)));
+        tr.append(td);
+      }
+      tb.append(tr);
+    }
+    T.append(thead, tb);
+  })();
+
+  /* ---------- from one pass to the next ---------- */
+  (function passes() {
+    const H = D.history || []; if (H.length < 2) return;
+    $('#sec-passes').hidden = false;
+    $('#passes-sub').textContent = 'Each column is a reviewed state of the video, in review order. The last one is that of this page.';
+    const ROWS = [['key_moments', 'Key moments found', 0, H[H.length - 1].reference_key_moments], ['extra', 'Extra jolts', 0, 0], ['freezes', 'Picture freezes', 0, D.summary.freezes.reference],
+                  ['activity', 'Mean activity', 2, H[H.length - 1].reference_activity], ['motion_similarity', 'Same motion profile (1 = identical)', 2, 1],
+                  ['life_similarity', 'Same life-in-the-frame profile', 2, 1], ['gaps_by_sequence', 'Gaps of more than 50% by sequence', 0, 0], ['to_review', 'Points to review', 0, 0]];
+    const T = $('#passes-table'), head = el('tr');
+    head.append(el('th', { scope: 'col' }, 'Measurement'), el('th', { scope: 'col' }, 'Reference'));
+    H.forEach((h, i) => head.append(el('th', { scope: 'col', title: `${h.file} · ${h.date}` }, i === H.length - 1 ? `Pass ${i + 1} (this one)` : `Pass ${i + 1}`)));
+    const th = el('thead'); th.append(head); const tb = el('tbody');
+    for (const [k, t, nd, ref] of ROWS) { const tr = el('tr'); tr.append(el('td', {}, t), el('td', {}, fmt(ref, nd))); H.forEach(h => tr.append(el('td', {}, fmt(h[k], nd)))); tb.append(tr); }
+    T.append(th, tb);
+  })();
+
+  /* ---------- timeline ---------- */
+  const F = { plot: $('#timeline-plot'), tip: $('#tip'), x0: 124, x1: 0, parts: {}, marks: [] };
+  const X = f => F.x0 + (N > 1 ? f / (N - 1) : 0) * (F.x1 - F.x0);
+  const frameAtX = x => clamp(Math.round((x - F.x0) / (F.x1 - F.x0) * (N - 1)), 0, N - 1);
+  function renderTimeline() {
+    const W = Math.max(420, Math.floor(F.plot.clientWidth || 800));
+    F.x1 = W - 10;
+    const R = D.curves.reference, V = D.curves.video;
+    const top = 6, ch = 104, yb = top + ch;
+    const vmax = Math.max(1, ...R, ...V);
+    const stepY = [1, 2, 5, 10, 20, 50, 100].find(s => vmax / s <= 4) || 100, ymax = Math.ceil(vmax / stepY) * stepY;
+    const Y = v => yb - v / ymax * ch;
+    const lanes = { kmr: yb + 26, kmv: yb + 46, gaps: yb + 68, sound: yb + 88, seq: yb + 104 };
+    const H = lanes.seq + 22 + 20;
+    const s = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': `Motion in the picture of the reference and of the reviewed video, key moments, measured gaps and sequences, over ${fmt(D.reference.duration_s, 1)} seconds. The Table button gives the same values as text.` });
+    // grid and value axis
+    for (let v = 0; v <= ymax + 1e-9; v += stepY) {
+      s.append(sv('line', { x1: F.x0, x2: F.x1, y1: Y(v), y2: Y(v), stroke: v === 0 ? 'var(--axis)' : 'var(--grid)', 'stroke-width': 1 }));
+      s.append(sv('text', { x: F.x0 - 8, y: Y(v) + 4, 'text-anchor': 'end', class: 'tick' }, fmt(v, 0)));
+    }
+    // lane labels
+    const lane = (y, t) => s.append(sv('text', { x: 0, y: y + 4, class: 'lane' }, t));
+    lane(top + 10, 'Motion');
+    lane(lanes.kmr, 'Ref. key moments'); lane(lanes.kmv, label + ' key moments');
+    lane(lanes.gaps, 'Gaps'); lane(lanes.sound, 'Sound'); lane(lanes.seq + 11, 'Sequences');
+    // seconds
+    const secs = Math.floor((N - 1) / fps);
+    const every = [1, 2, 5, 10, 15, 30, 60].find(e => (F.x1 - F.x0) / (secs / e + 1) >= 44) || 60;
+    for (let sec = 0; sec <= secs; sec++) {
+      const x = X(sec * fps);
+      s.append(sv('line', { x1: x, x2: x, y1: lanes.seq + 22, y2: lanes.seq + 22 + (sec % every === 0 ? 5 : 3), stroke: 'var(--axis)', 'stroke-width': 1 }));
+      if (sec % every === 0) s.append(sv('text', { x, y: lanes.seq + 22 + 16, 'text-anchor': sec === 0 ? 'start' : 'middle', class: 'tick' }, Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')));
+    }
+    // looped range and playhead (under the marks)
+    F.parts.loop = sv('rect', { y: top - 2, height: lanes.seq + 22 - top + 2, fill: 'rgba(255,255,255,.07)', stroke: 'none', visibility: 'hidden' });
+    s.append(F.parts.loop);
+    // sequences
+    D.sequences.forEach(q => {
+      const xa = X(q.from) + 1, xb = X(q.to) - 1;
+      s.append(sv('rect', { x: xa, y: lanes.seq, width: Math.max(1, xb - xa), height: 22, rx: 3, fill: 'var(--surface-3)' }));
+      if (xb - xa > 18) s.append(sv('text', { x: (xa + xb) / 2, y: lanes.seq + 15, 'text-anchor': 'middle' }, String(q.n)));
+    });
+    // curves: the reference in gray, the reviewed video in color, a single scale
+    const path = arr => arr.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(Math.min(v, ymax)).toFixed(1)).join('');
+    s.append(sv('path', { d: path(R), fill: 'none', stroke: 'var(--ref)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    s.append(sv('path', { d: path(V), fill: 'none', stroke: 'var(--trial)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    // lane baselines
+    for (const y of [lanes.kmr, lanes.kmv, lanes.gaps, lanes.sound]) s.append(sv('line', { x1: F.x0, x2: F.x1, y1: y, y2: y, stroke: 'var(--grid)', 'stroke-width': 1 }));
+    // hover and scrub area (under the clickable marks)
+    F.parts.cross = sv('line', { y1: top - 2, y2: lanes.seq + 22, stroke: 'var(--ink-3)', 'stroke-width': 1, visibility: 'hidden' });
+    s.append(F.parts.cross);
+    const scrub = sv('rect', { x: F.x0 - 6, y: 0, width: F.x1 - F.x0 + 12, height: lanes.seq + 22, fill: 'transparent', class: 'scrub' });
+    s.append(scrub);
+    // marks
+    F.marks = [];
+    const ring = { stroke: 'var(--surface)', 'stroke-width': 2 };
+    const mark = (node, tipFn, onClick, key) => {
+      const g = sv('g', { class: 'hit', tabindex: 0, role: 'button' });
+      g.append(node);
+      const bb = { x: Number(node.getAttribute('data-cx')), y: Number(node.getAttribute('data-cy')), w: Number(node.getAttribute('data-w') || 0) };
+      g.append(sv('rect', { x: bb.x - Math.max(12, bb.w / 2 + 4), y: bb.y - 10, width: Math.max(24, bb.w + 8), height: 20, fill: 'transparent' }));
+      g.addEventListener('pointerenter', () => showTip(bb.x, bb.y, tipFn()));
+      g.addEventListener('pointerleave', hideTip);
+      g.addEventListener('focus', () => showTip(bb.x, bb.y, tipFn()));
+      g.addEventListener('blur', hideTip);
+      g.addEventListener('click', onClick);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); onClick(); } });
+      g.setAttribute('aria-label', tipFn().title);
+      s.append(g); F.marks.push({ g, node, key });
+    };
+    const dot = (x, y, fill, hollow, color) => { const c = sv('circle', Object.assign({ cx: x, cy: y, r: hollow ? 4 : 4.5, fill: hollow ? 'var(--surface)' : fill }, hollow ? { stroke: color, 'stroke-width': 2 } : ring)); c.setAttribute('data-cx', x); c.setAttribute('data-cy', y); return c; };
+    const diamond = (x, y, color) => { const p = sv('path', Object.assign({ d: `M${x} ${y - 5.5}L${x + 5.5} ${y}L${x} ${y + 5.5}L${x - 5.5} ${y}Z`, fill: color }, ring)); p.setAttribute('data-cx', x); p.setAttribute('data-cy', y); return p; };
+    const square = (x, y, color, hollow) => { const r = sv('rect', Object.assign({ x: x - 4, y: y - 4, width: 8, height: 8, fill: hollow ? 'var(--surface)' : color }, hollow ? { stroke: color, 'stroke-width': 2 } : ring)); r.setAttribute('data-cx', x); r.setAttribute('data-cy', y); return r; };
+    for (const t of D.key_moments) {
+      const lostKM = t.state !== 'found';
+      mark(dot(X(t.image), lanes.kmr, 'var(--ref)', lostKM, 'var(--critical)'),
+        () => ({ title: `Reference key moment, ${fpad(t.image)}`, lines: [`${lostKM ? 'Missed' : (t.smaller ? 'Found, smaller' : 'Found')} in the reviewed video`, `Screen that changes: ${fmt(t.reference_share)}% → ${fmt(t.video_share)}%`] }),
+        () => selectTF(t.image), 'km-' + t.image);
+    }
+    for (const t of D.video_key_moments) {
+      const node = t.matched ? dot(X(t.image), lanes.kmv, 'var(--trial)') : diamond(X(t.image), lanes.kmv, 'var(--serious)');
+      const it = D.to_review.find(x => x.kind === 'extra' && x.from === t.image);
+      mark(node, () => ({ title: `Key moment of the reviewed video, ${fpad(t.image)}`, lines: [t.matched ? 'The reference has one at the same point' : 'Extra: the reference has none here'] }),
+        () => (it ? select(it.id) : selectTF(t.image)), it ? it.id : 'kv-' + t.image);
+    }
+    for (const it of D.to_review) {
+      const tipFn = () => ({ title: `${it.title}, ${range(it.from, it.to)}`, lines: [it.text] });
+      if (it.kind === 'freeze' || it.kind === 'less' || it.kind === 'more') {
+        const xa = X(it.from), xb = Math.max(X(it.to), xa + 4), y = lanes.gaps + (it.kind === 'freeze' ? -5 : 4);
+        const r = sv('rect', { x: xa, y: y - 3, width: xb - xa, height: 6, rx: 3, fill: 'var(--warning)' });
+        r.setAttribute('data-cx', (xa + xb) / 2); r.setAttribute('data-cy', y); r.setAttribute('data-w', xb - xa);
+        mark(r, tipFn, () => select(it.id), it.id);
+      } else if (it.kind === 'sound_missed' || it.kind === 'sound_extra') {
+        mark(square(X((it.from + it.to) / 2), lanes.sound, it.kind === 'sound_missed' ? 'var(--critical)' : 'var(--serious)', it.kind === 'sound_missed'), tipFn, () => select(it.id), it.id);
+      }
+    }
+    F.parts.head = sv('line', { y1: top - 4, y2: lanes.seq + 22, stroke: 'var(--ink)', 'stroke-width': 1.5 });
+    F.parts.knob = sv('path', { fill: 'var(--ink)' });
+    s.append(F.parts.head, F.parts.knob);
+    F.geom = { top, yb, ymax, lanes, H, W };
+    // hover: crosshair and values of the two curves; drag: scrub
+    let dragging = false;
+    const local = e => { const r = s.getBoundingClientRect(); return (e.clientX - r.left) * (W / r.width); };
+    scrub.addEventListener('pointerdown', e => { dragging = true; scrub.setPointerCapture(e.pointerId); pause(); seek(frameAtX(local(e))); });
+    scrub.addEventListener('pointermove', e => {
+      const f = frameAtX(local(e));
+      if (dragging) seek(f);
+      F.parts.cross.setAttribute('x1', X(f)); F.parts.cross.setAttribute('x2', X(f)); F.parts.cross.setAttribute('visibility', 'visible');
+      const q = seqAt(f), r = R[f], v = V[f];
+      showTip(X(f), top + 8, { head: `${fpad(f)} · ${tcode(f)}`, rows: [[label, v, true], ['Reference', r, false]], lines: [(r > 0.2 ? `${label}: ${fmt(v / r, 1)} times the reference` : ''), q ? `Sequence ${q.name}` : ''].filter(Boolean) });
+    });
+    const end = e => { dragging = false; try { scrub.releasePointerCapture(e.pointerId); } catch (err) { /* already released */ } };
+    scrub.addEventListener('pointerup', end); scrub.addEventListener('pointercancel', end);
+    scrub.addEventListener('pointerleave', () => { if (!dragging) { F.parts.cross.setAttribute('visibility', 'hidden'); hideTip(); } });
+    F.plot.textContent = ''; F.plot.append(s);
+    paintLoop(); paintHead(); paintMarks();
+  }
+  function showTip(x, y, c) {
+    const t = F.tip; t.textContent = '';
+    if (c.head) t.append(el('div', { class: 'th' }, c.head));
+    if (c.title) t.append(el('div', { class: 'tx' }, c.title));
+    for (const [name, val, isTrial] of c.rows || []) { const r = el('div', { class: 'tr' }); r.append(el('i', isTrial ? { class: 'trial' } : {}), el('b', {}, fmt(val, 1)), el('span', {}, name)); t.append(r); }
+    for (const l of c.lines || []) t.append(el('div', { class: 'ts' }, l));
+    t.hidden = false;
+    const svgEl = $('svg', F.plot), box = F.plot.getBoundingClientRect(), fig = $('#timeline').getBoundingClientRect(), k = svgEl.getBoundingClientRect().width / F.geom.W;
+    const px = box.left - fig.left + x * k, py = box.top - fig.top + y * k, tw = t.offsetWidth, th = t.offsetHeight;
+    t.style.left = clamp(px + 12 + tw > fig.width - 8 ? px - 12 - tw : px + 12, 8, Math.max(8, fig.width - tw - 8)) + 'px';
+    t.style.top = Math.max(8, py - th - 10 < 8 ? py + 14 : py - th - 10) + 'px';
+  }
+  function hideTip() { F.tip.hidden = true; }
+  function paintHead() {
+    if (!F.parts.head) return;
+    const x = X(st.frame), y = F.geom.top - 4;
+    F.parts.head.setAttribute('x1', x); F.parts.head.setAttribute('x2', x);
+    F.parts.knob.setAttribute('d', `M${x - 5} ${y - 6}h10v4l-5 5-5-5z`);
+  }
+  function paintLoop() {
+    if (!F.parts.loop) return;
+    if (!st.loop) { F.parts.loop.setAttribute('visibility', 'hidden'); return; }
+    const xa = X(st.loop[0]), xb = X(st.loop[1]);
+    F.parts.loop.setAttribute('x', xa); F.parts.loop.setAttribute('width', Math.max(2, xb - xa)); F.parts.loop.setAttribute('visibility', 'visible');
+  }
+  function paintMarks() {
+    for (const m of F.marks) {
+      const on = (st.sel && m.key === st.sel) || (st.selKM !== null && m.key === 'km-' + st.selKM);
+      m.node.setAttribute('filter', on ? 'drop-shadow(0 0 0 #fff) drop-shadow(0 0 2px #fff)' : 'none');
+    }
+  }
+  (function marksLegend() {
+    const M = $('#timeline-marks');
+    const add = (svgInner, t) => { const sp = el('span'); const s = document.createElementNS(SVG, 'svg'); s.setAttribute('viewBox', '0 0 12 12'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = svgInner; sp.append(s, t); M.append(sp); };
+    add('<circle cx="6" cy="6" r="4.5" fill="var(--ref)"/>', 'reference key moment');
+    add('<circle cx="6" cy="6" r="4.5" fill="var(--trial)"/>', 'key moment of the reviewed video');
+    add(SHAPES.missed(), 'missed');
+    add(SHAPES.extra(), 'extra');
+    add('<rect x="0" y="4" width="12" height="4" rx="2" fill="var(--warning)"/>', 'freeze (top) or range that moves differently (bottom)');
+    add(SHAPES.sound_missed(), 'sound hit missing');
+    add(SHAPES.sound_extra(), 'extra sound hit');
+  })();
+  (function timelineTable() {
+    const R = D.curves.reference, V = D.curves.video, k = Math.round(fps);
+    const t = el('table', { class: 'data' }), head = el('tr');
+    ['Second', 'Frames', 'Reference', label, label + ' / reference'].forEach(h => head.append(el('th', { scope: 'col' }, h)));
+    const th = el('thead'); th.append(head); const tb = el('tbody');
+    const mean = (a, i, j) => { let s = 0, n = 0; for (let q = i; q <= j && q < a.length; q++) { s += a[q]; n++; } return n ? s / n : null; };
+    for (let s0 = 0; s0 < N; s0 += k) {
+      const a = s0, b = Math.min(N, s0 + k) - 1, r = mean(R, a, b), v = mean(V, a, b), tr = el('tr');
+      tr.append(el('td', {}, String(s0 / k)), el('td', {}, range(a, b)), el('td', {}, fmt(r, 2)), el('td', {}, fmt(v, 2)), el('td', {}, r > 0.2 ? fmt(v / r, 2) : '—'));
+      tb.append(tr);
+    }
+    t.append(th, tb); $('#timeline-table').append(t);
+  })();
+  $('#b-table').addEventListener('click', e => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    $('#timeline-table').hidden = !on; F.plot.hidden = on; $('#timeline-marks').hidden = on; hideTip();
+  });
+
+  /* ---------- painting at every frame ---------- */
+  function paint() {
+    $('#r-f').textContent = fpad(st.frame); $('#r-t').textContent = tcode(st.frame);
+    const q = seqAt(st.frame); $('#r-seq').textContent = q ? q.name : '';
+    paintHead();
+    for (const n of $$('.item')) { const it = itemById[n.dataset.id]; n.classList.toggle('now', !!it && it.from - 2 <= st.frame && st.frame <= it.to + 2); }
+    if (document.activeElement !== $('#rem-in')) paintRemAt();
+  }
+
+  /* ---------- top bar ---------- */
+  $('#b-measurements').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); document.body.classList.toggle('no-measurements', !on); if (!on) showTab('rem'); else { showTab('gaps'); renderTimeline(); } });
+  $('#b-large').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); document.body.classList.toggle('large', on); renderTimeline(); });
+  $('#b-help').addEventListener('click', e => { const h = $('#help'); h.hidden = !h.hidden; e.currentTarget.setAttribute('aria-expanded', String(!h.hidden)); e.stopPropagation(); });
+  document.addEventListener('click', e => { const h = $('#help'); if (!h.hidden && !h.contains(e.target)) { h.hidden = true; $('#b-help').setAttribute('aria-expanded', 'false'); } });
+
+  /* ---------- keyboard ---------- */
+  document.addEventListener('keydown', e => {
+    const tag = (e.target.tagName || '').toLowerCase(), typing = tag === 'input' || tag === 'textarea';
+    if (e.key === 'Escape') { const z = $('.zoom'); if (z) { z.remove(); return; } if (typing) { e.target.blur(); return; } if (!$('#help').hidden) { $('#help').hidden = true; return; } }
+    if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (k === ' ') { e.preventDefault(); toggle(); }
+    else if (k === 'ArrowLeft') { e.preventDefault(); step(e.shiftKey ? -Math.round(fps / 2) : -1); }
+    else if (k === 'ArrowRight') { e.preventDefault(); step(e.shiftKey ? Math.round(fps / 2) : 1); }
+    else if (k === '1') setRate(0.25); else if (k === '2') setRate(0.5); else if (k === '3') setRate(1);
+    else if (k === 'l' || k === 'L') setLoop(null);
+    else if (k === 's' || k === 'S') setSound(sound === 'trial' ? 'reference' : 'trial');
+    else if (k === 'n' || k === 'N') nextItem(1); else if (k === 'p' || k === 'P') nextItem(-1);
+    else if (k === 'm' || k === 'M') { e.preventDefault(); if (document.body.classList.contains('large')) $('#b-large').click(); showTab('rem'); $('#rem-in').focus(); }
+    else if (k === 'f' || k === 'F') fullscreen();
+  });
+
+  /* ---------- start ---------- */
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(renderTimeline, 120); });
+  setRate(1); if (hasVideo) setSound(sound);
+  paintRems(); paintCopy(); renderTimeline(); paint(); paintPlay();
+  const fromHash = () => { const h = (location.hash || '').match(/^#f(\d+)/); if (h) { pause(); seek(Number(h[1])); } };  // index.html#f312 opens the page on that frame
+  window.addEventListener('hashchange', fromHash); fromHash();
+})();
+</script>
+</body>
+</html>
