@@ -10,6 +10,12 @@ A skill for [Claude Code](https://claude.com/claude-code) and other coding agent
 npx skills add freezer71/capy-motion
 ```
 
+<p align="center">
+  <img src="demo/capy-motion-film.gif" alt="A short film made with Capy Motion: a clip taken apart into its layers, shots, camera and colors, then reassembled." width="100%">
+</p>
+
+*Made with the skill itself.* It took apart a [launch film](https://x.com/higgsfield_ai/status/2128999630969213057) and kept only its way of moving: its beat grid, where its key moments fall, its transitions and camera moves. An agent that never saw that film then made this one from the transposition package, on a story of our own.
+
 You give it a link or a file (ad, explainer, motion design, reel, trailer). It measures everything that can be measured, locally, with its toolbox `vre`, then writes:
 
 - **a reproduction blueprint**: cuts, camera, animation curves, colors, fonts, on-screen text, music, sound effects, all timed to the frame;
