@@ -27,7 +27,7 @@ STEPS = [
 def register(sub):
     p = sub.add_parser("all", help="full automatic extraction: ingest → shots → sheets → keyframes → motion → color → audio → text → rhythm → overview")
     p.add_argument("source", help="URL, video file, or existing analysis folder")
-    p.add_argument("-o", "--out", default="analyses", help="root folder of the analyses (default: ./analyses)")
+    p.add_argument("-o", "--out", default="capy-motion/analyses", help="root folder of the analyses (default: ./capy-motion/analyses)")
     p.add_argument("--name", help="name of the analysis folder")
     p.add_argument("--workdir", help="exact analysis folder")
     p.add_argument("--force", action="store_true", help="redo the steps already done")

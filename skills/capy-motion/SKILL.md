@@ -37,7 +37,7 @@ The toolbox is in `scripts/` of this skill. A single entry point, which installs
 VRE="<folder of this skill>/scripts/vre.sh"
 $VRE --help                      # all the commands
 $VRE selftest                    # checks the installation on a synthetic video with known ground truth (≈ 1 min)
-$VRE all "https://x.com/…/status/…"   # full extraction → ./analyses/<name>/
+$VRE all "https://x.com/…/status/…"   # full extraction → ./capy-motion/analyses/<name>/
 ```
 
 Each video has its **analysis folder**: `source/` (video and metadata of the post), `data/` (measurements in JSON), `frames/` (sheets, keyframes), `viz/` (timelines, palettes, spectrograms), `probes/` (outputs of the on-demand tools), `notes/`, then the deliverables `OVERVIEW.md`, `blueprint.json`, `BLUEPRINT.md`, `ANALYSIS.md`.
@@ -84,10 +84,10 @@ Write `ANALYSIS.md` from `assets/analysis-template.md`, with the grid of `refere
 
 ### 5. Reproduce and compare (when asked, or to prove the blueprint)
 
-Follow `references/reproduction.md`: a `reproductions/<name>/` folder that contains only the blueprint, the render engine (`assets/renderer/`), the fonts and the resynthesized soundtrack (`$VRE synth`); a fresh agent, launched with `assets/reproduction-brief.md`, which never sees the original; then
+Follow `references/reproduction.md`: a `capy-motion/reproductions/<name>/` folder that contains only the blueprint, the render engine (`assets/renderer/`), the fonts and the resynthesized soundtrack (`$VRE synth`); a fresh agent, launched with `assets/reproduction-brief.md`, which never sees the original; then
 
 ```bash
-$VRE compare <analysis folder> reproductions/<name>/out/reproduction.mp4
+$VRE compare <analysis folder> capy-motion/reproductions/<name>/out/reproduction.mp4
 ```
 
 A good score is not enough: read the exhaustive check, look at `details_full_resolution_*.png`, have all the frames reviewed (`compare --all-frames`) by a fresh agent, then measure the original where it diverges (`glow`, `bands`, `zoom`) and correct **the blueprint** with numbers. Start again. Two levels of proof, to be stated clearly: *strict clean room* (descriptions only, substitute media, resynthesized sound) and *with extracted resources* (`$VRE assets` for the embedded shots, original sound track). It is long and costly: warn the user before committing to it if they did not ask for it. To look at a precise frame of the rendered file without analyzing it, `$VRE stills`; to have it judged in playback by the user, `$VRE review <analysis folder> <reproduction>` (step 7, review).
@@ -110,11 +110,11 @@ The package is modular: one standalone brick per dimension (transitions, camera,
 Follow `references/transposition.md`. It is not a reproduction: the story changes, only the kind of animation, the rhythm and the sound remain.
 
 ```bash
-$VRE export <analysis folder> --transpose -o transpositions/<product>/modules   # the bricks without the subject, and SCENARIO.md to fill in
-$VRE kit <project folder> -o transpositions/<product>/product                  # what the product owns: animations, photos, fonts, colors, where it is used
+$VRE export <analysis folder> --transpose -o capy-motion/transpositions/<product>/modules   # the bricks without the subject, and SCENARIO.md to fill in
+$VRE kit <project folder> -o capy-motion/transpositions/<product>/product                  # what the product owns: animations, photos, fonts, colors, where it is used
 $VRE cutout <animation on a plain background> -o …                             # characters and objects cut out, frame by frame
 $VRE stills <the delivered video> --frames 1,7,15,300-312 -o …                  # check of the scenario: the frames it names, pulled from the final file
-$VRE review <analysis folder> <the delivered video> -o transpositions/<product>/review --open
+$VRE review <analysis folder> <the delivered video> -o capy-motion/transpositions/<product>/review --open
                                                                                # review: energy measurement, then the kit to have judged (side by side, sheets, page)
 ```
 
@@ -127,6 +127,8 @@ The other skill of this repository, `capy-remake`, does the reverse of steps 1 t
 ```bash
 $VRE remake <analysis name | analysis folder | export/ | export-transposition/ | export.zip> [prompt…] [--product <folder>] [-o folder]
 ```
+
+`$VRE list` shows what is already there, with absolute paths: the analyses, their export packages, and the videos made from them (`list exports`, `list videos`, a part of a name to filter, `--json`).
 
 It writes the production folder: render engine, brief for whoever makes the video (`BRIEF.md`), `NEXT.md` (the steps left), and either the blueprint (reproduction) or `modules/` with `SCENARIO.md` to fill and `PROMPT.md`, the prompt kept word for word with the sites and folders it names (transposition).
 
@@ -180,7 +182,8 @@ It writes the production folder: render engine, brief for whoever makes the vide
 | Resources of a product: animations, images, fonts, colors, where they are used | `kit` | `INVENTORY.md`, sheets |
 | Cut out an animation or an image on a plain background | `cutout` | transparent PNG series, check sheet of the edge |
 | Fidelity of a reproduction | `compare` | scores per dimension, exhaustive check (frame by frame, motion, waveform), sheets and side-by-side video; `--all-frames` to review every frame |
-| Check the installation, quantify the precision | `selftest` | 54 checks on a synthetic video (49 without text reading), study, export, transposition, way back and review tools included |
+| What is already there: analyses, export packages, videos made from them | `list` | absolute paths, sizes, formats; `--json` |
+| Check the installation, quantify the precision | `selftest` | 55 checks on a synthetic video (50 without text reading), study, export, transposition, way back and review tools included |
 
 Details of each command, options, limits: `references/tools.md`.
 

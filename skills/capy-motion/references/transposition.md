@@ -14,7 +14,7 @@
 ## 1. The transposition package
 
 ```bash
-$VRE export <analysis> --transpose -o transpositions/<product>/modules
+$VRE export <analysis> --transpose -o capy-motion/transpositions/<product>/modules
 ```
 
 It contains the bricks that do not depend on the subject (`animation`, `transitions`, `camera`, `rhythm`, `energy`, `music`, `sfx`, `style`, `drawing`, `typography`) and `SCENARIO.md`, a scenario to fill. It contains neither the theme, nor the editing, nor the texts, nor the sequence modules of the reference: an agent that receives them remakes the reference's story with another logo (its buttons, its objects, its layout).
@@ -24,8 +24,8 @@ It also contains `tools/sheet.py`, the self-contained sheet tool (`uv run tools/
 ## 2. The product's resources
 
 ```bash
-$VRE kit <project folder> -o transpositions/<product>/product [--copy]
-$VRE cutout <animation on a plain background> -o transpositions/<product>/product/<name> [--outline "#…"]
+$VRE kit <project folder> -o capy-motion/transpositions/<product>/product [--copy]
+$VRE cutout <animation on a plain background> -o capy-motion/transpositions/<product>/product/<name> [--outline "#…"]
 ```
 
 **Ask for the project folder and the brand folder**, not only the address of the site. A public site serves only reduced versions (size divided, frame rate halved), and a good share of the resources is not there: sources of the animations, sample photos, demo figures. If the user gave only an address, ask the question once before writing the scenario.
@@ -60,7 +60,7 @@ Ask it to check its rendered file with `tools/sheet.py` before handing it back t
 ## 5. The review
 
 ```bash
-$VRE review <analysis> <video> -o transpositions/<product>/review --open
+$VRE review <analysis> <video> -o capy-motion/transpositions/<product>/review --open
 ```
 
 A single command does the measurement and prepares the kit (`references/tools.md`, § 10). Then review in this order, without skipping the last step.

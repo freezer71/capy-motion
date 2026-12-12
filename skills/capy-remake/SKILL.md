@@ -9,16 +9,17 @@ description: Capy Remake — the way back of Capy Motion. From a video already t
 
 ```
 /capy-remake <package> [prompt]
+/capy-remake                      # no argument: what is there to start from
 ```
 
-- `<package>`: the name of an analysis (`launch-film`, searched in `./analyses/`), or the full path of an analysis folder, of an export package (`…/export`, `…/export-transposition`) or of an `export.zip`.
+- `<package>`: the name of an analysis (`launch-film`, searched in `./capy-motion/analyses/`, then in an older `./analyses/`), or the full path of an analysis folder, of an export package (`…/export`, `…/export-transposition`) or of an `export.zip`.
 - `[prompt]`: what the new video is about, in the user's words. It may name a site to read, a project folder to take the logo and colors from, a tone, a length. **No prompt: a reproduction of the same video.**
 
 Examples:
 
 ```
 /capy-remake launch-film
-/capy-remake /Users/me/videos/analyses/launch-film/export.zip
+/capy-remake /Users/me/videos/capy-motion/analyses/launch-film/export.zip
 /capy-remake launch-film a video for https://example.com that shows how the booking works, assets in ~/work/example-brand
 ```
 
@@ -35,6 +36,8 @@ If neither exists, say that `capy-motion` must be installed (`npx skills add fre
 
 ## Workflow
 
+**No argument, or the user asks what exists** ("which videos did I export?", "list my exports"): run `$VRE list` (`$VRE list exports`, `$VRE list videos`, a part of a name to filter) and show what it prints, absolute paths included. Then ask which package to start from and what the new video is about; stop there.
+
 ### 1. Prepare the production folder
 
 Split the arguments: the first is the package, the rest is the prompt, kept word for word. If the prompt names an existing local folder of the product (a repository, a brand kit), pass it as `--product`.
@@ -43,7 +46,7 @@ Split the arguments: the first is the package, the rest is the prompt, kept word
 $VRE remake <package> <prompt…> [--product <folder>] [-o <folder>]
 ```
 
-It finds the package, then writes the production folder (`./transpositions/<name>/` with a prompt, `./reproductions/<name>/` without): the render engine, the brief for whoever makes the video (`BRIEF.md`), `NEXT.md` (the steps left), and
+It finds the package, then writes the production folder (`./capy-motion/transpositions/<name>/` with a prompt, `./capy-motion/reproductions/<name>/` without): the render engine, the brief for whoever makes the video (`BRIEF.md`), `NEXT.md` (the steps left), and
 
 - **reproduction**: the blueprint (`BLUEPRINT.md`, `blueprint.json`, or the export package in `package/`), the fonts it names, the resynthesized sound if there is one;
 - **transposition**: `modules/` (the bricks that do not depend on the subject, and `SCENARIO.md` to fill), `PROMPT.md` (the prompt, the sites and folders it names), `product/` if a folder was given.

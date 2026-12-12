@@ -23,9 +23,9 @@ Two roles, which do not mix.
 
 Procedure:
 
-1. Create `reproductions/<name>/` and copy into it **only**: `BLUEPRINT.md`, `blueprint.json`, the contents of `assets/renderer/`, the chosen fonts (`fonts/`), the resynthesized soundtrack if it exists.
+1. Create `capy-motion/reproductions/<name>/` and copy into it **only**: `BLUEPRINT.md`, `blueprint.json`, the contents of `assets/renderer/`, the chosen fonts (`fonts/`), the resynthesized soundtrack if it exists.
 2. Launch a fresh agent with the brief `assets/reproduction-brief.md`, adapted. It must receive neither the path of the analysis folder nor the address of the video.
-3. When it has finished: `vre compare <analysis folder> reproductions/<name>/out/reproduction.mp4`. Look at the side-by-side sheets **before** reading the score.
+3. When it has finished: `vre compare <analysis folder> capy-motion/reproductions/<name>/out/reproduction.mp4`. Look at the side-by-side sheets **before** reading the score.
 4. For each gap: *which sentence of the blueprint would have prevented this?* Correct the blueprint (a wrong dimension, a missing event, an ambiguous description), never the reproduction directly. Also read `NOTES.md`: what the reproducer had to guess is the list of holes in the blueprint.
 5. Pass the corrections to the reproducer **as amendments to the blueprint** ("§ 5, f108: the wipe has a soft edge of 120 px"), never as frames of the original. New render, new comparison.
 

@@ -1,6 +1,7 @@
 # This repository only holds the skill, its toolbox and its brand.
 # Analyses, reproductions and trials stay local:
 # they are heavy and made from third-party videos.
+/capy-motion/
 /analyses/
 /reproductions/
 /transpositions/

@@ -97,7 +97,7 @@ ln -s "$PWD/capy-motion/skills/capy-remake" ~/.claude/skills/capy-remake
 ~/.claude/skills/capy-motion/scripts/vre.sh selftest
 ```
 
-The first call installs Python 3.12 and the dependencies into the skill's `scripts/.venv` (about 460 MB); `uv` also keeps its downloads in its own cache. The self-test then builds a synthetic video whose truth is known, analyzes it and compares: it must end on `54/54 checks passed`. It takes about a minute, plus the installation time the first time.
+The first call installs Python 3.12 and the dependencies into the skill's `scripts/.venv` (about 460 MB); `uv` also keeps its downloads in its own cache. The self-test then builds a synthetic video whose truth is known, analyzes it and compares: it must end on `55/55 checks passed`. It takes about a minute, plus the installation time the first time.
 
 For a project-level install, the path is `.claude/skills/capy-motion/scripts/vre.sh`.
 
@@ -141,6 +141,7 @@ A full study is long: extracting a 20-second video takes a few minutes, the fram
 The package is the name of an analysis (`launch-film`) or the full path of an analysis folder, an export folder or an `export.zip`. The prompt is whatever you want the new video to be about.
 
 ```
+/capy-remake                # no argument: lists your analyses, export packages and the videos made from them
 /capy-remake launch-film
 /capy-remake launch-film a video for https://example.com that shows how the booking works, brand assets in ~/work/example-brand
 ```
@@ -150,18 +151,20 @@ The package is the name of an analysis (`launch-film`) or the full path of an an
 
 ### By hand
 
-The toolbox also works on its own. Run it from the folder where you want to keep your analyses:
+The toolbox also works on its own. Run it from the folder where you want to keep your work: everything it writes goes into `./capy-motion/`.
 
 ```bash
 VRE=~/.claude/skills/capy-motion/scripts/vre.sh
+A=capy-motion/analyses
 
-$VRE --help                          # the 55 commands
-$VRE <command> --help                # the options of one command
-$VRE all "<link or file>"            # full extraction → ./analyses/<name>/
-$VRE strip analyses/<name> --from f60 --to f84     # an animation, frame by frame
-$VRE export analyses/<name> --zip    # the reusable package → analyses/<name>/export/
-$VRE review analyses/<name> my-video.mp4 --open    # your video against the reference, side by side
-$VRE remake <name> "a video for my site…"           # the way back: a production folder (scenario to fill, brief)
+$VRE --help                                  # the 56 commands
+$VRE <command> --help                        # the options of one command
+$VRE all "<link or file>"                    # full extraction → ./capy-motion/analyses/<name>/
+$VRE strip $A/<name> --from f60 --to f84     # an animation, frame by frame
+$VRE export $A/<name> --zip                  # the reusable package → ./capy-motion/analyses/<name>/export/
+$VRE review $A/<name> my-video.mp4 --open    # your video against the reference, side by side
+$VRE list                                    # what is there: analyses, export packages, videos made, with their paths
+$VRE remake <name> "a video for my site…"    # the way back → ./capy-motion/transpositions/<name>/
 ```
 
 Every command is detailed in [`skills/capy-motion/references/tools.md`](skills/capy-motion/references/tools.md).
@@ -187,10 +190,10 @@ The work follows seven steps, described in [`skills/capy-motion/SKILL.md`](skill
 
 ## What you get
 
-Each video has its analysis folder, created where you run the command:
+Each video has its analysis folder, in `./capy-motion/analyses/` of the folder where you run the command (the videos made from it go next to it, in `./capy-motion/reproductions/` and `./capy-motion/transpositions/`):
 
 ```
-analyses/<name>/
+capy-motion/analyses/<name>/
 ├── OVERVIEW.md                    summary of the measurements
 ├── BLUEPRINT.md, blueprint.json   the reproduction blueprint
 ├── ANALYSIS.md                    why it works, references, recipe

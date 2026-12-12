@@ -742,6 +742,31 @@ def cmd_selftest(args):
               ok and ok2 and mj.get("mode") == "transpose" and (mk / "modules" / "SCENARIO.md").exists() and "https://example.com" in prm
               and f"exactly {N} frames" in brief and "{{" not in brief and (mk / "render.mjs").exists()
               and (mr / "BLUEPRINT.md").exists() and (mr / "render.mjs").exists() and f"exactly {N} frames" in rbrief and "[" + "number]" not in rbrief)
+        # list: what is there, in the ./capy-motion/ layout (analyses, their export packages, the videos made)
+        lr = tmp / "list-root"
+        shutil.rmtree(lr, ignore_errors=True)
+        la_dir = lr / "capy-motion" / "analyses" / wd_path.name  # the analysis, with the transposition package made above inside it
+        la_dir.mkdir(parents=True)
+        for n_ in ("meta.json", "data"):
+            (la_dir / n_).symlink_to(wd_path / n_)
+        (la_dir / "export-transposition").symlink_to(tr_dir, target_is_directory=True)
+        (lr / "capy-motion" / "transpositions").mkdir(parents=True)
+        (lr / "capy-motion" / "transpositions" / mk.name).symlink_to(mk, target_is_directory=True)
+        (mk / "out").mkdir(exist_ok=True)
+        (mk / "out" / "video.mp4").write_bytes(b"\0" * 10)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            ok, err = run_step(parser, ["list", "--root", str(lr), "--json"])
+        try:
+            lj = json.loads(buf.getvalue()) if ok else {}
+        except ValueError:
+            lj = {}
+        la, lv = lj.get("analyses") or [], lj.get("videos") or []
+        check("what is there (list)", "the analysis with its export package, the transposition with its video",
+              f"{len(la)} analysis, {sum(len(a['exports']) for a in la)} export package(s); {len(lv)} video folder(s), "
+              f"{sum(len(v['videos']) for v in lv)} video file(s)" if ok else f"error ({err})",
+              ok and len(la) == 1 and [e["kind"] for e in la[0]["exports"]] == ["export-transposition"] and len(lv) == 1
+              and lv[0]["kind"] == "transposition" and len(lv[0]["videos"]) == 1)
     except Exception as e:
         check("energy and transposition", "without error", f"error: {e}", False)
 

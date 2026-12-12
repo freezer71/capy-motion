@@ -1,6 +1,6 @@
 """`vre remake`: the way back. From an analysis or an export package, prepares the folder where a video is made.
 
-`all` takes a video apart; `make` starts from what came out of it and sets up the production:
+`all` takes a video apart; `remake` starts from what came out of it and sets up the production:
 - with no prompt, a **reproduction** of the same video (the blueprint, the render engine, the fonts, the
   clean-room brief);
 - with a prompt ("a video for my site, about …"), a **transposition**: the bricks that do not depend on the
@@ -29,14 +29,14 @@ URL = re.compile(r"https?://[^\s)>\]\"']+")
 def register(sub):
     p = sub.add_parser("remake", help="the way back: from an analysis or an export package, prepares the folder to make a video "
                                     "(no prompt: a reproduction; with a prompt: a transposition on your subject) → BRIEF.md, NEXT.md")
-    p.add_argument("source", help="name of an analysis (searched in ./analyses), or the path of an analysis folder, "
+    p.add_argument("source", help="name of an analysis (searched in ./capy-motion/analyses, then ./analyses), or the path of an analysis folder, "
                                   "of an export package (export/, export-transposition/) or of export.zip")
     p.add_argument("prompt", nargs="*", help="what the new video is about, in your words (URLs and folders it names are noted). "
                                              "Leave empty to reproduce the same video")
-    p.add_argument("-o", "--out", help="production folder (default: ./transpositions/<name> with a prompt, ./reproductions/<name> without)")
+    p.add_argument("-o", "--out", help="production folder (default: ./capy-motion/transpositions/<name> with a prompt, ./capy-motion/reproductions/<name> without)")
     p.add_argument("--name", help="name of the production (default: derived from the prompt, or from the source)")
     p.add_argument("--product", help="project or brand folder of the product: its resources are inventoried into <out>/product (vre kit --copy)")
-    p.add_argument("--root", default=".", help="where to look for ./analyses when the source is a name (default: current folder)")
+    p.add_argument("--root", default=".", help="where to look for ./capy-motion/analyses when the source is a name (default: current folder)")
     p.add_argument("--force", action="store_true", help="writes into a production folder that already exists")
     p.set_defaults(func=cmd_remake)
 
@@ -75,14 +75,21 @@ def _resolve(source: str, root: Path, scratch: Path):
                 f"nor a transposition package (SCENARIO.md + bricks/)")
         parent = home if _kind(home) == "analysis" else None
         return k, p, (p if k == "analysis" else parent)
-    base = root.resolve() / "analyses"
-    if not base.is_dir():
-        die(f"no folder {base}: give the path of the analysis or of the package, or --root")
-    exact = base / source
-    cands = [exact] if exact.is_dir() else sorted(d for d in base.iterdir() if d.is_dir() and source.lower() in d.name.lower())
-    cands = [d for d in cands if _kind(d) == "analysis"]
+    bases = [b for b in (root.resolve() / "capy-motion" / "analyses", root.resolve() / "analyses") if b.is_dir()]  # the second: older layout
+    if not bases:
+        die(f"no folder {root.resolve() / 'capy-motion' / 'analyses'}: give the path of the analysis or of the package, or --root")
+    cands = []
+    for base in bases:
+        exact = base / source
+        found = [exact] if exact.is_dir() else sorted(d for d in base.iterdir() if d.is_dir() and source.lower() in d.name.lower())
+        found = [d for d in found if _kind(d) == "analysis"]
+        if exact.is_dir() and _kind(exact) == "analysis":
+            cands = [exact]
+            break
+        cands += found
     if not cands:
-        die(f"no analysis named like \"{source}\" in {base} ({', '.join(sorted(d.name for d in base.iterdir() if d.is_dir())) or 'empty'})")
+        known = sorted(d.name for b in bases for d in b.iterdir() if d.is_dir())
+        die(f"no analysis named like \"{source}\" in {' or '.join(map(str, bases))} ({', '.join(known) or 'empty'})")
     if len(cands) > 1:
         die(f"\"{source}\" matches several analyses: {', '.join(d.name for d in cands)}. Give the exact name")
     return "analysis", cands[0], cands[0]
@@ -167,7 +174,7 @@ def _make(args, scratch: Path):
     kind, pkg, analysis = _resolve(args.source, root, scratch)
     src_name = (analysis or pkg).name if kind != "transposition" else (analysis.name if analysis else pkg.parent.name)
     name = args.name or (_slug(prompt, src_name) if prompt else src_name)
-    out = out_hint or (Path.cwd() / ("transpositions" if prompt else "reproductions") / name)
+    out = out_hint or (Path.cwd() / "capy-motion" / ("transpositions" if prompt else "reproductions") / name)
     if mode == "transpose" and kind == "export" and not analysis:
         die(f"{args.source} is an export package without its analysis: a transposition needs the analysis folder "
             f"(or a package made with `vre export --transpose`)")

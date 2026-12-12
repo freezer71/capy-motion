@@ -13,7 +13,7 @@ from .common import Workdir, die, ffmpeg, ffprobe_json, info, load_json, need, r
 def register(sub):
     p = sub.add_parser("ingest", help="downloads or copies a video, probes it, extracts the audio → meta.json")
     p.add_argument("source", help="URL (X, YouTube, Instagram, TikTok… anything yt-dlp can read) or path to a file")
-    p.add_argument("-o", "--out", default="analyses", help="root folder of the analyses (default: ./analyses)")
+    p.add_argument("-o", "--out", default="capy-motion/analyses", help="root folder of the analyses (default: ./capy-motion/analyses)")
     p.add_argument("--name", help="name of the analysis folder (default: derived from the source)")
     p.add_argument("--workdir", help="exact analysis folder (takes precedence over --out/--name)")
     p.add_argument("--max-height", type=int, default=1080, help="maximum downloaded height (0 = no limit)")
