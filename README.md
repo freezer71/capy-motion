@@ -80,7 +80,7 @@ npx skills add freezer71/capy-motion -g                   # for every project (u
 npx skills add freezer71/capy-motion -g -a claude-code    # for Claude Code only
 ```
 
-Then open a new session of your agent: the skills `capy-motion` and `capy-motion-make` are in its list. `capy-motion-make` needs `capy-motion` next to it (it uses its toolbox): install both.
+Then open a new session of your agent: the skills `capy-motion` and `capy-remake` are in its list. `capy-remake` needs `capy-motion` next to it (it uses its toolbox): install both.
 
 ### By hand
 
@@ -88,7 +88,7 @@ Then open a new session of your agent: the skills `capy-motion` and `capy-motion
 git clone https://github.com/freezer71/capy-motion.git
 mkdir -p ~/.claude/skills
 ln -s "$PWD/capy-motion/skills/capy-motion" ~/.claude/skills/capy-motion
-ln -s "$PWD/capy-motion/skills/capy-motion-make" ~/.claude/skills/capy-motion-make
+ln -s "$PWD/capy-motion/skills/capy-remake" ~/.claude/skills/capy-remake
 ```
 
 ### Check
@@ -104,8 +104,8 @@ For a project-level install, the path is `.claude/skills/capy-motion/scripts/vre
 ### Remove
 
 ```bash
-npx skills remove capy-motion capy-motion-make   # when installed with npx skills
-rm ~/.claude/skills/capy-motion ~/.claude/skills/capy-motion-make   # when linked by hand (the links only)
+npx skills remove capy-motion capy-remake   # when installed with npx skills
+rm ~/.claude/skills/capy-motion ~/.claude/skills/capy-remake   # when linked by hand (the links only)
 rm -rf ~/.cache/vre                        # the fonts downloaded by vre fonts-fetch
 ```
 
@@ -132,17 +132,17 @@ A full study is long: extracting a 20-second video takes a few minutes, the fram
 
 ### The way back: make a video from a package
 
-`capy-motion-make`, the second skill of the repository, goes the other way: from a video already taken apart, a new one.
+`capy-remake`, the second skill of the repository, goes the other way: from a video already taken apart, a new one.
 
 ```
-/capy-motion-make <package> [prompt]
+/capy-remake <package> [prompt]
 ```
 
 The package is the name of an analysis (`launch-film`) or the full path of an analysis folder, an export folder or an `export.zip`. The prompt is whatever you want the new video to be about.
 
 ```
-/capy-motion-make launch-film
-/capy-motion-make launch-film a video for https://example.com that shows how the booking works, brand assets in ~/work/example-brand
+/capy-remake launch-film
+/capy-remake launch-film a video for https://example.com that shows how the booking works, brand assets in ~/work/example-brand
 ```
 
 - **No prompt**: the same video, remade from its blueprint by an agent that never sees the original, then compared to it.
@@ -161,7 +161,7 @@ $VRE all "<link or file>"            # full extraction → ./analyses/<name>/
 $VRE strip analyses/<name> --from f60 --to f84     # an animation, frame by frame
 $VRE export analyses/<name> --zip    # the reusable package → analyses/<name>/export/
 $VRE review analyses/<name> my-video.mp4 --open    # your video against the reference, side by side
-$VRE make <name> "a video for my site…"             # the way back: a production folder (scenario to fill, brief)
+$VRE remake <name> "a video for my site…"           # the way back: a production folder (scenario to fill, brief)
 ```
 
 Every command is detailed in [`skills/capy-motion/references/tools.md`](skills/capy-motion/references/tools.md).
@@ -220,7 +220,7 @@ capy-motion/                  the repository
 │   ├── references/           tools, study method, typography, sound, analysis grid, reproduction, export, transposition, vocabulary
 │   ├── assets/               blueprint and analysis templates, briefs, render engine, review page
 │   └── scripts/              the toolbox: vre.sh (launcher), vre/ (Python package), heavy/ (heavy tools, isolated)
-├── skills/capy-motion-make/  the way back: from a package and a prompt, a new video (uses the toolbox above)
+├── skills/capy-remake/       the way back: from a package and a prompt, a new video (uses the toolbox above)
 ├── demo/                     a whole film taken apart and remade: blueprints, comparison, what went wrong
 ├── brand/                    the logo, the colors, the banners (see brand/BRAND.md)
 └── README.md

@@ -1,4 +1,4 @@
-"""`vre make`: the way back. From an analysis or an export package, prepares the folder where a video is made.
+"""`vre remake`: the way back. From an analysis or an export package, prepares the folder where a video is made.
 
 `all` takes a video apart; `make` starts from what came out of it and sets up the production:
 - with no prompt, a **reproduction** of the same video (the blueprint, the render engine, the fonts, the
@@ -27,7 +27,7 @@ URL = re.compile(r"https?://[^\s)>\]\"']+")
 
 
 def register(sub):
-    p = sub.add_parser("make", help="the way back: from an analysis or an export package, prepares the folder to make a video "
+    p = sub.add_parser("remake", help="the way back: from an analysis or an export package, prepares the folder to make a video "
                                     "(no prompt: a reproduction; with a prompt: a transposition on your subject) → BRIEF.md, NEXT.md")
     p.add_argument("source", help="name of an analysis (searched in ./analyses), or the path of an analysis folder, "
                                   "of an export package (export/, export-transposition/) or of export.zip")
@@ -38,7 +38,7 @@ def register(sub):
     p.add_argument("--product", help="project or brand folder of the product: its resources are inventoried into <out>/product (vre kit --copy)")
     p.add_argument("--root", default=".", help="where to look for ./analyses when the source is a name (default: current folder)")
     p.add_argument("--force", action="store_true", help="writes into a production folder that already exists")
-    p.set_defaults(func=cmd_make)
+    p.set_defaults(func=cmd_remake)
 
 
 # ---------------------------------------------------------------- finding what was given
@@ -150,9 +150,9 @@ def _fill(template: str, values: dict) -> str:
 
 # ---------------------------------------------------------------- the command
 
-def cmd_make(args):
+def cmd_remake(args):
     import tempfile
-    scratch = Path(tempfile.mkdtemp(prefix="vre-make-"))
+    scratch = Path(tempfile.mkdtemp(prefix="vre-remake-"))
     try:
         return _make(args, scratch)
     finally:
@@ -260,7 +260,7 @@ def _make(args, scratch: Path):
                        "last": fmt["frames"] - 1, "duration": f"{fmt['frames'] / fmt['fps']:.1f}"})
         (out / "BRIEF.md").write_text(brief, encoding="utf-8")
         if not (out / "product").exists():
-            notes.append("no product folder: ask once for the project or brand folder (`vre make … --product <folder>` or `vre kit`); "
+            notes.append("no product folder: ask once for the project or brand folder (`vre remake … --product <folder>` or `vre kit`); "
                          "otherwise the identity comes from the site and the prompt alone")
         steps = [
             "Read `PROMPT.md`, the sites and folders it names; fill its \"Facts gathered\".",
@@ -277,8 +277,8 @@ def _make(args, scratch: Path):
         nxt += ["", "## To know", ""] + [f"- {n}" for n in notes]
     nxt += ["", "The render engine needs Playwright: `npm install` in this folder (once).", ""]
     (out / "NEXT.md").write_text("\n".join(nxt), encoding="utf-8")
-    json.dump({"format": "vre.make/1", "mode": mode, "source": str(pkg), "analysis": str(analysis) if analysis else None,
-               "prompt": prompt or None, "video": fmt, "name": name}, open(out / "make.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"format": "vre.remake/1", "mode": mode, "source": str(pkg), "analysis": str(analysis) if analysis else None,
+               "prompt": prompt or None, "video": fmt, "name": name}, open(out / "remake.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     info(f"{'reproduction' if mode == 'reproduce' else 'transposition'} prepared in {out}")
     for line in nxt[5:]:
         if line:

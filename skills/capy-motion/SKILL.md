@@ -122,10 +122,10 @@ Four rules, each paid for by a failed trial. **Ask for the project folder**, not
 
 ### 8. Make a video from a package (the way back)
 
-The other skill of this repository, `capy-motion-make`, does the reverse of steps 1 to 6: from an analysis or an export package and a free prompt, a new video. `/capy-motion-make <package> [prompt]`. Without a prompt it prepares a clean-room reproduction; with one, a transposition on the user's subject, and it stops after the scenario for the user's go. The mechanical part is a command of this toolbox:
+The other skill of this repository, `capy-remake`, does the reverse of steps 1 to 6: from an analysis or an export package and a free prompt, a new video. `/capy-remake <package> [prompt]`. Without a prompt it prepares a clean-room reproduction; with one, a transposition on the user's subject, and it stops after the scenario for the user's go. The mechanical part is a command of this toolbox:
 
 ```bash
-$VRE make <analysis name | analysis folder | export/ | export-transposition/ | export.zip> [prompt…] [--product <folder>] [-o folder]
+$VRE remake <analysis name | analysis folder | export/ | export-transposition/ | export.zip> [prompt…] [--product <folder>] [-o folder]
 ```
 
 It writes the production folder: render engine, brief for whoever makes the video (`BRIEF.md`), `NEXT.md` (the steps left), and either the blueprint (reproduction) or `modules/` with `SCENARIO.md` to fill and `PROMPT.md`, the prompt kept word for word with the sites and folders it names (transposition).
@@ -176,7 +176,7 @@ It writes the production folder: render engine, brief for whoever makes the vide
 | Energy: key moments, what moves in the frame, density of the sound | `energy` | profile and cue sheet of the key moments; `--against`: the measurement alone of another video (gaps per sequence, second by second, key moments found) |
 | Review a made video and have it judged: transposition, reproduction, new pass | `review` | the energy measurement, then the kit: synchronized side-by-side video, sheets on each key moment and each gap, a page to jump from one gap to the next and write down remarks, table of passes |
 | Package for another subject: bricks without the story, scenario to fill in | `export --transpose` | `export-transposition/`: `SCENARIO.md`, `bricks/` |
-| The way back: a production folder from an analysis or an export package, to reproduce it or to make a video on another subject from a prompt | `make` | `BRIEF.md`, `NEXT.md`, the blueprint or `modules/` + `SCENARIO.md` + `PROMPT.md` |
+| The way back: a production folder from an analysis or an export package, to reproduce it or to make a video on another subject from a prompt | `remake` | `BRIEF.md`, `NEXT.md`, the blueprint or `modules/` + `SCENARIO.md` + `PROMPT.md` |
 | Resources of a product: animations, images, fonts, colors, where they are used | `kit` | `INVENTORY.md`, sheets |
 | Cut out an animation or an image on a plain background | `cutout` | transparent PNG series, check sheet of the edge |
 | Fidelity of a reproduction | `compare` | scores per dimension, exhaustive check (frame by frame, motion, waveform), sheets and side-by-side video; `--all-frames` to review every frame |

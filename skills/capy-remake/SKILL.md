@@ -1,14 +1,14 @@
 ---
-name: capy-motion-make
-description: Capy Motion Make — the way back of Capy Motion. From a video already taken apart (an analysis folder, an export package, export.zip, or just its name) and a free prompt, makes a new video. Without a prompt, remakes the same video from its blueprint (clean-room reproduction). With a prompt ("a video for my site about…", a URL, a project folder), writes a scenario on your subject with the reference's motion, rhythm and transitions, stops for your approval, then has an agent that never saw the reference make the video, and prepares the review kit. Use it whenever the user wants to make, remake, reproduce or transpose a video from a Capy Motion analysis or export, says "/capy-motion-make", "make a video from this export", "the same video for my product", "refais la vidéo", "fais une vidéo à partir de l'export", even if they do not name the skill. Requires the capy-motion skill installed next to it.
+name: capy-remake
+description: Capy Remake — the way back of Capy Motion. From a video already taken apart (an analysis folder, an export package, export.zip, or just its name) and a free prompt, makes a new video. Without a prompt, remakes the same video from its blueprint (clean-room reproduction). With a prompt ("a video for my site about…", a URL, a project folder), writes a scenario on your subject with the reference's motion, rhythm and transitions, stops for your approval, then has an agent that never saw the reference make the video, and prepares the review kit. Use it whenever the user wants to make, remake, reproduce or transpose a video from a Capy Motion analysis or export, says "/capy-remake", "make a video from this export", "the same video for my product", "refais la vidéo", "fais une vidéo à partir de l'export", even if they do not name the skill. Requires the capy-motion skill installed next to it.
 ---
 
-# Capy Motion Make — from a package back to a video
+# Capy Remake — from a package back to a video
 
 `capy-motion` takes a video apart. This skill goes the other way: from what came out of it, a new video.
 
 ```
-/capy-motion-make <package> [prompt]
+/capy-remake <package> [prompt]
 ```
 
 - `<package>`: the name of an analysis (`launch-film`, searched in `./analyses/`), or the full path of an analysis folder, of an export package (`…/export`, `…/export-transposition`) or of an `export.zip`.
@@ -17,9 +17,9 @@ description: Capy Motion Make — the way back of Capy Motion. From a video alre
 Examples:
 
 ```
-/capy-motion-make launch-film
-/capy-motion-make /Users/me/videos/analyses/launch-film/export.zip
-/capy-motion-make launch-film a video for https://example.com that shows how the booking works, assets in ~/work/example-brand
+/capy-remake launch-film
+/capy-remake /Users/me/videos/analyses/launch-film/export.zip
+/capy-remake launch-film a video for https://example.com that shows how the booking works, assets in ~/work/example-brand
 ```
 
 ## The toolbox
@@ -40,7 +40,7 @@ If neither exists, say that `capy-motion` must be installed (`npx skills add fre
 Split the arguments: the first is the package, the rest is the prompt, kept word for word. If the prompt names an existing local folder of the product (a repository, a brand kit), pass it as `--product`.
 
 ```bash
-$VRE make <package> <prompt…> [--product <folder>] [-o <folder>]
+$VRE remake <package> <prompt…> [--product <folder>] [-o <folder>]
 ```
 
 It finds the package, then writes the production folder (`./transpositions/<name>/` with a prompt, `./reproductions/<name>/` without): the render engine, the brief for whoever makes the video (`BRIEF.md`), `NEXT.md` (the steps left), and
