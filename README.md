@@ -11,7 +11,7 @@ npx skills add freezer71/capy-motion
 ```
 
 <p align="center">
-  <img src="demo/capy-motion-film.gif" alt="A short film made with Capy Motion: a clip taken apart into its layers, shots, camera and colors, then reassembled." width="100%">
+  <img src="demo/capy-motion-film.gif" alt="A short film made with Capy Motion: a clip taken apart into its layers, shots, camera and colors, each part packed as a brick that can be reused on its own." width="100%">
 </p>
 
 *Made with the skill itself.* It took apart a [launch film](https://x.com/higgsfield_ai/status/2128999630969213057) and kept only its way of moving: its beat grid, where its key moments fall, its transitions and camera moves. An agent that never saw that film then made this one from the transposition package, on a story of our own.
