@@ -4,7 +4,7 @@
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const lerp = (a, b, u) => a + (b - a) * u;
 
-  // ---- named curves (same names as `vre ease`) ----
+  // ---- named curves (same names as `capy ease`) ----
   const pow = (p) => ({ in: (u) => Math.pow(u, p), out: (u) => 1 - Math.pow(1 - u, p),
                         inOut: (u) => (u < 0.5 ? Math.pow(2 * u, p) / 2 : 1 - Math.pow(2 - 2 * u, p) / 2) });
   const E = { linear: (u) => u };
@@ -68,7 +68,7 @@
     return keys[keys.length - 1][1];
   }
 
-  // camera: keyframes {t, zoom, tx, ty} such that screen = zoom × world + (tx, ty) (the output of `vre campath`).
+  // camera: keyframes {t, zoom, tx, ty} such that screen = zoom × world + (tx, ty) (the output of `capy campath`).
   // The zoom is interpolated on a log scale, and so is the world point aimed at the center of the screen, with a monotone
   // cubic that goes through every key: speed varies continuously (no steps between two keys, which would
   // show in the motion blur) and the curve never overshoots between two keys. Returns {zoom, tx, ty, css}.

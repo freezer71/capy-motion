@@ -1,5 +1,5 @@
 {
- "_about": "Part 2 of 'Abstract Motion graphics' (I-Cheng Lee, CC BY 3.0): frames f264 -> f600. Read with the opening's blueprint (demo/blueprint.json), whose conventions hold unchanged: screen space, frame numbers of the whole film, background radial gradient centred (640,365), the two inks, the shading rule (multiply by the background falloff), motion blur shutter 180. Levels: M measured (script in notes/scripts/ or vre tool), O observed, I interpreted. Angles: 0 deg = pointing right, increasing clockwise (screen y down).",
+ "_about": "Part 2 of 'Abstract Motion graphics' (I-Cheng Lee, CC BY 3.0): frames f264 -> f600. Read with the opening's blueprint (demo/blueprint.json), whose conventions hold unchanged: screen space, frame numbers of the whole film, background radial gradient centred (640,365), the two inks, the shading rule (multiply by the background falloff), motion blur shutter 180. Levels: M measured (script in notes/scripts/ or capy tool), O observed, I interpreted. Angles: 0 deg = pointing right, increasing clockwise (screen y down).",
  "concept": "Middle of the film: a chain of radial figures, each born from a single small tick that flies from one figure to the next and changes ink in flight: target collapses -> tick ring explodes and implodes (palindrome) -> concentric rings -> magenta pie and arc -> blue starburst -> blue disc in a dashed orbit -> disc split blue/magenta whose rays sweep the screen -> network of dark lines with magenta dots -> dots flood the screen magenta -> a tunnel of dark diamond outlines -> the magenta field shrinks into a diamond on the light background.",
  "tokens": {
   "_levels": "colours M at rest; every colour is darkened by the opening's shading rule (effects.shading of demo/blueprint.json) unless said",
@@ -16,7 +16,7 @@
    "from": 264,
    "to": 271,
    "space": "screen",
-   "camera": "no camera: the background is identical to f330 within 0.07 grey levels (M); vre motion's 'zoom out x0.953 f265-f270' is the target collapsing",
+   "camera": "no camera: the background is identical to f330 within 0.07 grey levels (M); capy motion's 'zoom out x0.953 f265-f270' is the target collapsing",
    "keyframes": [
     265,
     269
@@ -38,7 +38,7 @@
    "from": 301,
    "to": 334,
    "space": "screen",
-   "camera": "no camera; the zooms of vre motion f306-f333 are the rings expanding and shrinking",
+   "camera": "no camera; the zooms of capy motion f306-f333 are the rings expanding and shrinking",
    "keyframes": [
     305,
     313,
@@ -62,7 +62,7 @@
    "from": 363,
    "to": 385,
    "space": "screen",
-   "camera": "no camera; vre motion's 'zoom in x1.718 f366-f370' and 'rotation +3.6 f370-f386' are the rays scaling and rotating",
+   "camera": "no camera; capy motion's 'zoom in x1.718 f366-f370' and 'rotation +3.6 f370-f386' are the rays scaling and rotating",
    "keyframes": [
     368,
     380
@@ -85,7 +85,7 @@
    "from": 414,
    "to": 474,
    "space": "screen",
-   "camera": "no camera; vre motion's 'rotation +43.8 f430-f462' is the ray fan rotating",
+   "camera": "no camera; capy motion's 'rotation +43.8 f430-f462' is the ray fan rotating",
    "keyframes": [
     419,
     424,
@@ -109,7 +109,7 @@
    "from": 531,
    "to": 537,
    "space": "screen",
-   "camera": "no camera; the 'hard cut f533-f534' of vre shots is the dots exploding in one frame (no cut)",
+   "camera": "no camera; the 'hard cut f533-f534' of capy shots is the dots exploding in one frame (no cut)",
    "keyframes": [
     533,
     535
@@ -120,7 +120,7 @@
    "from": 537,
    "to": 589,
    "space": "screen",
-   "camera": "no camera; vre motion's zooms f557-f595 are the diamond outlines shrinking",
+   "camera": "no camera; capy motion's zooms f557-f595 are the diamond outlines shrinking",
    "keyframes": [
     545,
     561,
@@ -1925,7 +1925,7 @@
    ],
    "tables": [
     {
-     "title": "curves (vre ease)",
+     "title": "curves (capy ease)",
      "columns": [
       "move",
       "from",

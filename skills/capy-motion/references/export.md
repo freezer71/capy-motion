@@ -1,6 +1,6 @@
 # Exporting an analysis — the reusable package
 
-A complete analysis weighs hundreds of megabytes and runs to dozens of pages. `vre export` condenses it into a package of a few megabytes that can be reused without the original: remake the video, transpose its recipe for another product, or hand it to a generation model.
+A complete analysis weighs hundreds of megabytes and runs to dozens of pages. `capy export` condenses it into a package of a few megabytes that can be reused without the original: remake the video, transpose its recipe for another product, or hand it to a generation model.
 
 ## Contents
 
@@ -48,7 +48,7 @@ Each folder is **self-contained**: it restates the source, the frame rate and th
 | `mechanics` | each animated device in numbers: counts, tables (start and end frames, values before and after), paths frame by frame | |
 | `animation` | named gestures and effects | |
 | `style` | palette, accents (mean share of the frame), background, tokens, grain, vignetting, rules | `tokens.css`, `palette.png` |
-| `drawing` | how the video is drawn: its construction rules (`vre rules`: shading per material, overlay dimensions, templates, detail density, shape vocabulary), the number of surveyed tableaux, the chosen model tableaux. Empty as long as the tableaux are not surveyed | `DIRECTION.md` (which prevails between the brief, the project and the reference; the decisions to make once), `RULES.md`, `rules.json`, `prompt-tableau.md` (the brief to fill), `sheets/` (one sheet of examples per role), `models/` (the image, the card and the vector drawing of a few tableaux) |
+| `drawing` | how the video is drawn: its construction rules (`capy rules`: shading per material, overlay dimensions, templates, detail density, shape vocabulary), the number of surveyed tableaux, the chosen model tableaux. Empty as long as the tableaux are not surveyed | `DIRECTION.md` (which prevails between the brief, the project and the reference; the decisions to make once), `RULES.md`, `rules.json`, `prompt-tableau.md` (the brief to fill), `sheets/` (one sheet of examples per role), `models/` (the image, the card and the vector drawing of a few tableaux) |
 | `typography` | fonts, roles, sizes, weights | |
 | `texts` | two tables. What each text displays and when: content, instants, entry and exit, successive values of a counter. Where it is: the frames between which it stays in place, its box and its cap height — on screen in a scene without a camera, in the world (with its dispersion) in a scene with a camera | `paths.json`: the on-screen box of each text, frame by frame |
 | `music` | tempo, key, progression, sections, direction | `prompt.md`, `sound-cue-sheet.json`, `music-resynthesis.m4a` |
@@ -57,22 +57,22 @@ Each folder is **self-contained**: it restates the source, the frame rate and th
 | `energy` | the cue sheet: visual key moments frame by frame, what lives in the frame, sound density, calm ranges | `CUE_SHEET.md`, `energy-cue-sheet.json` |
 | `recipe` | why it works, storyline, to prepare | `scenario-template.md` |
 
-The `drawing` brick is for drawing **something else in the same style**. It takes its model tableaux from `notes/export.json` (`"model_tableaux": ["f51599", …]`), otherwise one per family of tableaux, the richest one with the most faithful drawing. Its direction page exists because a draftsman receives three directions at once (the brief, the elements of the project, the reference) and settles their contradictions alone: in a trial, an agent gave two different blues to a tricolor flag and a tricolor scarf, and two light directions in the same image. Have the table of decisions filled before the first drawing. At the `mini` level it carries neither sheets nor models; at the `full` level, all the sheets. When the tableaux have been measured by `vre pieces`, each model leaves with its motion notice (`<tableau>-motion.md`), the sheet of its states and the strips of its moving pieces (four, all at the `full` level); the rules gain their section 7 on motion, and the direction page three lines to settle: what is a separate piece, how an overlay piece enters, what is held on screen. Without this, a draftsman does not know what will have to move and draws in one piece.
+The `drawing` brick is for drawing **something else in the same style**. It takes its model tableaux from `notes/export.json` (`"model_tableaux": ["f51599", …]`), otherwise one per family of tableaux, the richest one with the most faithful drawing. Its direction page exists because a draftsman receives three directions at once (the brief, the elements of the project, the reference) and settles their contradictions alone: in a trial, an agent gave two different blues to a tricolor flag and a tricolor scarf, and two light directions in the same image. Have the table of decisions filled before the first drawing. At the `mini` level it carries neither sheets nor models; at the `full` level, all the sheets. When the tableaux have been measured by `capy pieces`, each model leaves with its motion notice (`<tableau>-motion.md`), the sheet of its states and the strips of its moving pieces (four, all at the `full` level); the rules gain their section 7 on motion, and the direction page three lines to settle: what is a separate piece, how an overlay piece enters, what is held on screen. Without this, a draftsman does not know what will have to move and draws in one piece.
 
-The `energy` brick describes, it does not score: no measuring tool is delivered with the package. The complete numeric profile stays in `data/energy.json` of the analysis, and the comparison is done at review (`vre review <analysis> the_video.mp4`, which also prepares the kit to be judged). An agent that has the counter in hand tunes its video to it.
+The `energy` brick describes, it does not score: no measuring tool is delivered with the package. The complete numeric profile stays in `data/energy.json` of the analysis, and the comparison is done at review (`capy review <analysis> the_video.mp4`, which also prepares the kit to be judged). An agent that has the counter in hand tunes its video to it.
 
-**For another subject**, do not give the whole package: `vre export D --transpose` writes `export-transposition/` with only the bricks that do not depend on the subject (animation, transitions, camera, rhythm, energy, music, sfx, style, drawing, typography), `SCENARIO.md`, and `tools/sheet.py`, the self-contained sheet tool with which whoever produces checks their file (it measures nothing). The layout and the mechanics of the reference are not part of it: they are its objects, not its recipe. Procedure: `references/transposition.md`.
+**For another subject**, do not give the whole package: `capy export D --transpose` writes `export-transposition/` with only the bricks that do not depend on the subject (animation, transitions, camera, rhythm, energy, music, sfx, style, drawing, typography), `SCENARIO.md`, and `tools/sheet.py`, the self-contained sheet tool with which whoever produces checks their file (it measures nothing). The layout and the mechanics of the reference are not part of it: they are its objects, not its recipe. Procedure: `references/transposition.md`.
 
 In the transitions brick, a camera move long enough to cover several transitions is described only once, under the one it covers the most; the others refer to it by its number.
 
 A **sequence module** (`sequence.json`, format "vre.sequence/1", and `SEQUENCE.md`) gathers what happens within its frame range: entry, internal and exit transitions (named, with their number in the transitions brick), texts, scenes and camera moves, camera keys, bars, sound events, energy — in absolute frames and relative to the start of the sequence (`from_rel`, `to_rel`, `image_rel`) — plus three frames, the resynthesized sound excerpt and its video prompt. The frames are never taken on a plain frame (the black of a fade): the first one moves forward, the last one moves back, until a frame that shows something.
 
 ```bash
-$VRE export <analysis> --list                           # what is available
-$VRE export <analysis> --only transitions,sound         # these bricks only → export-selection/
-$VRE export <analysis> --only reproduction              # layout, mechanics, camera, texts
-$VRE export <analysis> --sequence 2,5                   # these sequences only
-$VRE export <analysis> --only camera --sequence 4 --zip
+$CAPY export <analysis> --list                           # what is available
+$CAPY export <analysis> --only transitions,sound         # these bricks only → export-selection/
+$CAPY export <analysis> --only reproduction              # layout, mechanics, camera, texts
+$CAPY export <analysis> --sequence 2,5                   # these sequences only
+$CAPY export <analysis> --only camera --sequence 4 --zip
 ```
 
 Shortcuts for `--only`: `sound` (music + sfx), `motion` (camera + animation), `content` (theme + texts), `reproduction`, `all`. A partial export contains neither `card.json` nor the brief: only `index.json`, a `README.md` and the requested modules. When a module refers to another that was not taken, `index.json` → `missing` names it.
@@ -118,7 +118,7 @@ Everything that stays as prose in `BLUEPRINT.md` does not go into the package. T
 ]
 ```
 
-- **`scenes`**: one entry per range where the space does not change. With a `trajectory` (the name of a `probes/campath_*.json` file), the space is a **world**: the screen as it is at the reference frame of that trajectory. With `"space": "screen"`, the camera does not move: the elements are what moves, and the global moves that `vre motion` measured there are labeled "elements" everywhere in the package (camera brick, transitions, sync points, video prompts). Without either one, the scene is flagged "not measured". `camera_keys` adds keys surveyed by hand where the measurement is missing (the two frames of a transition); a scene that has only `camera_keys` says which screen is its world with `"reference_frame"`. `keyframes` chooses the frames where the brick gives the on-screen boxes and draws a dimensioned plan. A title where the words enter one by one and then "the camera" travels through the letters is two scenes: screen space, then world.
+- **`scenes`**: one entry per range where the space does not change. With a `trajectory` (the name of a `probes/campath_*.json` file), the space is a **world**: the screen as it is at the reference frame of that trajectory. With `"space": "screen"`, the camera does not move: the elements are what moves, and the global moves that `capy motion` measured there are labeled "elements" everywhere in the package (camera brick, transitions, sync points, video prompts). Without either one, the scene is flagged "not measured". `camera_keys` adds keys surveyed by hand where the measurement is missing (the two frames of a transition); a scene that has only `camera_keys` says which screen is its world with `"reference_frame"`. `keyframes` chooses the frames where the brick gives the on-screen boxes and draws a dimensioned plan. A title where the words enter one by one and then "the camera" travels through the letters is two scenes: screen space, then world.
 - **`components`**: per scene `id`, the elements dimensioned **in the space of the scene**. An element is a dictionary that carries a geometry — `rect` [x, y, width, height], `point` [x, y], `center` [x, y] with `size` or `diameter`, or `points` [[x, y], …]; its other keys are free (color, radius, note) and it can contain sub-elements. `present` [[from, to], …] dates the frames where an element is displayed at that place (a cursor once set down, a loading indicator, a badge): outside these ranges, it is neither placed nor drawn at the keyframes. A key that starts with `_` is ignored. Do not dimension the texts: their boxes are measured by tracking and prevail.
 - **`mechanics`**: one animated device per entry, with its principle, its counts, its `tables` (free columns and rows; the columns `image`, `from`, `to`, `start`, `end` are checked against the duration of the video) and its `series` (paths frame by frame, in a named space). Cite the source of each table.
 
@@ -126,7 +126,7 @@ Everything that stays as prose in `BLUEPRINT.md` does not go into the package. T
 
 ## 5. Writing `notes/export.json`
 
-`vre export <analysis> --init` creates the skeleton, with one entry per measured segment. Fill it from `ANALYSIS.md` — it is a structured summary of the analysis, not new work:
+`capy export <analysis> --init` creates the skeleton, with one entry per measured segment. Fill it from `ANALYSIS.md` — it is a structured summary of the analysis, not new work:
 
 - **`sequences`**: take the narrative beats of the analysis (`from`, `to` in frames), which do not always coincide with the measured segments. For each: `role` (its function: promise, demonstration, call to action…), `description` (what happens, with the frame numbers of the key moments), `title_en` and `prompt_en` (the same thing in English, in the present tense, for video models).
 - **`sequences[].inner_life`**: what moves in the frame apart from the camera — media playing, counters, objects in flight, bursts, animated background — and at what rate. This is the field that carries the energy: without it, a transposition takes over the cutting and the camera, pans across still images, and looks limp.
@@ -141,7 +141,7 @@ Everything that stays as prose in `BLUEPRINT.md` does not go into the package. T
 At the end of each export, the package is reread: it must neither contradict itself, nor cut a text, nor repeat itself. The command prints the gaps and exits with an error if there are any; the package stays written, so that it can be looked at.
 
 ```bash
-$VRE export <analysis> --check [-o folder]     # rereads a package already written, without rewriting anything
+$CAPY export <analysis> --check [-o folder]     # rereads a package already written, without rewriting anything
 ```
 
 | Rule | What it refuses | The defect it comes from |
@@ -151,7 +151,7 @@ $VRE export <analysis> --check [-o folder]     # rereads a package already writt
 | whole quoted text | a text of the video quoted between quotation marks and cut before its end | a label shortened to 40 characters upstream |
 | number in a sentence | "174 BPM", "one bar = 33 frames", "9 events out of 27" that no longer match the measurement | a written rule left on an old count |
 | a single home | the same file in two places, two files with the same name, the same block of text copied from one readable file to another (except in the declared self-contained documents: video prompts, `CARD.md`, scenario to fill) | `tokens.css`, cue sheet and palette in duplicate |
-| reference | a cited path that does not exist in the package; `vre` commands cited without the package saying that the toolbox is not delivered | a font file cited and missing, `vre synth` not found |
+| reference | a cited path that does not exist in the package; `capy` commands cited without the package saying that the toolbox is not delivered | a font file cited and missing, `capy synth` not found |
 | well-formed data | an incomplete mechanics table row, a frame number outside the video | |
 
 Three hints are printed without refusing the package: a property **denied here and asserted there** (a grain measured as "none" and described as "very fine" elsewhere; the word alone is not enough: "vignettes" is not vignetting, "grain bowl" is not image grain, and the same sentence repeated in two modules is flagged only once), a **range where the camera is not known**, and a **camera described in a scene declared without a camera**. This check reads only the package: it also applies to a package retouched by hand.
@@ -184,5 +184,5 @@ Reread the prompts before handing them over: they are assembled, not written; a 
 - The frames and, even more, the extracted resources (`--assets`) are pieces of the original video: they serve as reference. Reuse them in another video only if you have the right to.
 - The soundtrack supplied is the **resynthesis**, never the original track.
 - The fonts are not included: `bricks/typography/` says which ones and with what certainty.
-- `vre` is not in the package. The README and `index.json` → `external_tools` say so, with what can be done without it.
+- `capy` is not in the package. The README and `index.json` → `external_tools` say so, with what can be done without it.
 - `--zip` produces `export.zip` next to the folder.

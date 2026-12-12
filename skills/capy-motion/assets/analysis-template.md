@@ -25,7 +25,7 @@
 ## 4. The rhythm
 
 - Music: [tempo], one bar = [x] frames.
-- Table of key moments: [bar → event at the frame, with the gap in frames], from `vre rhythm --events` ([k] events out of [n] within ± 2 frames of a downbeat; chance: [h]).
+- Table of key moments: [bar → event at the frame, with the gap in frames], from `capy rhythm --events` ([k] events out of [n] within ± 2 frames of a downbeat; chance: [h]).
 - Picture ahead of sound: [n frames, where].
 - Density curve: [where it speeds up, where it breathes], held frame [x]% of the time.
 - Camera: [number of moves, durations, dominant curves].
@@ -52,7 +52,7 @@
 
 ## 8. Fidelity of the reproduction
 
-[Indicative score from `vre compare`, table per dimension, main gaps and their cause, what the reproduction does not remake (media, timbre of the music). Paths of the reproduced video and of the side-by-side video.]
+[Indicative score from `capy compare`, table per dimension, main gaps and their cause, what the reproduction does not remake (media, timbre of the music). Paths of the reproduced video and of the side-by-side video.]
 
 ## 9. Limits of this analysis
 

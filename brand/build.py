@@ -4,7 +4,7 @@
 
 Input: `brand/source/capybara.jpeg` (or `capybara.png` when present: a lossless picture takes precedence).
 Outputs: `brand/logo/`, `brand/banner.png`, `brand/banner-dark.png`, `brand/social-preview.png`, `brand/overview.png`.
-Secondary text is set in DM Mono, taken from `~/.cache/vre/fonts` (`vre fonts-fetch` downloads it there).
+Secondary text is set in DM Mono, taken from `~/.cache/vre/fonts` (`capy fonts-fetch` downloads it there).
 """
 from __future__ import annotations
 
@@ -124,7 +124,7 @@ def place(canvas: Image.Image, layer: Image.Image, xy: tuple[int, int]) -> None:
 
 def write(canvas: Image.Image, xy: tuple[int, int], sentence: str, size: int, color, anchor: str = "la") -> None:
     if not FONT.exists():
-        sys.exit(f"brand: the font {FONT} is missing (run `vre fonts-fetch`)")
+        sys.exit(f"brand: the font {FONT} is missing (run `capy fonts-fetch`)")
     ImageDraw.Draw(canvas).text(xy, sentence, font=ImageFont.truetype(str(FONT), size), fill=color, anchor=anchor)
 
 

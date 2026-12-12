@@ -1,13 +1,13 @@
 ---
 name: capy-motion
-description: Capy Motion — complete reverse engineering of a video (ad, explainer, motion design, reel, trailer, AI-generated video) from a URL (X, YouTube, Instagram, TikTok…) or a file — cutting, camera moves and animation curves, palette, typography and fonts, on-screen text, music (tempo, key, structure), sound effects, voice, picture/sound sync — measured frame by frame with a local toolbox (`vre`), then gathered into a reproduction blueprint precise enough to remake the video without the original, an analysis (why it works, style and references, a recipe transposable to another product), a compact export package (card, documentation, resources, ready-to-paste prompts for a coding agent, a video model or a music model) and, on request, a clean-room reproduction compared in numbers, or a transposition for another product (inventory of its resources, scenario to fill in, energy measurement, side-by-side review kit). Use it whenever the user wants to break down, reverse-engineer, analyze in detail or understand how a video is made, extract its style, storyboard, rhythm, music, font or animations, take inspiration from it for their own product, or reproduce it — even if they only say "analyze this video", "how was this made?", "why does this work?", "I want the same one for my product", "what font / music / style is this?", or paste a video link asking what makes it effective, or name "Capy Motion".
+description: Capy Motion — complete reverse engineering of a video (ad, explainer, motion design, reel, trailer, AI-generated video) from a URL (X, YouTube, Instagram, TikTok…) or a file — cutting, camera moves and animation curves, palette, typography and fonts, on-screen text, music (tempo, key, structure), sound effects, voice, picture/sound sync — measured frame by frame with a local toolbox (`capy`), then gathered into a reproduction blueprint precise enough to remake the video without the original, an analysis (why it works, style and references, a recipe transposable to another product), a compact export package (card, documentation, resources, ready-to-paste prompts for a coding agent, a video model or a music model) and, on request, a clean-room reproduction compared in numbers, or a transposition for another product (inventory of its resources, scenario to fill in, energy measurement, side-by-side review kit). Use it whenever the user wants to break down, reverse-engineer, analyze in detail or understand how a video is made, extract its style, storyboard, rhythm, music, font or animations, take inspiration from it for their own product, or reproduce it — even if they only say "analyze this video", "how was this made?", "why does this work?", "I want the same one for my product", "what font / music / style is this?", or paste a video link asking what makes it effective, or name "Capy Motion".
 ---
 
 # Capy Motion — video reverse engineering: you don't watch a video, you measure it
 
 Two ideas carry the whole method.
 
-1. **You do not see motion and you hear nothing.** You see still frames and you read numbers. The `vre` toolbox makes both: consecutive frames to read an animation, camera trajectories, easing curves, exact colors, texts dated to the frame, the beat grid of the music. Everything you write rests on a measurement (with its frame number, `f123`) or on a frame you actually opened.
+1. **You do not see motion and you hear nothing.** You see still frames and you read numbers. The `capy` toolbox makes both: consecutive frames to read an animation, camera trajectories, easing curves, exact colors, texts dated to the frame, the beat grid of the music. Everything you write rests on a measurement (with its frame number, `f123`) or on a frame you actually opened.
 2. **A blueprint is complete when someone who has never seen the video can remake it.** That is the test: a "clean room" reproduction, made by an agent that has only the blueprint, then compared to the original with the same tools. Each gap points to a piece of information the blueprint was missing.
 
 ## When to use this skill
@@ -26,7 +26,7 @@ This skill is not for writing the script of a new video or for generating shots:
 - **Look at your check images.** Every tracking or measuring tool produces a sheet: open it before believing the number.
 - **Take notes as you go** in `notes/study.md` of the analysis folder: a complete study is long, and what is not written down is lost.
 - **Everything local.** The network is used only to download the video, free fonts and, once, models (transcription, sound tagging): it is announced each time.
-- **Have someone else judge what you cannot judge.** A made video (reproduction, transposition, new pass) is delivered with its review kit (`$VRE review`), not with a "it is well reproduced": the person watches the two videos side by side, jumps from one gap to the next, and their remarks come back to you dated to the frame.
+- **Have someone else judge what you cannot judge.** A made video (reproduction, transposition, new pass) is delivered with its review kit (`$CAPY review`), not with a "it is well reproduced": the person watches the two videos side by side, jumps from one gap to the next, and their remarks come back to you dated to the frame.
 - **Deliver files**, and in the answer a short summary: what was found, where the files are, what was not checked.
 
 ## Getting started
@@ -34,10 +34,10 @@ This skill is not for writing the script of a new video or for generating shots:
 The toolbox is in `scripts/` of this skill. A single entry point, which installs its Python environment on the first call (it needs `uv`, `ffmpeg`, `yt-dlp`):
 
 ```bash
-VRE="<folder of this skill>/scripts/vre.sh"
-$VRE --help                      # all the commands
-$VRE selftest                    # checks the installation on a synthetic video with known ground truth (≈ 1 min)
-$VRE all "https://x.com/…/status/…"   # full extraction → ./capy-motion/analyses/<name>/
+CAPY="<folder of this skill>/scripts/capy.sh"
+$CAPY --help                      # all the commands
+$CAPY selftest                    # checks the installation on a synthetic video with known ground truth (≈ 1 min)
+$CAPY all "https://x.com/…/status/…"   # full extraction → ./capy-motion/analyses/<name>/
 ```
 
 Each video has its **analysis folder**: `source/` (video and metadata of the post), `data/` (measurements in JSON), `frames/` (sheets, keyframes), `viz/` (timelines, palettes, spectrograms), `probes/` (outputs of the on-demand tools), `notes/`, then the deliverables `OVERVIEW.md`, `blueprint.json`, `BLUEPRINT.md`, `ANALYSIS.md`.
@@ -49,9 +49,9 @@ Do not skip a step: each one rests on the previous one. For a one-off question, 
 ### 1. Extract
 
 ```bash
-$VRE all <url or file>           # ingest, shots, sheets, keyframes, motion, color, audio, text, rhythm, overview
-$VRE transcribe <folder>         # if there may be a voice
-$VRE tags <folder>               # puts words on the music and the sound events
+$CAPY all <url or file>           # ingest, shots, sheets, keyframes, motion, color, audio, text, rhythm, overview
+$CAPY transcribe <folder>         # if there may be a voice
+$CAPY tags <folder>               # puts words on the music and the sound events
 ```
 
 Read `OVERVIEW.md` in full, then open `frames/sheets/overview_*.png` and `viz/timeline.png`. You now know what kind of video it is (edited with cuts, continuous animation, mixed), its length in bars, its colors, its texts. Nothing is understood yet.
@@ -60,20 +60,20 @@ Read `OVERVIEW.md` in full, then open `frames/sheets/overview_*.png` and `viz/ti
 
 Follow `references/study-method.md`. In short:
 
-1. Go through **the whole** video in frame strips (`$VRE strip`) and write what you see, frame by frame, in `notes/study.md`. You come out of it with a table of sequences.
+1. Go through **the whole** video in frame strips (`$CAPY strip`) and write what you see, frame by frame, in `notes/study.md`. You come out of it with a table of sequences.
 2. For each tableau (each shot, each state of a long take): **survey it in full**, summarizing nothing. `regions` cuts the frame into all its shapes; you file them into named elements and depth layers (background, midground, subject, foreground, overlay) in `notes/tableaux/<name>.json`; `layers` writes the card, one plan per layer and one detail per element, and rejects the survey as long as a share of the frame is left without an element. It is this survey, not a description in sentences, that carries the style: without it, whoever remakes the video can only guess the drawing. A card describes a still frame: once the tableaux are surveyed, `pieces --all` measures what moves around each one (how each element enters and exits, what lives while the tableau holds, what stays on screen when the scene slides) and writes its notice, the sheet of its states and one strip per moving piece.
 3. For each sequence: **look** (`strip`, `zoom`, `frame --grid`) → **name** each element and each move → **measure** (layout: `layout`, `measure`, `pick`; motion: `campath`, `track`, `watch --follow`, `ease`; text: `text`, `ocr`, `font`; sound: `spectro`) → **note**.
-4. Check your key events against the music: `$VRE rhythm <folder> --events "15:title,79:click,113:video revealed"`.
+4. Check your key events against the music: `$CAPY rhythm <folder> --events "15:title,79:click,113:video revealed"`.
 
 The level of detail aimed at: anything a reproducer would have to guess is a gap.
 
 ### 3. Write the reproduction blueprint
 
 ```bash
-$VRE campath <folder> --from f61 --to f375 --ref f172 --every 3   # one trajectory per scene with a moving camera
-$VRE fonts-fetch ; $VRE font <folder> --t f40 --box x,y,w,h --text "…"   # closest font for each role
-$VRE cues <folder>                                                 # editable sound cue sheet
-$VRE blueprint <folder>                                            # gathers the measurements into blueprint.json
+$CAPY campath <folder> --from f61 --to f375 --ref f172 --every 3   # one trajectory per scene with a moving camera
+$CAPY fonts-fetch ; $CAPY font <folder> --t f40 --box x,y,w,h --text "…"   # closest font for each role
+$CAPY cues <folder>                                                 # editable sound cue sheet
+$CAPY blueprint <folder>                                            # gathers the measurements into blueprint.json
 ```
 
 Then write `BLUEPRINT.md` from `assets/blueprint-template.md`: conventions and spaces, structure, visual system (colors, typography, effects), dimensioned components, frame-by-frame timeline of each scene, embedded media described, soundtrack, priorities. Fill in `blueprint.json` the sections that only the eye can fill (`tokens`, `fonts`…), and **store as data what another agent must not have to guess**: `scenes` (the space of each scene: the screen, or the world of a trajectory), `components` (the elements dimensioned in that space) and `mechanics` (each animated device as tables: counts, start and end frames, paths). What stays in sentences in the blueprint does not go into the export package: two agents who had only the package had to guess a layout and the number of pieces in a cycle that had in fact been measured. Shape of these sections: `references/export.md`, § 4.
@@ -84,23 +84,23 @@ Write `ANALYSIS.md` from `assets/analysis-template.md`, with the grid of `refere
 
 ### 5. Reproduce and compare (when asked, or to prove the blueprint)
 
-Follow `references/reproduction.md`: a `capy-motion/reproductions/<name>/` folder that contains only the blueprint, the render engine (`assets/renderer/`), the fonts and the resynthesized soundtrack (`$VRE synth`); a fresh agent, launched with `assets/reproduction-brief.md`, which never sees the original; then
+Follow `references/reproduction.md`: a `capy-motion/reproductions/<name>/` folder that contains only the blueprint, the render engine (`assets/renderer/`), the fonts and the resynthesized soundtrack (`$CAPY synth`); a fresh agent, launched with `assets/reproduction-brief.md`, which never sees the original; then
 
 ```bash
-$VRE compare <analysis folder> capy-motion/reproductions/<name>/out/reproduction.mp4
+$CAPY compare <analysis folder> capy-motion/reproductions/<name>/out/reproduction.mp4
 ```
 
-A good score is not enough: read the exhaustive check, look at `details_full_resolution_*.png`, have all the frames reviewed (`compare --all-frames`) by a fresh agent, then measure the original where it diverges (`glow`, `bands`, `zoom`) and correct **the blueprint** with numbers. Start again. Two levels of proof, to be stated clearly: *strict clean room* (descriptions only, substitute media, resynthesized sound) and *with extracted resources* (`$VRE assets` for the embedded shots, original sound track). It is long and costly: warn the user before committing to it if they did not ask for it. To look at a precise frame of the rendered file without analyzing it, `$VRE stills`; to have it judged in playback by the user, `$VRE review <analysis folder> <reproduction>` (step 7, review).
+A good score is not enough: read the exhaustive check, look at `details_full_resolution_*.png`, have all the frames reviewed (`compare --all-frames`) by a fresh agent, then measure the original where it diverges (`glow`, `bands`, `zoom`) and correct **the blueprint** with numbers. Start again. Two levels of proof, to be stated clearly: *strict clean room* (descriptions only, substitute media, resynthesized sound) and *with extracted resources* (`$CAPY assets` for the embedded shots, original sound track). It is long and costly: warn the user before committing to it if they did not ask for it. To look at a precise frame of the rendered file without analyzing it, `$CAPY stills`; to have it judged in playback by the user, `$CAPY review <analysis folder> <reproduction>` (step 7, review).
 
 ### 6. Export (to reuse the analysis)
 
 When the user wants to reuse the video — remake it elsewhere, transpose its recipe, give it to a generation model — condense the analysis into a package:
 
 ```bash
-$VRE export <analysis folder> --init     # skeleton of notes/export.json: what is judged
-$VRE export <analysis folder> --zip      # card.json, CARD.md, prompts/, assets/, bricks/, sequences/ → export/
-$VRE export <analysis folder> --only transitions,sound --sequence 2   # only these modules → export-selection/
-$VRE export <analysis folder> --check    # rereads a package already written, without rewriting anything
+$CAPY export <analysis folder> --init     # skeleton of notes/export.json: what is judged
+$CAPY export <analysis folder> --zip      # card.json, CARD.md, prompts/, assets/, bricks/, sequences/ → export/
+$CAPY export <analysis folder> --only transitions,sound --sequence 2   # only these modules → export-selection/
+$CAPY export <analysis folder> --check    # rereads a package already written, without rewriting anything
 ```
 
 The package is modular: one standalone brick per dimension (transitions, camera, layout, mechanics, music, style…) and one module per sequence, so as to take only what is of interest (`--list` shows them). Each piece of data and each file exists in it only once. Write `notes/export.json` from your analysis (theme, role of each sequence, transitions, motion vocabulary, rules, English versions for the video models) before running the export: without it the package contains only what is measured, and the command lists what is missing. The export rereads its package before handing back: it must not contradict itself, cut a text, or repeat itself, and the command exits with an error otherwise. A rejected package is corrected in the analysis (a written rule left on an old number, a misread text), not in the package. Then open the dimensioned plans of `bricks/layout/`: each box must fall on its element, otherwise a dimension or a space is wrong. This check does not see a written sentence that the measurements contradict: before handing over a package that will be used to remake the video, have it **read blind** by a fresh agent that has only this folder and about fifteen precise production questions (`references/export.md`, § 6); correct at the source what it finds. Reread `CARD.md` and the prompts, then give the user the path of the package and tell them which file to start with depending on their goal. Details: `references/export.md`.
@@ -110,11 +110,11 @@ The package is modular: one standalone brick per dimension (transitions, camera,
 Follow `references/transposition.md`. It is not a reproduction: the story changes, only the kind of animation, the rhythm and the sound remain.
 
 ```bash
-$VRE export <analysis folder> --transpose -o capy-motion/transpositions/<product>/modules   # the bricks without the subject, and SCENARIO.md to fill in
-$VRE kit <project folder> -o capy-motion/transpositions/<product>/product                  # what the product owns: animations, photos, fonts, colors, where it is used
-$VRE cutout <animation on a plain background> -o …                             # characters and objects cut out, frame by frame
-$VRE stills <the delivered video> --frames 1,7,15,300-312 -o …                  # check of the scenario: the frames it names, pulled from the final file
-$VRE review <analysis folder> <the delivered video> -o capy-motion/transpositions/<product>/review --open
+$CAPY export <analysis folder> --transpose -o capy-motion/transpositions/<product>/modules   # the bricks without the subject, and SCENARIO.md to fill in
+$CAPY kit <project folder> -o capy-motion/transpositions/<product>/product                  # what the product owns: animations, photos, fonts, colors, where it is used
+$CAPY cutout <animation on a plain background> -o …                             # characters and objects cut out, frame by frame
+$CAPY stills <the delivered video> --frames 1,7,15,300-312 -o …                  # check of the scenario: the frames it names, pulled from the final file
+$CAPY review <analysis folder> <the delivered video> -o capy-motion/transpositions/<product>/review --open
                                                                                # review: energy measurement, then the kit to have judged (side by side, sheets, page)
 ```
 
@@ -125,10 +125,10 @@ Four rules, each paid for by a failed trial. **Ask for the project folder**, not
 The other skill of this repository, `capy-remake`, does the reverse of steps 1 to 6: from an analysis or an export package and a free prompt, a new video. `/capy-remake <package> [prompt]`. Without a prompt it prepares a clean-room reproduction; with one, a transposition on the user's subject, and it stops after the scenario for the user's go. The mechanical part is a command of this toolbox:
 
 ```bash
-$VRE remake <analysis name | analysis folder | export/ | export-transposition/ | export.zip> [prompt…] [--product <folder>] [-o folder]
+$CAPY remake <analysis name | analysis folder | export/ | export-transposition/ | export.zip> [prompt…] [--product <folder>] [-o folder]
 ```
 
-`$VRE list` shows what is already there, with absolute paths: the analyses, their export packages, and the videos made from them (`list exports`, `list videos`, a part of a name to filter, `--json`).
+`$CAPY list` (the third skill, `/capy-list`, runs it) shows what is already there, with absolute paths: the analyses, their export packages, and the videos made from them (`list exports`, `list videos`, a part of a name to filter, `--json`).
 
 It writes the production folder: render engine, brief for whoever makes the video (`BRIEF.md`), `NEXT.md` (the steps left), and either the blueprint (reproduction) or `modules/` with `SCENARIO.md` to fill and `PROMPT.md`, the prompt kept word for word with the sites and folders it names (transposition).
 

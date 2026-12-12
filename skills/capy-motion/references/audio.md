@@ -1,4 +1,4 @@
-# The `vre` audio module
+# The `capy` audio module
 
 The agent reading these outputs hears nothing: everything is given in seconds **and** in video frame numbers
 (`frame = floor((t + audio_offset_s) × fps)`, frame `i` covers `[i/fps, (i+1)/fps[`).
@@ -9,11 +9,11 @@ tokens, and the explanations (`why`, `note`, `verdict`) are in English too.
 
 | Command | Role | Outputs | Status |
 |---|---|---|---|
-| `vre audio <folder>` | full analysis (≈ 6 s for 22 s of sound) | `data/audio.json`, `viz/audio_overview.png`, `viz/audio_zoom_NN.png` | done, verified |
-| `vre spectro <folder> --from T --to T` | microscope: spectrogram + waveform of a range | `probes/spectro_<from>_<to>.png` + numeric summary | done, verified |
-| `vre transcribe <folder>` | speech → timestamped words (Parakeet MLX, fallback whisper.cpp) | `data/speech.json` | done, verified |
-| `vre tags <folder>` | zero-shot CLAP tagging: genre, mood, instruments, voice, each event | `data/audio_tags.json` | done, verified on one video |
-| `vre stems`, `vre notes`, `vre music-id` | source separation, MIDI notes, online identification | — | **not written** |
+| `capy audio <folder>` | full analysis (≈ 6 s for 22 s of sound) | `data/audio.json`, `viz/audio_overview.png`, `viz/audio_zoom_NN.png` | done, verified |
+| `capy spectro <folder> --from T --to T` | microscope: spectrogram + waveform of a range | `probes/spectro_<from>_<to>.png` + numeric summary | done, verified |
+| `capy transcribe <folder>` | speech → timestamped words (Parakeet MLX, fallback whisper.cpp) | `data/speech.json` | done, verified |
+| `capy tags <folder>` | zero-shot CLAP tagging: genre, mood, instruments, voice, each event | `data/audio_tags.json` | done, verified on one video |
+| `capy stems`, `capy notes`, `capy music-id` | source separation, MIDI notes, online identification | — | **not written** |
 
 Useful options:
 - `audio`: `--no-viz` (JSON only), `--zoom-len 7` (length of the zooms, bounded to 5-8 s), `--max-zooms 12`.
@@ -100,7 +100,7 @@ run by `uv run --script` in an isolated environment: nothing is added to `pyproj
 
 ---
 
-## Resynthesizing the soundtrack: `vre cues` and `vre synth`
+## Resynthesizing the soundtrack: `capy cues` and `capy synth`
 
 Goal: rebuild a soundtrack that has **the same structure, the same tempo, the same key, the same energy over
 time and the same sync points** as the original, from the measurements of `data/audio.json` alone. It is not
@@ -108,10 +108,10 @@ a copy of the music. Clean room: neither command opens `audio/audio.wav` or the 
 
 | Command | Role | Output |
 |---|---|---|
-| `vre cues <folder> [-o file] [--force] [--seed N]` | measurements → first-draft cue sheet, readable and editable | `<folder>/audio_cues.json` |
-| `vre synth <cue_sheet.json> [-o output.wav] [--no-follow] [--lufs X]` | cue sheet → sound (numpy), brought to the target level | `audio/resynth.wav` next to the cue sheet, WAV 48 kHz stereo 24-bit |
+| `capy cues <folder> [-o file] [--force] [--seed N]` | measurements → first-draft cue sheet, readable and editable | `<folder>/audio_cues.json` |
+| `capy synth <cue_sheet.json> [-o output.wav] [--no-follow] [--lufs X]` | cue sheet → sound (numpy), brought to the target level | `audio/resynth.wav` next to the cue sheet, WAV 48 kHz stereo 24-bit |
 
-Files: `vre/cmd_synth.py` (commands), `vre/audio_synth_cues.py` (converter), `vre/audio_synth.py` (engine).
+Files: `capy/cmd_synth.py` (commands), `capy/audio_synth_cues.py` (converter), `capy/audio_synth.py` (engine).
 Render ≈ 3 s for 22 s of sound, deterministic (same cue sheet → same file, byte for byte).
 `cues` refuses to overwrite an existing cue sheet without `--force` (it may have been edited by hand).
 
@@ -153,7 +153,7 @@ not a measurement.** The fields `note`, `why`, `from_event`, `sync`, `frames`, `
   - `chime`: `note` + `cents` (or `hz`), `partials` (ratios to the fundamental), `decay_ms`;
   - `sub_drop`: `sweep_hz: [start, end]`, `decay_ms`.
 
-**Levels**: a `level_db` is in dBFS as `vre audio` measures it (43 ms frame; for a sound with an attack, it is
+**Levels**: a `level_db` is in dBFS as `capy audio` measures it (43 ms frame; for a sound with an attack, it is
 the `level_db` of the event). Raising a sound effect by 3 dB = adding 3 to its `level_db`.
 
 ## Where each value comes from
@@ -172,7 +172,7 @@ the `level_db` of the event). Raising a sound effect by 3 dB = adding 3 to its `
 
 ```
 ffmpeg -nostdin -y -f lavfi -i color=c=black:s=320x180:r=24 -i audio/resynth.wav -shortest -c:a pcm_s24le silent.mov
-vre compare <analysis folder> silent.mov --name resynth --no-video     # "sound" line
+capy compare <analysis folder> silent.mov --name resynth --no-video     # "sound" line
 ```
 
 Then read `compare/resynth/analysis/data/audio.json` (sections, bands, events).

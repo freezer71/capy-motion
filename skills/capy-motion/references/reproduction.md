@@ -19,17 +19,17 @@ Two roles, which do not mix.
 |---|---|---|
 | Sees the original | yes | **never** |
 | Writes | `BLUEPRINT.md`, `blueprint.json`, the sound cue sheet | the code of the reproduction, `NOTES.md` |
-| Judges the result | with `vre compare` and the side-by-side sheets | on its own frames, against the dimensions of the blueprint |
+| Judges the result | with `capy compare` and the side-by-side sheets | on its own frames, against the dimensions of the blueprint |
 
 Procedure:
 
 1. Create `capy-motion/reproductions/<name>/` and copy into it **only**: `BLUEPRINT.md`, `blueprint.json`, the contents of `assets/renderer/`, the chosen fonts (`fonts/`), the resynthesized soundtrack if it exists.
 2. Launch a fresh agent with the brief `assets/reproduction-brief.md`, adapted. It must receive neither the path of the analysis folder nor the address of the video.
-3. When it has finished: `vre compare <analysis folder> capy-motion/reproductions/<name>/out/reproduction.mp4`. Look at the side-by-side sheets **before** reading the score.
+3. When it has finished: `capy compare <analysis folder> capy-motion/reproductions/<name>/out/reproduction.mp4`. Look at the side-by-side sheets **before** reading the score.
 4. For each gap: *which sentence of the blueprint would have prevented this?* Correct the blueprint (a wrong dimension, a missing event, an ambiguous description), never the reproduction directly. Also read `NOTES.md`: what the reproducer had to guess is the list of holes in the blueprint.
 5. Pass the corrections to the reproducer **as amendments to the blueprint** ("§ 5, f108: the wipe has a soft edge of 120 px"), never as frames of the original. New render, new comparison.
 
-**Two levels of proof.** *Strict clean room*: the reproducer has only words and numbers; the embedded media are substitutes (`vre media`), the sound is resynthesized (`vre synth`). This is the proof that the blueprint describes everything. *With extracted resources*: the reproducer also receives what the tools can isolate from the video — embedded shots, straightened (`vre assets`), thumbnails, logo, original soundtrack — but still not the video itself. This is the closest reproduction that can be obtained, since everything else (layout, typography, animation, camera) is remade. Do the first level first, and say in the report which one produced each render. With extracted resources, three precautions learned on the trial video: they already contain the motion blur of the original (place them at the camera position of the center of the frame, not at each sub-frame); their background does not have the level of the reconstructed background (cut them out with `--matte`, otherwise a rectangle shows through); they must be extracted at every frame and at their real size on screen.
+**Two levels of proof.** *Strict clean room*: the reproducer has only words and numbers; the embedded media are substitutes (`capy media`), the sound is resynthesized (`capy synth`). This is the proof that the blueprint describes everything. *With extracted resources*: the reproducer also receives what the tools can isolate from the video — embedded shots, straightened (`capy assets`), thumbnails, logo, original soundtrack — but still not the video itself. This is the closest reproduction that can be obtained, since everything else (layout, typography, animation, camera) is remade. Do the first level first, and say in the report which one produced each render. With extracted resources, three precautions learned on the trial video: they already contain the motion blur of the original (place them at the camera position of the center of the frame, not at each sub-frame); their background does not have the level of the reconstructed background (cut them out with `--matte`, otherwise a rectangle shows through); they must be extracted at every frame and at their real size on screen.
 
 Two or three rounds are usually enough. Stop when the remaining gaps come from the substitute media or from deliberate choices.
 
@@ -51,7 +51,7 @@ What the machine cannot remake alone (live-action footage, generated shots, an a
 `assets/renderer/` contains:
 
 - `render.mjs` — captures a page frame by frame in headless Chromium (Playwright) and encodes with ffmpeg. The page exposes `window.renderAt(t)` (sets the exact state at instant *t*, pure function) and, if needed, `window.ready`.
-- `runtime.js` — named curves (the same names as `vre ease`), `VR.bezier`, `VR.spring`, `VR.anim`, `VR.track`, `VR.camera` (smoothly interpolates — monotone cubic — the keyframes of `vre campath`), seeded `VR.rand`, `VR.typewriter`.
+- `runtime.js` — named curves (the same names as `capy ease`), `VR.bezier`, `VR.spring`, `VR.anim`, `VR.track`, `VR.camera` (smoothly interpolates — monotone cubic — the keyframes of `capy campath`), seeded `VR.rand`, `VR.typewriter`.
 - `package.json` — a single dependency, Playwright. `npm install` then, if Chromium is missing, `npx playwright install chromium` (otherwise the engine falls back on the system Chrome).
 
 ```bash
@@ -64,21 +64,21 @@ node render.mjs --page src/index.html --out out/reproduction.mp4 --fps 24 --fram
 Points to know:
 - **Motion blur comes from the sub-frames** (`--samples`, `--shutter 0.5` = 180°), spread **around** the instant of the frame (centered shutter, as in After Effects): `renderAt(t)` therefore also receives instants slightly before the frame, and slightly negative ones for the first. 8 is enough for a draft; 16 to 32 for a clean whip pan on fast moves (at 8, a move of 200 px per frame shows steps).
 - No real-time CSS animation, no `Date.now()`, no unseeded `Math.random()`: otherwise two renders differ and the sub-frames correspond to nothing.
-- Output in BT.709 video range (conversion done by the engine): the colors measured by `vre pick` on the render must land on those of the blueprint within ± 3 levels.
+- Output in BT.709 video range (conversion done by the engine): the colors measured by `capy pick` on the render must land on those of the blueprint within ± 3 levels.
 - `<video>` elements cannot be positioned reliably frame by frame: for an embedded medium, prefer an image sequence or a canvas drawing driven by *t*.
 - Measured speed: ≈ 80 captures per second on 3 pages in parallel (1080p); a render of 532 frames at 16 sub-frames takes 2 to 3 minutes.
 
 ## 4. Fonts, embedded media, sound
 
-**Fonts.** `vre font` gives the closest free font for each role; `vre fonts-fetch` installs them in `~/.cache/vre/fonts`. Copy the chosen files into `fonts/` and load them with `@font-face`. The original font is often commercial: the reproduction therefore matches each text on **the measured cap height and box width**, not on a point size.
+**Fonts.** `capy font` gives the closest free font for each role; `capy fonts-fetch` installs them in `~/.cache/vre/fonts`. Copy the chosen files into `fonts/` and load them with `@font-face`. The original font is often commercial: the reproduction therefore matches each text on **the measured cap height and box width**, not on a point size.
 
-**Embedded media.** Photos and generated videos cannot be remade identically. The blueprint describes them (subject, framing, dominant colors, motion); the reproduction replaces them with substitutes. The most faithful: `vre media` generates locally one image per medium from its description (write the prompts in English, from the media table of the blueprint), which the page animates with a slow move and a slight zoom. Failing that, drawings. What is judged: their place, their size, their moment of appearance, their colors. If the user owns the original media or wants their own, they are dropped in place of the substitutes.
+**Embedded media.** Photos and generated videos cannot be remade identically. The blueprint describes them (subject, framing, dominant colors, motion); the reproduction replaces them with substitutes. The most faithful: `capy media` generates locally one image per medium from its description (write the prompts in English, from the media table of the blueprint), which the page animates with a slow move and a slight zoom. Failing that, drawings. What is judged: their place, their size, their moment of appearance, their colors. If the user owns the original media or wants their own, they are dropped in place of the substitutes.
 
-**Sound.** `vre cues` draws an editable cue sheet from the analysis (`audio_cues.json`: grid, tracks, automation, timestamped sound effects); `vre synth` plays it locally. After studying the picture, retouch the cue sheet: add the sound effects that the picture calls for (a click on each click), check that each strong event of the picture has its sound accent. The result has the structure, the tempo, the key and the sync points of the original, not its timbre: say so. A voice is remade with the user's speech synthesis tool from the transcribed text and its word-by-word timestamps.
+**Sound.** `capy cues` draws an editable cue sheet from the analysis (`audio_cues.json`: grid, tracks, automation, timestamped sound effects); `capy synth` plays it locally. After studying the picture, retouch the cue sheet: add the sound effects that the picture calls for (a click on each click), check that each strong event of the picture has its sound accent. The result has the structure, the tempo, the key and the sync points of the original, not its timbre: say so. A voice is remade with the user's speech synthesis tool from the transcribed text and its word-by-word timestamps.
 
 ## 5. Measuring fidelity and correcting the blueprint
 
-`vre compare <analysis> <reproduction.mp4>` analyzes the reproduction with the same tools as the original and compares:
+`capy compare <analysis> <reproduction.mp4>` analyzes the reproduction with the same tools as the original and compares:
 
 | Dimension | What is compared | Reading |
 |---|---|---|
@@ -100,7 +100,7 @@ Points to know:
 
 The overall score is **indicative**. Substitute media lower "layout" without the reproduction being unfaithful; conversely, a decent score can hide a missed key moment. The `side_by_side_*.png` sheets and the `side_by_side.mp4` video (original on top, reproduction below) prevail. In the report, give the score, the main gaps and their cause.
 
-**Motion and sound are judged in playback, by the person.** `vre review <analysis folder> <reproduction.mp4> --label REPRODUCTION --open` prepares their judgment: the original and the reproduction side by side, synchronized; each motion gap to click and play in a loop, in slow motion; their remarks dated to the frame, to copy and hand back to you (`references/tools.md`, § 10). Review each round in the same folder: the table of passes builds itself. To look at specific frames of a render without analyzing it, `vre stills`.
+**Motion and sound are judged in playback, by the person.** `capy review <analysis folder> <reproduction.mp4> --label REPRODUCTION --open` prepares their judgment: the original and the reproduction side by side, synchronized; each motion gap to click and play in a loop, in slow motion; their remarks dated to the frame, to copy and hand back to you (`references/tools.md`, § 10). Review each round in the same folder: the table of passes builds itself. To look at specific frames of a render without analyzing it, `capy stills`.
 
 ## 6. Precautions
 

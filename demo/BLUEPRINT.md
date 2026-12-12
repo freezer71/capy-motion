@@ -8,7 +8,7 @@ Source: opening of "Abstract Motion graphics" by I-Cheng Lee, CC BY 3.0 (Wikimed
 
 - Format: **1280 × 720, 29.97 fps (30000/1001), 264 frames (f0 → f263), 8.809 s, no sound** (the file has no audio track: no music, no voice, no effects; nothing to resynthesize).
 - Instants in frame numbers; pixels, origin at top left.
-- **One space for the whole video: the screen.** There is no camera and no group move (M: `align` of f90…f158 against f118 gives zoom 1.0000 and offset 0; the background is identical on every frame). The "camera moves" listed by `vre motion` in `blueprint.json → measured.camera_moves` are elements moving: ignore them.
+- **One space for the whole video: the screen.** There is no camera and no group move (M: `align` of f90…f158 against f118 gives zoom 1.0000 and offset 0; the background is identical on every frame). The "camera moves" listed by `capy motion` in `blueprint.json → measured.camera_moves` are elements moving: ignore them.
 - No cut, no transition: one continuous take where shapes transform into each other.
 - Musical grid: none (no sound).
 - Motion blur: **yes, shutter ≈ 180°** (I: an edge moving 110 px/frame is smeared over ≈ 50 px, f190–f193). Render with sub-frames; do not blur by hand.
@@ -63,7 +63,7 @@ Balance: high-key, light grey ≈ 84 % of the frame at the lattice peak, blue an
 
 ### 2.2 Typography
 
-None (no text: `vre text` 0 track, none seen).
+None (no text: `capy text` 0 track, none seen).
 
 ### 2.3 Shapes and effects
 
@@ -113,7 +113,7 @@ Radii in the diamond metric, from the tile centre. "Background" means nothing is
 | T14 | blue · D8 | (2,0) | stripes wipe in f100–f102 (from its top tip ≈) | — | — | down-right f158–f168 |
 | T15 | blue · D1 | (0,−2) | pop f102–f105 | — | — | up f124–f128 |
 
-Dates are M (`vre watch` on each cell: change windows); directions are O. Before its pattern grows, a folded or popped tile is solid (D1) in its ink.
+Dates are M (`capy watch` on each cell: change windows); directions are O. Before its pattern grows, a folded or popped tile is solid (D1) in its ink.
 
 ## 4. Scenes
 

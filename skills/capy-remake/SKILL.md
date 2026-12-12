@@ -25,25 +25,25 @@ Examples:
 
 ## The toolbox
 
-The `vre` toolbox lives in the `capy-motion` skill, installed next to this one:
+The `capy` toolbox lives in the `capy-motion` skill, installed next to this one:
 
 ```bash
-VRE="<folder of this skill>/../capy-motion/scripts/vre.sh"
-[ -x "$VRE" ] || VRE="$HOME/.claude/skills/capy-motion/scripts/vre.sh"
+CAPY="<folder of this skill>/../capy-motion/scripts/capy.sh"
+[ -x "$CAPY" ] || CAPY="$HOME/.claude/skills/capy-motion/scripts/capy.sh"
 ```
 
 If neither exists, say that `capy-motion` must be installed (`npx skills add freezer71/capy-motion`) and stop. For everything about the method (scenario, review, clean room), the reference is `capy-motion`: `references/transposition.md` and `references/reproduction.md`. Read the one that applies before step 2.
 
 ## Workflow
 
-**No argument, or the user asks what exists** ("which videos did I export?", "list my exports"): run `$VRE list` (`$VRE list exports`, `$VRE list videos`, a part of a name to filter) and show what it prints, absolute paths included. Then ask which package to start from and what the new video is about; stop there.
+**No argument, or the user asks what exists** ("which videos did I export?", "list my exports"): run `$CAPY list` (`$CAPY list exports`, `$CAPY list videos`, a part of a name to filter) and show what it prints, absolute paths included. Then ask which package to start from and what the new video is about; stop there.
 
 ### 1. Prepare the production folder
 
 Split the arguments: the first is the package, the rest is the prompt, kept word for word. If the prompt names an existing local folder of the product (a repository, a brand kit), pass it as `--product`.
 
 ```bash
-$VRE remake <package> <prompt…> [--product <folder>] [-o <folder>]
+$CAPY remake <package> <prompt…> [--product <folder>] [-o <folder>]
 ```
 
 It finds the package, then writes the production folder (`./capy-motion/transpositions/<name>/` with a prompt, `./capy-motion/reproductions/<name>/` without): the render engine, the brief for whoever makes the video (`BRIEF.md`), `NEXT.md` (the steps left), and
@@ -72,8 +72,8 @@ It must never receive the path of the analysis, the reference video or its addre
 ### 4. Check and review
 
 1. `ffprobe` the delivered file: size, frame rate, exact frame count.
-2. Sheets at the frames the scenario names: `$VRE stills <video> --frames … -o <folder>/out/sheet.jpg`. Open them: texts readable, events on their frames, resources in their place.
-3. Transposition: `$VRE review <analysis> <video> -o <folder>/review --open`. Reproduction: `$VRE compare <analysis> <video>`.
+2. Sheets at the frames the scenario names: `$CAPY stills <video> --frames … -o <folder>/out/sheet.jpg`. Open them: texts readable, events on their frames, resources in their place.
+3. Transposition: `$CAPY review <analysis> <video> -o <folder>/review --open`. Reproduction: `$CAPY compare <analysis> <video>`.
 4. Open the video for the user and say plainly what you could not judge: you do not see the motion and you do not hear the sound. Their remarks, dated to the frame, go back to the same agent in staging words, never as figures to reach; a new pass is reviewed in the same folder.
 
 ### 5. Sound, if asked

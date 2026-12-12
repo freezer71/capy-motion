@@ -8,18 +8,18 @@ You survey tableaux of an animated video, so that another agent can redraw it wi
 
 ## Where things are
 - Analysis: `A=[analysis folder]`
-- Tool: `VRE=[skill folder]/scripts/vre.sh` (to redefine at each command: the variable does not carry over from one call to the next)
+- Tool: `CAPY=[skill folder]/scripts/capy.sh` (to redefine at each command: the variable does not carry over from one call to the next)
 - Your batch: `$A/notes/tableaux/batches/batch-NN.json`: for each tableau, its `id`, its `image`, the `range` of its shot.
 - To read first, it is short: `[skill folder]/references/study-method.md`, § 5 only.
 - Two model surveys: `[the two surveys written by the analyst]`. Open the `layer_plan.png` of one of them once to see the expected result.
 
 ## For each tableau of the batch
-1. `$VRE regions $A --t f<image>` then open `$A/probes/regions_f<image>.png`: the numbered map of all the shapes. To read the numbers of a dense area: `--crop x,y,w,h`.
+1. `$CAPY regions $A --t f<image>` then open `$A/probes/regions_f<image>.png`: the numbered map of all the shapes. To read the numbers of a dense area: `--crop x,y,w,h`.
 2. Write the survey `$A/notes/tableaux/f<image>-<short-name>.json`:
    - `"name": "f<image> <short name>"`, `"image"`, `"family"` (framed card, site seen from above, profile scene, infographic, title card, close-up of objects, character seen from behind in the foreground…), `"range": "f… → f…"`, `"note"`: two sentences on what the tableau shows and its depths.
    - `"layers"`, from the farthest to the nearest. Each layer has a `"name"` and `"elements"`.
    - An element takes its shapes by their numbers (`"regions": [..]`), by a box that contains them (`"boxes": [[x, y, w, h]]`), or by their tint (`"tints": ["#58aa7f"]`, with `"within": [x, y, w, h]` and `"tint_tolerance"` if needed). `"except": [..]` removes shapes taken by mistake.
-3. `$VRE layers $A --spec <survey>` then open `$A/tableaux/<name>/layer_plan.png`. Correct and rerun until at least 98% of the frame is assigned **and** each layer shows what belongs to it and nothing else. `--show "<element>"` writes a map of the shapes of that element with their numbers.
+3. `$CAPY layers $A --spec <survey>` then open `$A/tableaux/<name>/layer_plan.png`. Correct and rerun until at least 98% of the frame is assigned **and** each layer shows what belongs to it and nothing else. `--show "<element>"` writes a map of the shapes of that element with their numbers.
 
 ## What makes a good survey
 - **One element per thing that would be drawn separately**: a character, a tree, a rock, the ground, the sky, a label, a frame. No catch-all "scenery" element.
@@ -42,7 +42,7 @@ You survey tableaux of an animated video, so that another agent can redraw it wi
 - **A background cut into several shapes** by what passes in front (a sky between branches): `"tints": ["#…"]` without `"within"` takes all the shapes of that tint in the whole frame.
 - **A speech bubble, a blurred halo**: a separate element if they have their own shapes; otherwise describe them in the `construction` of what carries them.
 - **The shapes left without an element**: `--leftovers` lists them all with their number, their box and their tint. The 98% threshold is counted in area: once it is reached, there often remain dozens of small shapes (ripples, small clouds, orbits, reflections). Assign them too, in the element that carries them: they are the details of the drawing.
-- **Finding numbers without reading the JSON**: `$VRE regions $A --t f<image> --list --crop x,y,w,h` lists the shapes of an area (number, box, tint, silhouette).
+- **Finding numbers without reading the JSON**: `$CAPY regions $A --t f<image> --list --crop x,y,w,h` lists the shapes of an area (number, box, tint, silhouette).
 - **The step is given to both commands**: `regions --step 3` then `layers --step 3`. Otherwise `layers` redoes its segmentation at step 5 and no longer recognizes the numbers.
 - **On a very cut-up scenery** (several hundred shapes), take the elements by tints with `"within"` rather than by numbers: it is faster and it survives a change of step. The stops of a gradient are read in `probes/regions_f….json`, field `gradient`.
 - **A split screen** (two scenes side by side, separated by a sharp edge): survey both halves, each with its elements, in the same tableau; name the layers "… (left)" and "… (right)". If one half is already surveyed elsewhere, say so in its note and survey it anyway roughly (sky, ground, subject).

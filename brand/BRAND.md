@@ -8,7 +8,7 @@ A first state of the identity: one character, one drawn name, five colors. Every
 
 - **Capy Motion**, two words. Under the name, when there is room: "video reverse engineering".
 - The motto, taken from the skill's own instructions: "You don't watch a video. You measure it."
-- The skill is called `capy-motion` (folder, name in `SKILL.md`, command `/capy-motion`). Its toolbox keeps its name, `vre`.
+- The skill is called `capy-motion` (folder, name in `SKILL.md`, command `/capy-motion`). Its toolbox keeps its name, `capy`.
 
 ## The character
 
@@ -39,7 +39,7 @@ Computed contrast ratios: earth on meadow 9.0; cream on night 15.3; earth on cre
 ## The lettering
 
 - **The name** is drawn cell by cell, after the big "Z" of the picture: capitals 10 cells high, a 2-cell stroke, corners cut by one cell. Only the nine letters of the name exist (C, A, P, Y, M, O, T, I, N). Files: `logo/wordmark-line-*.svg` (one line) and `logo/wordmark-stacked-*.svg` (two lines), in earth and in cream, each with a PNG version.
-- **Secondary text** is set in DM Mono Medium (a free font, OFL license), taken from the cache of `vre fonts-fetch`.
+- **Secondary text** is set in DM Mono Medium (a free font, OFL license), taken from the cache of `capy fonts-fetch`.
 
 ## The pieces
 
@@ -52,7 +52,7 @@ Computed contrast ratios: earth on meadow 9.0; cream on night 15.3; earth on cre
 ## Rebuilding the files
 
 ```bash
-skills/capy-motion/scripts/vre.sh fonts-fetch        # once: downloads the free fonts, DM Mono among them
+skills/capy-motion/scripts/capy.sh fonts-fetch        # once: downloads the free fonts, DM Mono among them
 skills/capy-motion/scripts/.venv/bin/python3 brand/build.py
 ```
 

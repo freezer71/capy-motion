@@ -364,7 +364,7 @@ body.no-measurements .timeline, body.no-measurements .kpis, body.no-measurements
   const seqAt = f => D.sequences.find(s => s.from <= f && f <= s.to);
 
   /* ---------- state, kept from one opening to the next ---------- */
-  const KEY = 'vre.review:' + D.id;
+  const KEY = 'vre.review:' + D.id;  // name kept: the remarks already saved in the browser are under it
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
   const st = { frame: 0, loop: null, rate: 1, sel: null, selKM: null, verdict: saved.verdict || {}, jug: saved.jug || {}, rem: saved.rem || [] };

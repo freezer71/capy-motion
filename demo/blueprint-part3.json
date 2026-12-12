@@ -23,7 +23,7 @@
    "from": 607,
    "to": 711,
    "space": "screen",
-   "camera": "no camera. M: at one frame the squares grow by different factors (f640->f641: x1.40, x1.22, x1.14, x1.07 from the inside out), so it is not a zoom; vre align f640/f641 finds no transform; the plate does not move. The squares scale and rotate, each on its own size-by-age curve, under one common rotation angle.",
+   "camera": "no camera. M: at one frame the squares grow by different factors (f640->f641: x1.40, x1.22, x1.14, x1.07 from the inside out), so it is not a zoom; capy align f640/f641 finds no transform; the plate does not move. The squares scale and rotate, each on its own size-by-age curve, under one common rotation angle.",
    "keyframes": [
     620,
     640,
@@ -48,7 +48,7 @@
    "from": 722,
    "to": 793,
    "space": "screen",
-   "camera": "no camera: the vre motion impulses f727-f764 are triangles folding and sliding",
+   "camera": "no camera: the capy motion impulses f727-f764 are triangles folding and sliding",
    "keyframes": [
     737,
     747,
@@ -63,7 +63,7 @@
    "from": 794,
    "to": 851,
    "space": "screen",
-   "camera": "no camera: the \"impulse f795-f801\" and \"rotation +2.7 deg f840-f848\" of vre motion are the fields growing and turning; the plate is covered",
+   "camera": "no camera: the \"impulse f795-f801\" and \"rotation +2.7 deg f840-f848\" of capy motion are the fields growing and turning; the plate is covered",
    "keyframes": [
     800,
     816,
@@ -5025,7 +5025,7 @@
      "source": "notes/measures/tri_paths.json, flips cell occupancy"
     },
     {
-     "title": "Curves (vre ease)",
+     "title": "Curves (capy ease)",
      "columns": [
       "move",
       "curve"
@@ -5044,7 +5044,7 @@
        "anticipation, cubic-bezier(0.52,-0.985,0.607,1.087)"
       ]
      ],
-     "source": "vre ease"
+     "source": "capy ease"
     }
    ],
    "series": [
@@ -6417,14 +6417,14 @@
     {
      "title": "curve",
      "columns": [
-      "vre ease"
+      "capy ease"
      ],
      "rows": [
       [
        "bounce, spring zeta 0.688 stiffness 557.8 damping 32.48 (mass 1), overshoot 3%"
       ]
      ],
-     "source": "vre ease"
+     "source": "capy ease"
     }
    ]
   },

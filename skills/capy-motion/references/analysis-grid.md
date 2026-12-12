@@ -46,9 +46,9 @@ Questions that reveal the method of explanation:
 
 Rhythm is not "fast" or "slow": it is a relation between three clocks.
 
-- **The musical clock** (`vre audio`): tempo, duration of a bar in frames, structure in sections.
-- **The event clock** (`vre rhythm`): how many visual events per second, per bar; which ones fall on a downbeat (`--events`).
-- **The camera clock** (`vre motion`): alternation of pauses, abrupt moves and drifts; duration of each move.
+- **The musical clock** (`capy audio`): tempo, duration of a bar in frames, structure in sections.
+- **The event clock** (`capy rhythm`): how many visual events per second, per bar; which ones fall on a downbeat (`--events`).
+- **The camera clock** (`capy motion`): alternation of pauses, abrupt moves and drifts; duration of each move.
 
 To establish:
 - the **bar-by-bar table**: for each bar, the strong event that falls on it. A video that "lands right" has one strong event per bar or every two bars;
@@ -60,8 +60,8 @@ To establish:
 
 The mood comes from a few choices, held without exception. Note them down as rules:
 
-- **Color**: background, number of accent colors, their share of the frame (`vre color`). A strong identity often comes down to *one* vivid color on less than 5% of the pixels.
-- **Light**: high-key or low-key, deep or lifted blacks, glows (where do they come from, how far do they reach — `vre measure`, `vre profile`).
+- **Color**: background, number of accent colors, their share of the frame (`capy color`). A strong identity often comes down to *one* vivid color on less than 5% of the pixels.
+- **Light**: high-key or low-key, deep or lifted blacks, glows (where do they come from, how far do they reach — `capy measure`, `capy profile`).
 - **Material**: grain, motion blur, chromatic aberration, vignette. These are what make it look "filmed" rather than "screen".
 - **Sound**: register (dominant lows or not), tagged genre, average level, place of the silences.
 - **Motion**: dominant curves (soft starts and hard arrivals, or the reverse), presence of bounces, steady or shaky camera.

@@ -1,6 +1,6 @@
 # Reproduction blueprint — "Abstract Motion graphics" (part 3: f600 → f929, 11.0 s)
 
-This document, with `blueprint-part3.json`, is enough to remake the last third of the film **without seeing it**. It is read together with the opening's blueprint (`demo/BLUEPRINT.md`, `demo/blueprint.json`), whose conventions it keeps and does not repeat. Levels: **M** measured (script or `vre` command in `notes/study.md`), **O** observed on frames, **I** interpreted. "≈" = read by eye. When this text and `blueprint-part3.json` give the same table, the JSON prevails.
+This document, with `blueprint-part3.json`, is enough to remake the last third of the film **without seeing it**. It is read together with the opening's blueprint (`demo/BLUEPRINT.md`, `demo/blueprint.json`), whose conventions it keeps and does not repeat. Levels: **M** measured (script or `capy` command in `notes/study.md`), **O** observed on frames, **I** interpreted. "≈" = read by eye. When this text and `blueprint-part3.json` give the same table, the JSON prevails.
 
 Source: "Abstract Motion graphics" by I-Cheng Lee, CC BY 3.0 (Wikimedia Commons).
 
@@ -8,7 +8,7 @@ Source: "Abstract Motion graphics" by I-Cheng Lee, CC BY 3.0 (Wikimedia Commons)
 
 - Same as the opening: **1280 × 720, 29.97 fps, frame numbers of the whole film (this part f600 → f929, 330 frames), no sound**; one space, the screen; no camera; no cut; motion blur by sub-frames, shutter 180°; plate (radial gradient) and **shading rule** (draw flat, multiply the whole frame by the plate falloff) unchanged. Diamond metric as in the opening.
 - **Centre of this part: (640, 360).** Every figure below is centred on it (the opening used (640,365) for the plate — unchanged — and y = 373 for its row). The plate is re-measured at f920: the opening's table within 1–3 levels (M).
-- No camera (M): `vre align f640/f641` finds no transform, and at one frame the squares of the tunnel grow by different factors (×1.40, ×1.22, ×1.14, ×1.07 from the inside out between f640 and f641). Every "zoom", "rotation" and "impulse" of `vre motion` in this range is an element. The "cut" of `vre shots` at f853 is the bands collapsing (§ 4.12).
+- No camera (M): `capy align f640/f641` finds no transform, and at one frame the squares of the tunnel grow by different factors (×1.40, ×1.22, ×1.14, ×1.07 from the inside out between f640 and f641). Every "zoom", "rotation" and "impulse" of `capy motion` in this range is an element. The "cut" of `capy shots` at f853 is the bands collapsing (§ 4.12).
 - "Cell (x0,y0)" = top-left corner of a 216 × 216 box holding one right isosceles triangle (legs 216). **Blue triangles have the right angle at the bottom-right** (vertices (x0+216,y0), (x0+216,y0+216), (x0,y0+216)); **magenta ones at the top-left** (vertices (x0,y0), (x0+216,y0), (x0,y0+216)). The hypotenuse of both runs lower-left → upper-right.
 - "Apothem a" of a square outline = distance from the centre to the middle of its stroke.
 
@@ -90,7 +90,7 @@ None.
 
 3.0 · 7.6 · 14.0 · 22.4 · 33.2 · 46.4 · 62.3 · 81.2 · 103.0 · 127.9 · 156.0 · 187.6 · 222.1 · 259.5 · 299.4 · 340.8 · 383.5 · 426.0 · 467.6 · 507.4 · 544.6 · 579.2 · 610.9
 
-(`vre ease`: ease-in, cubic-bezier(0.498, 0.091, 0.674, 0.665); increments rise to 43 px/frame at a ≈ 380 and fall to 31 near the edge). Phase-A squares grow faster early (Q1: 10.0, 34.0, 66.6, 104.6, 146.0 …; D: 92.4, 100.9, 115.1, 135.6, 162.0, 194.0, 230.8, 272.0, 316.2, 362.3, 407.7, 455.0, 497.4, 538.7, 576.8, 611.9 at f607–f622); phase-C squares are slower (Q12, Q13: 33 at age 5, 97 at age 10, 205 at age 15, 353 at age 20), Q14, Q15 in between, Q16 is the last square (§ 4.2). **The per-frame apothem of every square is in `blueprint-part3.json → mechanics.tunnel` (series "square …")**: use it. Squares are measured up to a ≈ 610–650; they keep growing off-screen (continue with decreasing increments, −3 px/frame per frame, I); the last ink leaves the frame at f720 (M). 3 to 5 squares are visible at once.
+(`capy ease`: ease-in, cubic-bezier(0.498, 0.091, 0.674, 0.665); increments rise to 43 px/frame at a ≈ 380 and fall to 31 near the edge). Phase-A squares grow faster early (Q1: 10.0, 34.0, 66.6, 104.6, 146.0 …; D: 92.4, 100.9, 115.1, 135.6, 162.0, 194.0, 230.8, 272.0, 316.2, 362.3, 407.7, 455.0, 497.4, 538.7, 576.8, 611.9 at f607–f622); phase-C squares are slower (Q12, Q13: 33 at age 5, 97 at age 10, 205 at age 15, 353 at age 20), Q14, Q15 in between, Q16 is the last square (§ 4.2). **The per-frame apothem of every square is in `blueprint-part3.json → mechanics.tunnel` (series "square …")**: use it. Squares are measured up to a ≈ 610–650; they keep growing off-screen (continue with decreasing increments, −3 px/frame per frame, I); the last ink leaves the frame at f720 (M). 3 to 5 squares are visible at once.
 
 **Rotation θ (M, clockwise on screen, 45 = diamond):**
 
@@ -162,7 +162,7 @@ Each move is a straight slide without rotation onto a neighbour of the same ink,
 | B3+B4 | (70,507) | (290,292), onto B6 | f763–f768 | none; straight up-right diagonal |
 | M3+M4 | (1008,218) | (793,220), onto M2 | f763–f775 | +52 px right f763–f764 |
 
-Curves (`vre ease`): B4 cubic-bezier(0.432, −0.478, 0.311, 1.023); M3+M4 (0.559, −0.902, 0.531, 1.209); B5+B2 (0.52, −0.985, 0.607, 1.087). Per-frame cells: `mechanics.slides`. Held f773–f778: **one blue triangle at (290,292), one magenta at (793,220)**.
+Curves (`capy ease`): B4 cubic-bezier(0.432, −0.478, 0.311, 1.023); M3+M4 (0.559, −0.902, 0.531, 1.209); B5+B2 (0.52, −0.985, 0.607, 1.087). Per-frame cells: `mechanics.slides`. Held f773–f778: **one blue triangle at (290,292), one magenta at (793,220)**.
 
 ### 4.6 Meet, split, hatch (f779 → f792)
 Blue cell: (290,292) → (257,304) → (226,317) [backs away] → (240,311) → (288,286) → (358,252) → (406,232) → **(422,230) f785**. Magenta: (793,220) → (830,212) → (860,202) → (845,206) → (793,222) → (712,244) → (652,256) → **(638,250) f785**. At f785 they touch along the vertical line x = 638 (blue left, magenta right). Then blue drops — (420,278), (419,437), **(419,507) f788** (bottom edge) — and magenta rises — (638,210), (636,63), **(636,−1) f788** (top edge). **f789: hatching on**, full contrast at once. f789–f792 both shrink slightly about their outer right-angle corners (leg 215, 217, 205, 201): the wind-up of § 4.7.
@@ -220,7 +220,7 @@ None (no audio track).
 ## Review before handover
 
 - [x] Each dimension has a single value; the JSON prevails for per-frame tables.
-- [x] Screen space everywhere; no camera on any frame (checked against `vre motion`'s false moves).
+- [x] Screen space everywhere; no camera on any frame (checked against `capy motion`'s false moves).
 - [x] Entries: start point, direction, size, duration, curve — tunnel births, folds, corner pieces, growth; slides with anticipation; exits of the tunnel by off-screen growth.
 - [x] No text.
 - [x] What becomes of each element: every triangle is tracked to its stack; the stacks become the fields; the fields become the row; the row folds away.

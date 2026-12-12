@@ -10,7 +10,7 @@
 # ///
 """Local semantic tagging of a soundtrack with CLAP (zero-shot): words for what cannot be heard.
 
-Launched by `vre tags` (isolated environment, installed on first use). The model compares the audio to sentences
+Launched by `capy tags` (isolated environment, installed on first use). The model compares the audio to sentences
 in English; each group of tags (genre, mood, instruments, voice, sound effects) is ranked separately.
 The probabilities are RELATIVE to the proposed list: the best tag of a list is not necessarily right.
 """

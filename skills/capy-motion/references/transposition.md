@@ -14,7 +14,7 @@
 ## 1. The transposition package
 
 ```bash
-$VRE export <analysis> --transpose -o capy-motion/transpositions/<product>/modules
+$CAPY export <analysis> --transpose -o capy-motion/transpositions/<product>/modules
 ```
 
 It contains the bricks that do not depend on the subject (`animation`, `transitions`, `camera`, `rhythm`, `energy`, `music`, `sfx`, `style`, `drawing`, `typography`) and `SCENARIO.md`, a scenario to fill. It contains neither the theme, nor the editing, nor the texts, nor the sequence modules of the reference: an agent that receives them remakes the reference's story with another logo (its buttons, its objects, its layout).
@@ -24,8 +24,8 @@ It also contains `tools/sheet.py`, the self-contained sheet tool (`uv run tools/
 ## 2. The product's resources
 
 ```bash
-$VRE kit <project folder> -o capy-motion/transpositions/<product>/product [--copy]
-$VRE cutout <animation on a plain background> -o capy-motion/transpositions/<product>/product/<name> [--outline "#…"]
+$CAPY kit <project folder> -o capy-motion/transpositions/<product>/product [--copy]
+$CAPY cutout <animation on a plain background> -o capy-motion/transpositions/<product>/product/<name> [--outline "#…"]
 ```
 
 **Ask for the project folder and the brand folder**, not only the address of the site. A public site serves only reduced versions (size divided, frame rate halved), and a good share of the resources is not there: sources of the animations, sample photos, demo figures. If the user gave only an address, ask the question once before writing the scenario.
@@ -60,13 +60,13 @@ Ask it to check its rendered file with `tools/sheet.py` before handing it back t
 ## 5. The review
 
 ```bash
-$VRE review <analysis> <video> -o capy-motion/transpositions/<product>/review --open
+$CAPY review <analysis> <video> -o capy-motion/transpositions/<product>/review --open
 ```
 
 A single command does the measurement and prepares the kit (`references/tools.md`, § 10). Then review in this order, without skipping the last step.
 
 1. **Energy.** `REVIEW.md` gives the headline figures and above all **where**: each key moment missed or too small with the share of the screen it changes, each extra jolt, each freeze, each range that moves clearly less or more than the reference, each sound hit with nothing facing it. It is these lines, not the totals, that you will hand back in words to whoever produces. Open `sheets/overview.jpg` and `sheets/key-moments.jpg`, then the sheet of each gap: the reference above, the video below, you can see what one does and the other does not. Right averages with a low similarity or missed key moments point to a video that has the right total and not the right form: it moves just as much everywhere, or at the wrong moments.
-2. **Scenario.** Sheets drawn from the final file, at the frames of the scenario (`$VRE stills <video> --frames 1,7,15,…`): the texts are there, sharp, long enough to be read; each event falls on its frame; each resource is in its place. Also draw a run of consecutive frames on the moments that carry the story (`--frames 300-312`): a text can be present on a sheet and never be sharp.
+2. **Scenario.** Sheets drawn from the final file, at the frames of the scenario (`$CAPY stills <video> --frames 1,7,15,…`): the texts are there, sharp, long enough to be read; each event falls on its frame; each resource is in its place. Also draw a run of consecutive frames on the moments that carry the story (`--frames 300-312`): a text can be present on a sheet and never be sharp.
 3. **Playback.** Open the kit's `index.html` for the person who ordered the video, and tell them what you could not judge. You do not see the motion and you do not hear the sound: the rhythm, the pace, the sliding of a character who walks, the felt sync of a sound effect cannot be read on any still frame. In the page, they watch the two videos side by side, click a gap to play it in a loop (in slow motion, with the sound of one or the other), say for each one "It shows" or "Not a problem", give four overall judgments, write their remarks, then paste you the copied text. Never present a transposition as successful on the strength of sheets or figures.
 
 **What you do with their feedback.** Each line carries its frame numbers. A gap judged "not a problem" leaves the list: the measurement is a hint, their eye decides. An "it shows" gap and each remark are translated into staging words for whoever produces. An overall judgment "to rework" without a precise remark cannot be guessed: ask them where, the page is made to show it.

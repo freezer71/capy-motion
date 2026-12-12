@@ -1,6 +1,6 @@
 # Typography: reading the text in a video and identifying a font
 
-This document explains what `vre text`, `vre ocr`, `vre font` and `vre fonts-fetch` measure, how to read their outputs, and what they must not be made to say. `vre` stands for the launcher `scripts/vre.sh`, `D` for the analysis folder. Table of all the commands: `references/tools.md`; words to describe a text animation: `references/vocabulary.md`.
+This document explains what `capy text`, `capy ocr`, `capy font` and `capy fonts-fetch` measure, how to read their outputs, and what they must not be made to say. `capy` stands for the launcher `scripts/capy.sh`, `D` for the analysis folder. Table of all the commands: `references/tools.md`; words to describe a text animation: `references/vocabulary.md`.
 
 Three ideas to keep in mind:
 
@@ -22,14 +22,14 @@ Three ideas to keep in mind:
 
 | Command | Role | Outputs |
 |---|---|---|
-| `vre text D` | Tracks all the text over time and measures it | `D/data/text.json`, `D/viz/text_timeline.png`, `D/frames/text/tNN.png` (crop of each track), `tNN_enter.png` and `tNN_exit.png` (frame strips of the entry and the exit), `D/data/text_ocr.json` (cache of the readings) |
-| `vre ocr D --t f500 [--crop x,y,w,h]` | Reads a frame or an area, once | table on screen: text, line box, measured cap height, confidence, color; with `--save`, annotated image and JSON in `D/probes/` |
-| `vre font D --track t05` or `--t f40 --box x,y,w,h` | Ranks the available fonts by similarity with a line of text, and describes it with measurements independent of any font | summary on screen, `D/probes/font_<label>.png` (comparison sheet) and `.json` |
-| `vre fonts-fetch` | Downloads a set of free fonts for comparison | `~/.cache/vre/fonts` (79 families, ≈ 40 MB), index in `~/.cache/vre/font_index.json` |
+| `capy text D` | Tracks all the text over time and measures it | `D/data/text.json`, `D/viz/text_timeline.png`, `D/frames/text/tNN.png` (crop of each track), `tNN_enter.png` and `tNN_exit.png` (frame strips of the entry and the exit), `D/data/text_ocr.json` (cache of the readings) |
+| `capy ocr D --t f500 [--crop x,y,w,h]` | Reads a frame or an area, once | table on screen: text, line box, measured cap height, confidence, color; with `--save`, annotated image and JSON in `D/probes/` |
+| `capy font D --track t05` or `--t f40 --box x,y,w,h` | Ranks the available fonts by similarity with a line of text, and describes it with measurements independent of any font | summary on screen, `D/probes/font_<label>.png` (comparison sheet) and `.json` |
+| `capy fonts-fetch` | Downloads a set of free fonts for comparison | `~/.cache/vre/fonts` (79 families, ≈ 40 MB), index in `~/.cache/vre/font_index.json` |
 
-### `vre text`
+### `capy text`
 
-Four stages: a coarse pass (OCR of the whole frame every ≈ 1/6 s), a refinement (re-reading every frame where something changes, then an enlarged re-reading of a track's area when the OCR missed it), the measurements on the pixels, the synthesis. The readings are kept in `data/text_ocr.json`: a rerun only redoes the measurements. Run `vre shots` first: with `data/shots.json`, each entry knows whether it falls on a cut or inside a global transition.
+Four stages: a coarse pass (OCR of the whole frame every ≈ 1/6 s), a refinement (re-reading every frame where something changes, then an enlarged re-reading of a track's area when the OCR missed it), the measurements on the pixels, the synthesis. The readings are kept in `data/text_ocr.json`: a rerun only redoes the measurements. Run `capy shots` first: with `data/shots.json`, each entry knows whether it falls on a cut or inside a global transition.
 
 Useful options:
 
@@ -40,11 +40,11 @@ Useful options:
 - `--fresh`: ignore the reading cache. `--no-strips`: do not write the frame strips.
 - `--engine vision|tesseract`, `--lang en-US,fr-FR`, `--correction` (dictionary correction, off by default: an interface label is not prose).
 
-### `vre ocr`
+### `capy ocr`
 
-To answer "what is written here?" or to re-read a text that `vre text` ignored. Without `--crop`, the whole frame is read full-frame, then in two overlapping bands (Vision sometimes misses a thin isolated line in full frame). With `--crop`, the area is enlarged before reading (× 1 to 4, or `--scale`): this is the way to read tiny text. The boxes shown are the OCR's; the `h.cap` column is the cap height measured on the ink.
+To answer "what is written here?" or to re-read a text that `capy text` ignored. Without `--crop`, the whole frame is read full-frame, then in two overlapping bands (Vision sometimes misses a thin isolated line in full frame). With `--crop`, the area is enlarged before reading (× 1 to 4, or `--scale`): this is the way to read tiny text. The boxes shown are the OCR's; the `h.cap` column is the cap height measured on the ink.
 
-### `vre font` and `vre fonts-fetch`
+### `capy font` and `capy fonts-fetch`
 
 See section 4.
 
@@ -130,16 +130,16 @@ The classification applies thresholds to noisy series. Three traps actually happ
 - a duration depends on the "held" threshold: a text still drifting slowly with the camera can be declared held 6 frames earlier or later;
 - an element passing in front of the text (cursor, reflection, button being pressed) makes `opacity` drop in the middle of the held phase, without it being an exit.
 
-So open `frames/text/tNN_enter.png` (the frames of the entry, with "start" and "held" marked) and check the type, the direction and both bounds. For more frames or a wider area: `vre strip D --from f10 --to f26 --crop x,y,w,h`. If the strip contradicts the measurement, the strip is right; note it in the blueprint.
+So open `frames/text/tNN_enter.png` (the frames of the entry, with "start" and "held" marked) and check the type, the direction and both bounds. For more frames or a wider area: `capy strip D --from f10 --to f26 --crop x,y,w,h`. If the strip contradicts the measurement, the strip is right; note it in the blueprint.
 
 ## 4. Identifying a font
 
 ### Approach
 
-1. **`vre fonts-fetch`**, once per machine. Without it, the comparison sees only the system fonts. It downloads 79 free families from the `google/fonts` repository (set `motion`: display and motion design; set `ui`: interface and body text; `--set` to take only one, `--dry-run` to see the list). It is a network action, announced on screen. Your own fonts: `--fonts-dir folder` on `vre font`.
+1. **`capy fonts-fetch`**, once per machine. Without it, the comparison sees only the system fonts. It downloads 79 free families from the `google/fonts` repository (set `motion`: display and motion design; set `ui`: interface and body text; `--set` to take only one, `--dry-run` to see the list). It is a network action, announced on screen. Your own fonts: `--fonts-dir folder` on `capy font`.
 2. **Choose one line per style** in `styles`: the largest, the longest, on a held, sharp frame. The more different letters there are, the better the comparison discriminates; three digits are not enough.
-3. **`vre font D --track tNN`**. The command takes the track's text and its ink box, widened by 15% of its height, on a frame of the held phase (it shows the frame and the area chosen). To force the moment: `--track tNN --t f40`.
-4. By hand, when there is no track: `vre font D --t f40 --box x,y,w,h --text "CASHBACK"`. The area must contain **a single line**, cropped tight to the letters with a background margin of about 10 to 15% of the height, and nothing else: anything that does not have the background color counts as ink, whatever its hue. Give `--text`: one misread letter skews the whole comparison.
+3. **`capy font D --track tNN`**. The command takes the track's text and its ink box, widened by 15% of its height, on a frame of the held phase (it shows the frame and the area chosen). To force the moment: `--track tNN --t f40`.
+4. By hand, when there is no track: `capy font D --t f40 --box x,y,w,h --text "CASHBACK"`. The area must contain **a single line**, cropped tight to the letters with a background margin of about 10 to 15% of the height, and nothing else: anything that does not have the background color counts as ink, whatever its hue. Give `--text`: one misread letter skews the whole comparison.
 
 Why a tight crop: the comparison overlays silhouettes. A card edge, a glow, a second line or a neighbor of another color enter the silhouette and make it unrecognizable. On the test video, the same word scored 21 on a wide crop ("measured" cap height 237 px) and 91 on its ink box (150 px).
 
@@ -183,29 +183,29 @@ Why: a font's size is the height of its em square, a convention specific to each
 To reproduce a track with a given font:
 
 1. size = `cap_height_px` ÷ (the font's cap height ÷ its em). Both values are in the font file (`OS/2.sCapHeight` and `head.unitsPerEm`, readable with fontTools). Example: 150 px capitals in Space Grotesk → 150 ÷ 0.70 ≈ 214 px;
-2. letter-spacing: the one that brings the ink width to `box.w`. `vre font` gives it for each candidate (`tracking_em` in the JSON, `lsp.` column in thousandths of an em);
+2. letter-spacing: the one that brings the ink width to `box.w`. `capy font` gives it for each candidate (`tracking_em` in the JSON, `lsp.` column in thousandths of an em);
 3. position: align **the ink** on `box`, not the layout box. A CSS box contains the sidebearings of the first and last letters: for "HELLO VRE 42" in Inter Bold at 78 px, it is 548 px wide when the ink is 539 px, and starts 5 px before the H;
-4. check: rerun `vre text` (or `vre compare`) on the render and compare `cap_height_px`, `box` and `color` with the values in the blueprint.
+4. check: rerun `capy text` (or `capy compare`) on the render and compare `cap_height_px`, `box` and `color` with the values in the blueprint.
 
 A multi-colored text on one line is reproduced track by track, each with its own box.
 
 ## 6. Known limits
 
-- **Thin or small text.** Below 12 px of cap height, a stroke is one or two pixels: anti-aliasing lightens the measured color and the weight becomes approximate (the track carries a note). Below 20 px of height, `vre font` warns that the shape of the letters is no longer reliable.
-- **Gradient, photo or video background.** The background is summed up by a single color, taken around the edge of the box. If the background varies under the text, part of it can pass for ink: inflated box, overestimated weight, or the note "letter-by-letter segmentation impossible". The frame-by-frame measurements remove the slow background; the reference measurement (color, cap height, weight) does not. Check the color with `vre pick` and the height on a `vre zoom`.
+- **Thin or small text.** Below 12 px of cap height, a stroke is one or two pixels: anti-aliasing lightens the measured color and the weight becomes approximate (the track carries a note). Below 20 px of height, `capy font` warns that the shape of the letters is no longer reliable.
+- **Gradient, photo or video background.** The background is summed up by a single color, taken around the edge of the box. If the background varies under the text, part of it can pass for ink: inflated box, overestimated weight, or the note "letter-by-letter segmentation impossible". The frame-by-frame measurements remove the slow background; the reference measurement (color, cap height, weight) does not. Check the color with `capy pick` and the height on a `capy zoom`.
 - **Glow, halo, drop shadow.** A glow of the text's color counts as ink as soon as it exceeds half its value: the box widens and the weight goes up. A reflection crossing the text inflated a box from 30 to 42 px on the test video; it is now discarded when it comes from outside the area, not when it starts on the text.
-- **Very small texts ignored.** Readings below 0.6 × `--min-height` and tracks that do not reach `--min-height` are discarded (294 readings and 9 tracks on the test video). They are counted in `ignored`, not described. Re-read them with `vre ocr --crop`.
+- **Very small texts ignored.** Readings below 0.6 × `--min-height` and tracks that do not reach `--min-height` are discarded (294 readings and 9 tracks on the test video). They are counted in `ignored`, not described. Re-read them with `capy ocr --crop`.
 - **Fast-moving or blurred text.** The OCR reads it late, half of it ("CASH" for "CASHBACK"), or not at all. The start of the entry is then found from the ink trace, with lower confidence, and the box of the whip-panned frames is stretched in the direction of motion. A track read on only 3 to 5 frames has no reliable entry or exit.
 - **Text on a card or a button.** Dark text on a light card set on a dark background has the same polarity as what surrounds the card. This surround is recognized as foreign (it comes from the edge of the measurement area and does not fit in the read box) and removed. By construction, this stops working if the OCR box overflows the card by more than 30% of its height or if a letter touches the edge of the card (two cases not tried); and, before the first reading, if the card moves with its text: the note "area already busy" then flags it (seen on a pill sliding with its word).
 - **Neighbor of another color.** Video encoding (chroma subsampling) leaves a gray fringe around a vividly colored letter that can pass for light ink: some frames of `path` have a box widened toward the neighbor. `box`, the median of the held phase, does not suffer from it.
-- **Slanted text or text in perspective.** Flagged by `angle_deg`; the box encloses the tilted line, sizes and weight are approximate, and `vre font` does not straighten the text: its score then means nothing (14 out of 100 for a word tilted by 6° on the test video). Look for the same style elsewhere, horizontal.
-- **Logos and custom lettering.** The OCR reads a logotype as text and a pictogram as a changing letter (`icon` field when it was removed). Custom lettering has no font: `vre font` will answer anyway, with a middling score.
+- **Slanted text or text in perspective.** Flagged by `angle_deg`; the box encloses the tilted line, sizes and weight are approximate, and `capy font` does not straighten the text: its score then means nothing (14 out of 100 for a word tilted by 6° on the test video). Look for the same style elsewhere, horizontal.
+- **Logos and custom lettering.** The OCR reads a logotype as text and a pictogram as a changing letter (`icon` field when it was removed). Custom lettering has no font: `capy font` will answer anyway, with a middling score.
 - **Commercial fonts missing.** The comparison only knows the fonts of the machine: the system ones, the 79 free families from `fonts-fetch`, your folders. A paid font will never be named. In calibration (texts rendered in a known font, then degraded), the right family comes out between 77 and 90, a cousin around 78 to 80, an unrelated family below 62: between 75 and 85, the original cannot be told apart from a cousin.
-- **Non-Latin scripts**: not verified. `--lang` accepts other languages for reading, but `vre font` only indexes fonts that cover the Latin alphabet.
+- **Non-Latin scripts**: not verified. `--lang` accepts other languages for reading, but `capy font` only indexes fonts that cover the Latin alphabet.
 
 ## 7. Verified
 
-On the synthetic video of `vre selftest` ("HELLO VRE 42", Inter Bold 78 px, `#122200` on a lime card, linear fade from frame 10 to frame 25):
+On the synthetic video of `capy selftest` ("HELLO VRE 42", Inter Bold 78 px, `#122200` on a lime card, linear fade from frame 10 to frame 25):
 
 | Measurement | Truth | Measured |
 |---|---|---|
@@ -217,7 +217,7 @@ On the synthetic video of `vre selftest` ("HELLO VRE 42", Inter Bold 78 px, `#12
 
 The removal of foreign ink was also tried on fabricated images: a tight pill overflowing on all four sides, a dark card with light text on a light background, a neighboring line of the same color, text cut by the edge of the frame, an OCR box overflowing 12 px outside the card. In all these cases the ink box found is exact in x and in width.
 
-On the test video (higgsfield, 1920 × 1080, 532 frames), `vre font --track` and a crop drawn by hand at the same frame give the same ranking. Not verified: the tesseract engine (fallback outside macOS), non-Latin scripts, text set on a photo or a strong gradient.
+On the test video (higgsfield, 1920 × 1080, 532 frames), `capy font --track` and a crop drawn by hand at the same frame give the same ranking. Not verified: the tesseract engine (fallback outside macOS), non-Latin scripts, text set on a photo or a strong gradient.
 
 ## Sources
 

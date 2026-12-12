@@ -15,8 +15,8 @@ interpreted; "≈" = read by eye. `blueprint-part2.json` prevails for every per-
 - Diamond metric as in the opening: diamond of radius R = |dx| + |dy| ≤ R.
 - New in this part: a third ink, **near-black lines `#1c1e20`** (network); **translucency** (pale rings, one dot, faint
   lines); and **a full-screen magenta field**, shaded by the same rule (centre `#e31977` → `#9a0e50` beyond d 550, M f545).
-- Every `vre motion` "camera move" in this range (zooms f306–f333, f366–f370, f557–f595; rotations f370–f386, f430–f462)
-  is an element moving; `vre shots`' "hard cut f533–f534" is the flood (one-frame explosion of the dots).
+- Every `capy motion` "camera move" in this range (zooms f306–f333, f366–f370, f557–f595; rotations f370–f386, f430–f462)
+  is an element moving; `capy shots`' "hard cut f533–f534" is the flood (one-frame explosion of the dots).
 
 ## 1. Idea and structure
 

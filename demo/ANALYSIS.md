@@ -58,4 +58,4 @@ Not done in this run: the clean-room folder is prepared (`reproductions/abstract
 - Excerpt only (8.8 s of a longer piece).
 - No sound: nothing on music or sync.
 - Measured: background, shading colours, geometry of the row and the lattice, fold curve, pop curve, dates of each cell, the whole bar / dash / target sequence. Observed only: directions of the cell jumps and exits, wipe directions, sizes during the square morph, fold lighting. Interpreted: the shading as one multiply light, the production tools.
-- `vre motion` and `vre pieces` reported camera moves that do not exist (the background never moves): corrected with `align`.
+- `capy motion` and `capy pieces` reported camera moves that do not exist (the background never moves): corrected with `align`.

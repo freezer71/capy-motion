@@ -1,4 +1,4 @@
-# The audio module of `vre`
+# The audio module of `capy`
 
 The agent that reads these outputs hears nothing: everything is given in seconds **and** in video frame numbers
 (`frame = floor((t + audio_offset_s) × fps)`, frame `i` covers `[i/fps, (i+1)/fps)`).
@@ -9,11 +9,11 @@ in English, and so are the explanations (`why`, `note`, `verdict`).
 
 | Command | Role | Outputs | Status |
 |---|---|---|---|
-| `vre audio <folder>` | full analysis (≈ 6 s for 22 s of sound) | `data/audio.json`, `viz/audio_overview.png`, `viz/audio_zoom_NN.png` | done, verified |
-| `vre spectro <folder> --from T --to T` | microscope: spectrogram + waveform of a range | `probes/spectro_<from>_<to>.png` + numeric summary | done, verified |
-| `vre transcribe <folder>` | speech → timestamped words (Parakeet MLX, whisper.cpp fallback) | `data/speech.json` | done, verified |
-| `vre tags <folder>` | zero-shot CLAP tagging: genre, mood, instruments, voice, each event | `data/audio_tags.json` | done, verified on one video |
-| `vre stems`, `vre notes`, `vre music-id` | source separation, MIDI notes, online identification | — | **not written** |
+| `capy audio <folder>` | full analysis (≈ 6 s for 22 s of sound) | `data/audio.json`, `viz/audio_overview.png`, `viz/audio_zoom_NN.png` | done, verified |
+| `capy spectro <folder> --from T --to T` | microscope: spectrogram + waveform of a range | `probes/spectro_<from>_<to>.png` + numeric summary | done, verified |
+| `capy transcribe <folder>` | speech → timestamped words (Parakeet MLX, whisper.cpp fallback) | `data/speech.json` | done, verified |
+| `capy tags <folder>` | zero-shot CLAP tagging: genre, mood, instruments, voice, each event | `data/audio_tags.json` | done, verified on one video |
+| `capy stems`, `capy notes`, `capy music-id` | source separation, MIDI notes, online identification | — | **not written** |
 
 Useful options:
 - `audio`: `--no-viz` (JSON only), `--zoom-len 7` (zoom duration, kept within 5-8 s), `--max-zooms 12`.

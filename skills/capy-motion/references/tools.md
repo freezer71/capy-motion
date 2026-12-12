@@ -1,6 +1,6 @@
-# The `vre` toolbox: command reference
+# The `capy` toolbox: command reference
 
-Single entry point: `scripts/vre.sh <command> [options]` (installs its Python environment on the first call; `vre.sh <command> --help` for all the options). In this document, `vre` stands for this launcher and `D` for the analysis folder.
+Single entry point: `scripts/capy.sh <command> [options]` (installs its Python environment on the first call; `capy.sh <command> --help` for all the options). In this document, `capy` stands for this launcher and `D` for the analysis folder.
 
 Common conventions:
 - a **moment** is written `12.5` (seconds), `0:12.5` or `f300` (frame number, starting at 0);
@@ -25,16 +25,16 @@ Common conventions:
 
 ## 1. Extract
 
-### `vre all <url | file | D>`
+### `capy all <url | file | D>`
 Chains `ingest → shots → sheets → keyframes → motion → color → audio → text → rhythm → overview`. Each step is independent: if one fails, the others go on and the final summary says so. Steps already done are skipped, unless `--force`. `--skip text,audio`, `--only motion,color`.
 
-### `vre ingest <url | file>`
+### `capy ingest <url | file>`
 Downloads with yt-dlp (everything it can read: X, YouTube, Instagram, TikTok…) or copies a file; probes the video; extracts the sound as 48 kHz wav; writes `D/meta.json` with the platform metadata (title, text of the post, audience). Options: `-o` root of the analyses (default `./capy-motion/analyses`), `--name`, `--workdir`, `--max-height 1080`, `--cookies-from-browser chrome` (videos that require a login).
 A variable frame rate video is copied at a constant frame rate, so that "frame = time × frame rate" stays true; this is noted in `meta.json`.
 
 ## 2. Structure
 
-### `vre shots D` → `data/shots.json`
+### `capy shots D` → `data/shots.json`
 Measures, frame by frame, the change, the histogram, the sharpness, the light; draws from them:
 
 | Section | Meaning |
@@ -55,17 +55,17 @@ Settings: `--cut-ratio`, `--cut-min`, `--cut-area`, `--burst-ratio`. Limit: a sl
 
 | Command | What it is for | Key options |
 |---|---|---|
-| `vre sheets D` | Contact sheets of the whole video, labeled (frame, time, segment) | `--fps 2`, `--from`, `--to`, `--cols`, `--rows` |
-| `vre keyframes D` | Held frame of each segment, start, end, peak of each transition, at full resolution + sheets | |
-| `vre strip D --from f66 --to f101` | **Strip of consecutive frames**: the tool to read an animation | `--every N`, `--crop`, `--cols`, `--max 30` per sheet, `--name` |
-| `vre frame D --t f172 --grid` | One frame (or one zone) at full quality; `--grid` adds pixel markers | `--crop`, `--scale 3`, `--t` repeatable |
-| `vre zoom D --at f76:590,730,100,100 --at …` | Several enlarged details (different moments and zones) on a single sheet | `--tile`, `--cols` |
-| `vre diff D --a f78 --b f80` | A, B and difference map; list of the changed zones | `--crop`, `--gain` |
-| `vre trail D --from f82 --to f97` | Overlays a range: reveals a trajectory | `--mode max` (light object on a dark background), `min`, `mean` |
+| `capy sheets D` | Contact sheets of the whole video, labeled (frame, time, segment) | `--fps 2`, `--from`, `--to`, `--cols`, `--rows` |
+| `capy keyframes D` | Held frame of each segment, start, end, peak of each transition, at full resolution + sheets | |
+| `capy strip D --from f66 --to f101` | **Strip of consecutive frames**: the tool to read an animation | `--every N`, `--crop`, `--cols`, `--max 30` per sheet, `--name` |
+| `capy frame D --t f172 --grid` | One frame (or one zone) at full quality; `--grid` adds pixel markers | `--crop`, `--scale 3`, `--t` repeatable |
+| `capy zoom D --at f76:590,730,100,100 --at …` | Several enlarged details (different moments and zones) on a single sheet | `--tile`, `--cols` |
+| `capy diff D --a f78 --b f80` | A, B and difference map; list of the changed zones | `--crop`, `--gain` |
+| `capy trail D --from f82 --to f97` | Overlays a range: reveals a trajectory | `--mode max` (light object on a dark background), `min`, `mean` |
 
 Labels are under the thumbnails, never on them. Beyond ×3, the enlargement keeps the real pixels.
 
-### `vre stills <video | folder of images> [--frames …] [--against other.mp4] [--crop x,y,w,h] [--ticks N] [--mark …] -o sheet.png`
+### `capy stills <video | folder of images> [--frames …] [--against other.mp4] [--crop x,y,w,h] [--ticks N] [--mark …] -o sheet.png`
 Sheet of numbered frames pulled from **any file**, without an analysis folder: the video an agent has just delivered, an intermediate pass, a series of cut-out images. The commands above only read the video under study (`D`); this one is for everything else, and replaces the script that used to be rewritten for every check.
 
 - `--frames`: precise frames (`1,7,15`), a range (`300-312`), a range with a step (`0-end/24`), a moment (`12.5s`, `0:12.5`). Without `--frames`, `--every N` takes the whole source one frame in N; with nothing, twelve evenly spread frames.
@@ -75,54 +75,54 @@ Sheet of numbered frames pulled from **any file**, without an analysis folder: t
 
 The number of a frame is its rank in the file (sequential reading, without approximation), the same as that of `energy` and `review`. Limits: color goes through the usual decoding, without the matrix correction of the analysis tools; to read an exact color, `ingest` then `pick`. A sheet shows neither motion nor sound.
 
-The core of this command (`scripts/vre/stills_core.py`) is standalone: `export --transpose` delivers it to whoever makes the video under the name `tools/sheet.py` (`uv run tools/sheet.py …`, same options).
+The core of this command (`scripts/capy/stills_core.py`) is standalone: `export --transpose` delivers it to whoever makes the video under the name `tools/sheet.py` (`uv run tools/sheet.py …`, same options).
 
 ## 4. Motion
 
-### `vre motion D` → `data/motion.json`, `viz/motion.png`
+### `capy motion D` → `data/motion.json`, `viz/motion.png`
 Global motion between consecutive frames (translation, zoom, rotation) by point tracking and robust estimation, then:
 - `rotation`: does the camera rotate? Otherwise the model is locked to translation + zoom (more stable in blurry frames);
 - `anchor_refinement`: the frame-by-frame chain is realigned on direct matches between sharp frames, on either side of each fast move;
 - `moves`: each move with its **kind** — *impulse* (accelerates then decelerates), *landing* (arrives at speed from a transition), *takeoff* (accelerates into the transition), *slow drift* — its net amplitude, its curve (`easing.best`, `bezier`);
 - `shake`, `cadence` (repeated frames: animation "on twos"?), `unreliable_ranges`, and all of `per_frame`.
 
-Precision measured on a synthetic video (`vre selftest`): a ×1.600 zoom found at ×1.598, an 800 px pan at 800 px. The start and the end of a move with a very gentle curve (quart, expo) are dated up to 8 frames too late and too early — its first frames move less than the measurement noise — and its curve looks one step softer (`Cubic` for `Quart`): the trajectory of `campath`, on the other hand, stays exact.
+Precision measured on a synthetic video (`capy selftest`): a ×1.600 zoom found at ×1.598, an 800 px pan at 800 px. The start and the end of a move with a very gentle curve (quart, expo) are dated up to 8 frames too late and too early — its first frames move less than the measurement noise — and its curve looks one step softer (`Cubic` for `Quart`): the trajectory of `campath`, on the other hand, stays exact.
 
 Good to know: the global motion is that of the majority of the points. On an empty background where a single element moves, it is the element that is measured. `dx`, `dy` describe the displacement of the **content**.
 
-### `vre campath D --from f61 --to f375 --ref f172 --every 3`
-Exportable camera trajectory: for each keyframe, `zoom`, `tx`, `ty` such that `screen = zoom × world + (tx, ty)`, where the world is the screen at the `--ref` frame. Each key is realigned directly on the reference when they share enough scenery ("measured by" column: *direct to the reference*, *direct to fN*, *chain*). `--point x,y@f150` converts a point seen on screen into world coordinates. Writes `probes/campath_*.json`, taken up by `vre blueprint`. A trajectory crosses neither a cut nor an unreadable transition.
+### `capy campath D --from f61 --to f375 --ref f172 --every 3`
+Exportable camera trajectory: for each keyframe, `zoom`, `tx`, `ty` such that `screen = zoom × world + (tx, ty)`, where the world is the screen at the `--ref` frame. Each key is realigned directly on the reference when they share enough scenery ("measured by" column: *direct to the reference*, *direct to fN*, *chain*). `--point x,y@f150` converts a point seen on screen into world coordinates. Writes `probes/campath_*.json`, taken up by `capy blueprint`. A trajectory crosses neither a cut nor an unreadable transition.
 
-### `vre align D --a f76 --b f172 [--point x,y]`
+### `capy align D --a f76 --b f172 [--point x,y]`
 Links directly two frames that show the same scenery: zoom, offset, number of consistent points, and a check overlay. Independent of the chain, hence without drift: it is the standard for checking a dimension or a trajectory.
 
-### `vre track D --t f76 --box 523,615,874,213 --from f62 --to f104`
+### `capy track D --t f76 --box 523,615,874,213 --from f62 --to f104`
 Tracks an element from a box set on a sharp frame. Gives its trajectory, its scale, the intervals of motion and their curves (position, scale), a check sheet and curves. `--model translation` when the content of the element changes or when it leaves the frame.
 
-### `vre watch D --box x,y,w,h [--follow f172] [--from … --to …]`
+### `capy watch D --box x,y,w,h [--follow f172] [--from … --to …]`
 Watches a zone: frames where its content changes, successive held states, sheet of the states. `--follow`: the zone is set at that frame and then follows the camera. `--threshold` according to the noise (1.2 by default; 3 to 6 when the camera moves).
 
-### `vre ease --values "0,0.3,0.6,0.85,0.97,1" [--fps 24]`
+### `capy ease --values "0,0.3,0.6,0.85,0.97,1" [--fps 24]`
 Names a curve: family, closest named curve, fitted `cubic-bezier`, moments of 50% and 90%, spring (`stiffness`, `damping`) if there is overshoot.
 
 ## 5. Color and measurement
 
 | Command | What it gives |
 |---|---|
-| `vre color D` | Global palette and per segment (k-means in OKLab), **accents** (vivid colors even if rare), background, light (blacks, median, whites), look in one line, grain, darkening of the edges; `viz/palette.png`, `viz/color_barcode.png` |
-| `vre pick D --t f76 --xy 600,450 [--box …]` | Exact color of a point (hexadecimal, lightness, saturation); dominant colors of a zone |
-| `vre profile D --t f76 --line 400,700,1500,700` | Segments between edges along a line: lengths, colors, gradients. For a thickness, a gradient stop, the reach of a glow |
-| `vre measure D --t f76 --seed 600,450` | From a point set inside an element: box, shape, **corner radius** (arc fitted to the four corners), fill and its gradient, color just outside, extent of the glow or the shadow. `--seed` repeatable |
-| `vre regions D --t f172 [--crop x,y,w,h]` | **All** the shapes of a held frame (a shape = a patch of color bounded by sharp edges, flat or gradient): box, area, tint, gradient and its stops, silhouette, corner radius, shape on which it rests. A label with a tip or a bubble with a stem is read by its body (`body`) and what sticks out of it (`appendage`: tip or stem, side, width, length); a banner whose ends are pointed is a "two-tipped band" (`tips`), not a pill. The sum of the areas makes the whole frame. `probes/regions_f….json`, numbered map, frame in flats |
-| `vre layers D --spec notes/tableaux/x.json` | Files the shapes of a tableau into named elements and depth layers, from the analyst's survey; box, tints and tones of each element; one plan per layer, one detail per element, and the vector drawing of the tableau (`drawing.svg`); **fails if a share of the frame is left without an element**. `--all` redoes all the cards. `tableaux/<name>/` |
-| `vre rules D` | The construction rules, drawn from all the surveyed tableaux: shading, overlay, templates, detail density, shapes, sheets per role. `tableaux/rules/` |
-| `vre tableaux D [--exclude f56481-f62087] [--status]` | The list of the frames to survey: one held frame per shot, one per state of a long take, and views along a shot that moves without settling. `notes/tableaux/index.json`, sheets `viz/tableaux_*.png`. `--status` rereads the cards, writes `tableaux/INDEX.md` and fails if tableaux are left to survey |
-| `vre layout D --t f172` | Inventory of the blocks of a frame (smooth regions bounded by edges: cards, buttons) and of the **embedded media** (textured rectangles): box, radius, fill; annotated frame |
+| `capy color D` | Global palette and per segment (k-means in OKLab), **accents** (vivid colors even if rare), background, light (blacks, median, whites), look in one line, grain, darkening of the edges; `viz/palette.png`, `viz/color_barcode.png` |
+| `capy pick D --t f76 --xy 600,450 [--box …]` | Exact color of a point (hexadecimal, lightness, saturation); dominant colors of a zone |
+| `capy profile D --t f76 --line 400,700,1500,700` | Segments between edges along a line: lengths, colors, gradients. For a thickness, a gradient stop, the reach of a glow |
+| `capy measure D --t f76 --seed 600,450` | From a point set inside an element: box, shape, **corner radius** (arc fitted to the four corners), fill and its gradient, color just outside, extent of the glow or the shadow. `--seed` repeatable |
+| `capy regions D --t f172 [--crop x,y,w,h]` | **All** the shapes of a held frame (a shape = a patch of color bounded by sharp edges, flat or gradient): box, area, tint, gradient and its stops, silhouette, corner radius, shape on which it rests. A label with a tip or a bubble with a stem is read by its body (`body`) and what sticks out of it (`appendage`: tip or stem, side, width, length); a banner whose ends are pointed is a "two-tipped band" (`tips`), not a pill. The sum of the areas makes the whole frame. `probes/regions_f….json`, numbered map, frame in flats |
+| `capy layers D --spec notes/tableaux/x.json` | Files the shapes of a tableau into named elements and depth layers, from the analyst's survey; box, tints and tones of each element; one plan per layer, one detail per element, and the vector drawing of the tableau (`drawing.svg`); **fails if a share of the frame is left without an element**. `--all` redoes all the cards. `tableaux/<name>/` |
+| `capy rules D` | The construction rules, drawn from all the surveyed tableaux: shading, overlay, templates, detail density, shapes, sheets per role. `tableaux/rules/` |
+| `capy tableaux D [--exclude f56481-f62087] [--status]` | The list of the frames to survey: one held frame per shot, one per state of a long take, and views along a shot that moves without settling. `notes/tableaux/index.json`, sheets `viz/tableaux_*.png`. `--status` rereads the cards, writes `tableaux/INDEX.md` and fails if tableaux are left to survey |
+| `capy layout D --t f172` | Inventory of the blocks of a frame (smooth regions bounded by edges: cards, buttons) and of the **embedded media** (textured rectangles): box, radius, fill; annotated frame |
 
-### `vre regions D --t f12120 [--step 5] [--min-area 40] [--crop x,y,w,h --zoom 3]`
+### `capy regions D --t f12120 [--step 5] [--min-area 40] [--crop x,y,w,h --zoom 3]`
 Cuts the frame into shapes and measures them all. Outputs in `probes/`: `regions_f….json` (one entry per shape, from the largest to the smallest: `x`, `y`, `w`, `h`, `area_pct`, `fill`, `gradient` with its stops, `shape`, `corner_radius_px`, `on` = number of the shape on which it rests, `details` = the shapes too small to be listed, counted with it; plus `palette` and `stats`), `regions_f….png` (numbered map), `regions_f…_flats.png` (the frame rendered with its measured shapes alone: if it looks like the original, the cutting is good), `regions_f…_labels.png` (label map, reread by `layers`). `--crop` adds an enlarged map where every shape carries its number. Boxes accurate to ± 1 px. Limits: a blurry or filmed frame gives thousands of meaningless shapes; a very soft edge (a foot in its shadow) is found by the tint and not by the edge, and can be misplaced by a few pixels; a diffuse glow reads as a gradient or merges into its support.
 
-### `vre layers D --spec notes/tableaux/<name>.json [--tolerance 0.02] [--no-drawing] [--refresh]` · `vre layers D --all [--refresh]`
+### `capy layers D --spec notes/tableaux/<name>.json [--tolerance 0.02] [--no-drawing] [--refresh]` · `capy layers D --all [--refresh]`
 The survey is a JSON written by the analyst:
 
 ```json
@@ -139,7 +139,7 @@ Layers go from the farthest to the nearest. An element takes the shapes named in
 
  An element can also take all the shapes of a tint: `"tints": ["#58aa7f"]`, in the whole frame or in the zone `"within": [x, y, w, h]`, within `"tint_tolerance"` (16 by default): it is the shortest way for a background, a sea, a ground. Exit code 1 if more than `--tolerance` of the frame is left without an element or if an element received no shape: the card is written anyway, with the list of what is missing. `--show "<element>"` also writes `shapes_<element>.png`, the enlarged map of the shapes of that element with their numbers, to correct the survey.
 
-### `vre rules D [--min 3] [--no-sheets]`
+### `capy rules D [--min 3] [--no-sheets]`
 Rereads all the surveyed tableaux (those of `notes/tableaux/index.json`, otherwise all the cards) and draws from them what repeats, in `tableaux/rules/`: `RULES.md`, `rules.json` and one or two sheets per role (`sheet_<role>_N.png`).
 
 - **The shading.** Each shape set tone on tone on a larger one, of the same material (tint within 30°, lightness within 3 to 32 points): gap in lightness, saturation and tint of the shadow shape and of the light shape, share of the material they cover, side where they sit (stated only if one side gathers a quarter of the cases). Per role, and for each base tint that comes back in several tableaux: its shadow tint and its light tint.
@@ -150,9 +150,9 @@ Rereads all the surveyed tableaux (those of `notes/tableaux/index.json`, otherwi
 - **The sheets.** Elements of the same role side by side, at their original pixels, from the largest to the smallest.
 - **The motion** (if `pieces` has been run). Per role: how many elements enter, exit, stay fixed, carry a moving piece, stay on screen; for each entry or exit gesture, its duration in frames, its start size, its overshoot, its fixed point; for what lives, the loop, the angle, the displacement.
 
-The role of an element is the one in the survey (`"role"`: background, ground, relief, vegetation, building, character, animal, object, shadow, light, medallion, banner, label, pedestal, frame, text), otherwise it is guessed from its name; the output says how many are. A rule is stated only from `--min` examples. Limits: the measurements describe shapes, not objects (a character surveyed as three elements counts three times); the direction of the light is given only if it stands out from the numbers; nothing says that a frequent rule is an intended rule. The cards must give the shape numbers of their elements: after an update, `vre layers D --all`.
+The role of an element is the one in the survey (`"role"`: background, ground, relief, vegetation, building, character, animal, object, shadow, light, medallion, banner, label, pedestal, frame, text), otherwise it is guessed from its name; the output says how many are. A rule is stated only from `--min` examples. Limits: the measurements describe shapes, not objects (a character surveyed as three elements counts three times); the direction of the light is given only if it stands out from the numbers; nothing says that a frequent rule is an intended rule. The cards must give the shape numbers of their elements: after an update, `capy layers D --all`.
 
-### `vre pieces D --spec notes/tableaux/<name>.json [--from … --to …] [--reach 15]` · `vre pieces D --all [--refresh]`
+### `capy pieces D --spec notes/tableaux/<name>.json [--from … --to …] [--reach 15]` · `capy pieces D --all [--refresh]`
 Measures what moves around a surveyed tableau: a card describes a still frame, `pieces` rereads the frames of the shot on either side (one in two at 60 frames per second, at 960 px wide, up to `--reach` seconds on each side), brings them back into the frame of the tableau's frame with the camera of `motion`, then tracks by its tint each shape of the survey, step by step. It writes in `tableaux/<name>/`: `MOTION.md`, `motion.json`, `motion.jpg` (the states of the tableau, from the start to the end of its range) and `pieces/<element>.jpg` (one strip per element that enters, exits or moves, brought back to its place; for an entry reread at every frame, at a regular step, with its size under each thumbnail); the card gains a "What moves" section, which `layers` keeps as long as the cutting of the frame does not change.
 
 - **The range.** It extends as long as the scene of the tableau is seen: background in place, or outlines found again, or half of the frame unchanged. It stops at a cut, at a hole in the camera measurement, or when another scene settles in.
@@ -164,19 +164,19 @@ Measures what moves around a surveyed tableau: a card describes a still frame, `
 
 Limits. Tracking is done by color: a shape in a gradient, or of the same tint as its neighbor, is not tracked (it is only known when it is in its place); the "Tracking" column says what share of each element was. Under a real camera, parallax distorts the gap of a shape to its place: the elements' own gesture is read only near the camera pose of the tableau's frame, and "(gesture not measured)" otherwise. An angle and a pivot can only be read on an elongated shape that stayed whole. An entry of fewer than four frames is said to be "instant". Only entries by size have a curve: neither slides nor exits. A hollow or thin shape (a rule, a frame) "is uncovered little by little in its place (mask or stroke)": a stroke that draws itself is not read by its size. What seems to enter during the move that opens the range is not counted: it is the scene arriving. When the numbers hesitate ("moves, without the measurement tracking it"), the strip shows what is going on: look at it. About 8 s per tableau. `--all` skips the tableaux already measured by the same version of the tool and redoes the others: an interrupted measurement resumes by running the command again. `--rewrite` rewrites the notices and the cards from the measurements in place, without rereading the video.
 
-### `vre tableaux D [--exclude ranges] [--delta 11] [--max-per-shot 6] [--status]`
+### `capy tableaux D [--exclude ranges] [--delta 11] [--max-per-shot 6] [--status]`
 Draws up the list of tableaux from `data/shots.json`: for each shot, its held frames (the holds), plus one frame per second along the moving shots; only those that show something other than the previous ones of the same shot are kept (`--delta`, mean gap between thumbnails: 11 keeps every state, 26 only those that clearly differ). Black frames are left aside; `--exclude` sets aside whole ranges (live-action footage). A frame that resembles a tableau already seen earlier is flagged (`resembles`). The analyst can write in `index.json` the status "same tableau as f…" or "discarded: reason". `--status` attaches each card to the nearest tableau of the same shot, updates the statuses, writes `tableaux/INDEX.md` and exits with an error as long as a tableau is "to survey" or "incomplete". Two cards for the same tableau: the table keeps the complete survey, then the nearest, then the most recent. A card whose survey was renamed or reduced to a reference is stale. Both are listed under "Cards not counted", never counted silently.
 
-### `vre glow D --rect x,y,w,h [--campath campath_….json] [--from … --to …] [--near 4,16] --name N`
+### `capy glow D --rect x,y,w,h [--campath campath_….json] [--from … --to …] [--near 4,16] --name N`
 Glow around an element, frame by frame, in a band just outside its frame (tracked through the camera if `--campath`, the frame then being in world space). Says whether it is **permanent or a flash**: resting level, and for each flash start, peak, end, color near the edge and farther away (reach). The median of the four sides sets aside an object that only brushes past the element. → `probes/glow_N.json`. To run on each element that seems to glow before writing "halo" in the blueprint.
 
-### `vre bands D [--from … --to …] [--strips 20-110,970-1060] --name N`
+### `capy bands D [--from … --to …] [--strips 20-110,970-1060] --name N`
 Bands of light that cross a background: in two horizontal strips without content (top and bottom by default), position of the colored band and of the light band, strength, width at half height, slant, frame by frame, and verdict "still" or "sweeps the screen". → `probes/bands_N.json`. Measured on the test video: two bands at 14° that cross in 50 frames, replayed identically in the end card.
 
-### `vre dots D --from … --to … [--color #d4fd19] [--campath campath_….json] [--exclude x,y,w,h]… --name N`
+### `capy dots D --from … --to … [--color #d4fd19] [--campath campath_….json] [--exclude x,y,w,h]… --name N`
 Small colored objects **in flight**, frame by frame: center, size and count of each object of the given color (by default the accent of the video), outside the fixed elements of the same color given by `--exclude`; in world space with `--campath`. → `probes/dots_N.json`. A width much smaller than the height signals an object seen edge-on (a coin that turns); a blob bigger than the object, a burst. To use for coins, particles and sparks: on the test video, coins described in words left 1 to 3 frames too late and in twos instead of threes.
 
-### `vre blobs D --t f476 [--world campath_….json] [--since f378] [--thin 9] [--delta 34]`
+### `capy blobs D --t f476 [--world campath_….json] [--since f378] [--thin 9] [--delta 34]`
 Map of **everything that stands out from the background**, even small, blurry or slanted: for a scatter of objects (constellation of thumbnails, cloud of icons) that `layout` cannot inventory. Gives for each object its box, its mean color, its nature (image, gray box, vivid accent); with `--world`, its coordinates in the world space of a camera trajectory; with `--since`, **the frame where it appears** (time is traced back at the place of each object, following the camera). `--thin` erases what is thinner than N pixels: go up to 7-9 to separate objects linked by wires; a higher `--delta` cuts the glows. Measured on a constellation of ≈ 100 thumbnails: 37 merged objects with the default settings, 118 distinct objects with `--thin 9 --delta 34`.
 
 Good to know: `measure` follows sharp edges; on an element drowned in a glow it falls back on the color tolerance and says so. `layout` misses very blurry media or media seen in perspective.
@@ -187,10 +187,10 @@ Details and reading of the results: `references/typography.md`.
 
 | Command | What it gives |
 |---|---|
-| `vre text D` | All the texts over time (`data/text.json`): content, frames of appearance and disappearance, box, **cap height**, color of the text and of the background, case, estimated weight, trajectory, **measured entry and exit** (fade, slide, blur, scale, typewriter and its rate), grouped styles; `viz/text_timeline.png`, crops and entry strips in `frames/text/` |
-| `vre ocr D --t f500 [--crop …] [--save]` | Reads a frame or a zone: text, box, cap height, color |
-| `vre font D --t f40 --box … --text "CASHBACK"` (or `--track t05`) | Compares the crop to the same text rendered in each available font; ranking, measurements independent of any font (weight, width, slant), verdict, comparison sheet |
-| `vre fonts-fetch` | Installs a set of free fonts in `~/.cache/vre/fonts` (network action, announced) |
+| `capy text D` | All the texts over time (`data/text.json`): content, frames of appearance and disappearance, box, **cap height**, color of the text and of the background, case, estimated weight, trajectory, **measured entry and exit** (fade, slide, blur, scale, typewriter and its rate), grouped styles; `viz/text_timeline.png`, crops and entry strips in `frames/text/` |
+| `capy ocr D --t f500 [--crop …] [--save]` | Reads a frame or a zone: text, box, cap height, color |
+| `capy font D --t f40 --box … --text "CASHBACK"` (or `--track t05`) | Compares the crop to the same text rendered in each available font; ranking, measurements independent of any font (weight, width, slant), verdict, comparison sheet |
+| `capy fonts-fetch` | Installs a set of free fonts in `~/.cache/vre/fonts` (network action, announced) |
 
 ## 7. Sound
 
@@ -198,35 +198,35 @@ Details: `references/audio.md`.
 
 | Command | What it gives |
 |---|---|
-| `vre audio D` | `data/audio.json`: levels (LUFS, peak), **tempo and grid** (beats, downbeats, bars, in seconds and in frames), key, chords and bass per bar, rhythmic pattern, sections, salient **events** (impact, whoosh, riser, click, tonal sound, dip, silence) with what grounds their classification, spectral balance, curves per video frame; `viz/audio_overview.png` and zooms |
-| `vre spectro D --from 2.0 --to 4.0` | Spectrogram and waveform of a range, annotated |
-| `vre transcribe D` | Speech → timestamped words (`data/speech.json`); says clearly when there is no voice |
-| `vre tags D` | Labels from a local model: genre, mood, instruments, and nature of each event (`data/audio_tags.json`) |
-| `vre cues D` | Editable cue sheet drawn from the analysis (`audio_cues.json`) |
-| `vre synth cue-sheet.json -o sound.wav` | Plays the cue sheet locally |
+| `capy audio D` | `data/audio.json`: levels (LUFS, peak), **tempo and grid** (beats, downbeats, bars, in seconds and in frames), key, chords and bass per bar, rhythmic pattern, sections, salient **events** (impact, whoosh, riser, click, tonal sound, dip, silence) with what grounds their classification, spectral balance, curves per video frame; `viz/audio_overview.png` and zooms |
+| `capy spectro D --from 2.0 --to 4.0` | Spectrogram and waveform of a range, annotated |
+| `capy transcribe D` | Speech → timestamped words (`data/speech.json`); says clearly when there is no voice |
+| `capy tags D` | Labels from a local model: genre, mood, instruments, and nature of each event (`data/audio_tags.json`) |
+| `capy cues D` | Editable cue sheet drawn from the analysis (`audio_cues.json`) |
+| `capy synth cue-sheet.json -o sound.wav` | Plays the cue sheet locally |
 
-### `vre assets D --name N --rect x,y,w,h [--campath campath_….json] [--from … --to …] [--width 640]`
-Extracts an **embedded medium**: its frame, given in world space, is tracked through the camera moves and rectified into a series of fixed-size images (`D/assets/N/fNNNN.jpg`, one per video frame, plus `index.json` with the visible share of the frame at each frame). What leaves the field keeps its last known image. `--still f40`: a single crop (logo). `--blobs blobs_….json`: one thumbnail per object of a `vre blobs` map, taken at the frame where it is best visible. With `--sequence` (and `--from`, `--to`, `--every`, `--pad`): a series of images per object, which keeps its appearance and its animation (`nNNN/fNNNN.jpg`, world frames in `index.json`). A frame whose coordinates start with a minus sign is written `--rect=-4280,565,793,428`. `--matte` cuts out: everything that cannot be told apart from the background (estimated on the border of each image) becomes pure black, to set the resource in "lighten" mode without a rectangle showing; `--thin N` also erases what is thinner than N px on screen (the wires that cross the frame), keeping each large shape whole. With `--blobs`, the known footprint of each object is always kept as is: without that a dark thumbnail would be eaten away and a thumbnail that fills its frame taken for the background — hence the value of surveying the objects at several moments (`blobs` at 3 or 4 frames) and keeping the widest footprint. With `--sequence`, `--width` is a ceiling: each object comes out at the largest size it reaches on screen. Extract **at every frame** (`--every 1`) everything that is animated: one frame in two is then measured as a jerky move. Overlays set on the medium (badge, glow) are part of the extracted image.
+### `capy assets D --name N --rect x,y,w,h [--campath campath_….json] [--from … --to …] [--width 640]`
+Extracts an **embedded medium**: its frame, given in world space, is tracked through the camera moves and rectified into a series of fixed-size images (`D/assets/N/fNNNN.jpg`, one per video frame, plus `index.json` with the visible share of the frame at each frame). What leaves the field keeps its last known image. `--still f40`: a single crop (logo). `--blobs blobs_….json`: one thumbnail per object of a `capy blobs` map, taken at the frame where it is best visible. With `--sequence` (and `--from`, `--to`, `--every`, `--pad`): a series of images per object, which keeps its appearance and its animation (`nNNN/fNNNN.jpg`, world frames in `index.json`). A frame whose coordinates start with a minus sign is written `--rect=-4280,565,793,428`. `--matte` cuts out: everything that cannot be told apart from the background (estimated on the border of each image) becomes pure black, to set the resource in "lighten" mode without a rectangle showing; `--thin N` also erases what is thinner than N px on screen (the wires that cross the frame), keeping each large shape whole. With `--blobs`, the known footprint of each object is always kept as is: without that a dark thumbnail would be eaten away and a thumbnail that fills its frame taken for the background — hence the value of surveying the objects at several moments (`blobs` at 3 or 4 frames) and keeping the widest footprint. With `--sequence`, `--width` is a ceiling: each object comes out at the largest size it reaches on screen. Extract **at every frame** (`--every 1`) everything that is animated: one frame in two is then measured as a jerky move. Overlays set on the medium (badge, glow) are part of the extracted image.
 
-### `vre plate D --name N [--from … --to …] [--width 240] [--exclude x,y,w,h] [--campath campath_….json]`
+### `capy plate D --name N [--from … --to …] [--width 240] [--exclude x,y,w,h] [--campath campath_….json]`
 The **background alone**, frame by frame: everything that has sharp edges (texts, cards, thumbnails, wires) is removed and the hole filled from the surrounding background; what is soft — wide glows, bands, veils, gradients — stays. → `D/assets/N/fNNNN.png` (small images to stretch over the whole screen) and `index.json`, with for each frame the filled share (`covered`: beyond 0.6 the background is mostly guessed). To use when a background resists description: on the test video, three passes of measurements had not been enough to place the glows of the title and of the end card. Limits: a soft halo around a text and a heavily smeared text stay in the background (do not redraw them on top); a blurry embedded medium has no sharp edges and leaves its color in the background — remove it outright with `--exclude x,y,w,h` (repeatable, in world space with `--campath`). Always check the extracted backgrounds on a sheet before handing them to the reproducer.
 
-### `vre media prompts.json -o folder`
+### `capy media prompts.json -o folder`
 Makes locally **substitute images** for the embedded media, from their descriptions (never from pixels of the original). Input: `{"style": "…", "items": [{"id": "lotus", "prompt": "…", "width": 768, "height": 432, "seed": 1}]}`, prompts in English. Fast diffusion model downloaded once (several GB, announced), isolated environment (`scripts/heavy/gen_media.py`). Measured on a Mac M5 16 GB: ≈ 2 s per 768 × 432 image in half precision (default setting); in full precision (`--float32` of the script), memory runs out and it takes ≈ 270 s per image. Images already made are skipped. Then animate them with a slow move and a light zoom.
 
 ## 8. Rhythm
 
-### `vre rhythm D [--events "15:title enters,79:click 1,…"]` → `data/rhythm.json`, `viz/timeline.png`
+### `capy rhythm D [--events "15:title enters,79:click 1,…"]` → `data/rhythm.json`, `viz/timeline.png`
 Crosses the visual events (cuts, transitions, pops, bursts of activity, camera starts and peaks, texts) with the music grid: share of events on a beat and on a downbeat, compared to chance; **bar-by-bar table**; sync points with the sound events; cadence. `--events` checks your own markers against the grid (gap in frames to the nearest beat and downbeat, expected by chance). `viz/timeline.png` puts everything on the same axis: color, activity, camera, sound, texts, events.
 
 The automatic verdict only sees global events; the events that carry the meaning are checked with `--events`.
 
 ## 9. Synthesis, export and transposition
 
-- `vre overview D` → `OVERVIEW.md`: all the measurements in tables, what is missing, where to look next.
-- `vre blueprint D` → `blueprint.json`: section `measured` (format, segments, colors, moves and **camera trajectories** found in `probes/`, texts, music grid, sound) refreshed at each call; sections `concept`, `tokens`, `fonts`, `components`, `scenes`, `mechanics`, `timeline`, `media`, `effects`, `priorities` created empty then kept as you fill them. Three of them have a shape that `export` can read and carries into the package: `scenes` (the space and the camera of each scene), `components` (the dimensioned elements, per scene) and `mechanics` (the animated devices as tables) — `references/export.md`, § 4. A measurement added by hand in `measured` is kept from one call to the next.
+- `capy overview D` → `OVERVIEW.md`: all the measurements in tables, what is missing, where to look next.
+- `capy blueprint D` → `blueprint.json`: section `measured` (format, segments, colors, moves and **camera trajectories** found in `probes/`, texts, music grid, sound) refreshed at each call; sections `concept`, `tokens`, `fonts`, `components`, `scenes`, `mechanics`, `timeline`, `media`, `effects`, `priorities` created empty then kept as you fill them. Three of them have a shape that `export` can read and carries into the package: `scenes` (the space and the camera of each scene), `components` (the dimensioned elements, per scene) and `mechanics` (the animated devices as tables) — `references/export.md`, § 4. A measurement added by hand in `measured` is kept from one call to the next.
 
-### `vre export D [--init] [--list] [--only bricks] [--sequence n,…] [--transpose] [--level mini|standard|full] [--assets] [--zip] [--check] [-o folder]`
+### `capy export D [--init] [--list] [--only bricks] [--sequence n,…] [--transpose] [--level mini|standard|full] [--assets] [--zip] [--check] [-o folder]`
 Condenses the analysis into a reusable package: `card.json` (the recipe, format `vre.card/1`), `CARD.md` (its summary), `prompts/reproduce.md`, and standalone modules cataloged in `index.json` — sixteen bricks in `bricks/<name>/` (theme, editing, transitions, camera, layout, mechanics, animation, style, drawing, typography, texts, music, sfx, rhythm, energy, recipe) and one folder per sequence in `sequences/NN-<role>/`. Each piece of data and each file exists in it only once, in the module it serves. What is measured comes from `data/`, from `probes/` and from `blueprint.json`; what is judged comes from `notes/export.json`, whose skeleton `--init` creates. With nothing written the export works and lists what remains to be completed.
 
 - **`layout`** says where each element is: the space of each scene (`blueprint.json` → `scenes`), the dimensioned elements (`components`), and at the keyframes the on-screen box of each element (computed through the camera of that frame) and of each text. An element whose presence the analyst has dated (`present`) appears only at the frames where it is displayed. A **dimensioned plan** per keyframe draws these boxes on the frame: open them, it is the check of the whole chain trajectory → space → dimensions.
@@ -238,7 +238,7 @@ Condenses the analysis into a reusable package: `card.json` (the recipe, format 
 
 **Consistency check.** At the end of each export the package is reread, and the command exits with an error if it contradicts itself (tempo, bar grid, sequence bounds, key moments, transitions, sound events, number repeated in a sentence), cuts a text or a table, repeats itself (same file in two places, same block copied) or refers to what it does not contain. `--check` rereads a package already written without rewriting anything. Three hints do not reject the package: a property denied here and asserted there, a range where the camera is not known, a camera described in a scene declared without camera. Limit: it sees neither a misread text, nor an offset dimension, nor a written sentence that the measurements contradict — for that one, the blind read described in `references/export.md`, § 6. See `references/export.md` and `references/transposition.md`.
 
-### `vre energy D [--against other.mp4] [--force]` → `data/energy.json`
+### `capy energy D [--against other.mp4] [--force]` → `data/energy.json`
 Two outputs, not to be confused.
 
 **The profile and the cue sheet** of the analyzed video, measured directly on the file. Profile, per sequence and per second: **activity** (change between frames, camera included), **inner life** and **live area** (what changes once the camera move is removed), **bursts per second**, share of **held frames**, **sound attacks per second**, **level** and **brightness** of the sound. Cue sheet: the **visual key moments** frame by frame with their strength (the magnitude of the change, relative to the median of the video), the sound attacks with their strength in decibels (detection works on a logarithmic scale: a faint tick counts as much as an impact; the strength tells them apart), the calm ranges, and the life in the frame second by second. It is the cue sheet that the export gives to whoever makes the video (`bricks/energy/CUE_SHEET.md`).
@@ -247,25 +247,25 @@ Two outputs, not to be confused.
 
 Limits: a key moment is an abrupt change of picture, whatever its cause; a transposition whose scenario moved an event will make it come out "missed", and it is up to the scenario to justify it. Nothing here judges motion or sound as they are perceived.
 
-### `vre kit <project folder> -o output [--copy] [--max 600]` → `INVENTORY.md`, `inventory.json`, sheets
+### `capy kit <project folder> -o output [--copy] [--max 600]` → `INVENTORY.md`, `inventory.json`, sheets
 Inventory of the resources of a product, to run on the **project folder** (repository, brand kit), not on a copy of the public website. Goes through the folder (except `node_modules`, hidden folders, build outputs) and records: animations (size, frame rate, duration, transparency, **plain background to cut out**), images, fonts (files, families declared in the style sheets and `next/font`), color variables. The versions of a same resource (source, reduced web version, still image) are grouped, the largest designated as best source. For each resource: the code files that cite it, with the most telling line (label, line of dialogue, comment), the product code before the documents; and the list of files to read first. Sheets: `sheet-animations.png` (four moments of each), `sheet-images.png`. `--copy` copies the best version of each resource into `output/resources/`.
 Limits: reads neither JSON files nor configuration files (no secrets in the inventory); the transparency of an HEVC or ProRes file comes out "to check"; the role of a resource is not guessed, it is read in the cited files; a very short or very common file name brings back unrelated citations.
 
-### `vre cutout <video or image on a plain background> -o folder [--height N] [--outline "#hex"] [--outline-px R] [--keep-last]` → `000.png …`, `check.png`, `cutout.json`
+### `capy cutout <video or image on a plain background> -o folder [--height N] [--outline "#hex"] [--outline-px R] [--keep-last]` → `000.png …`, `check.png`, `cutout.json`
 Cuts out a subject shot on a plain background (blue, green, magenta, orange…) into a transparent PNG series, at the frame rate of the source. The background is read on the border of each image; for a saturated background, what keeps its tint is removed even if a little lighter or darker (gradient, compression noise); color spill on the edge is corrected; isolated crumbs are removed; all images are cropped to the same frame. A loop is recognized (the animation moves away from its first image then comes back to it) and its last image, which repeats the first, is removed. `--outline` adds a colored outline around the silhouette, for a dark line drawing meant for a dark background.
 Always open `check.png`: the edge is judged there on a dark background and on a light background. Limits: refuses an image whose border is not plain; a subject that carries the color of the background, or a nearby tint, gets holes (the key removes, everywhere in the image, what is less than 70 levels from the background color, and partly up to 120: an ochre fur on a light green falls into it); cast shadows and semi-transparent objects (glass, smoke) are not kept.
 
-### `vre list [all|analyses|exports|videos] [name] [--root R] [--all] [--json]`
+### `capy list [all|analyses|exports|videos] [name] [--root R] [--all] [--json]`
 
 What is already there, every path absolute. Looks in `<root>/capy-motion/` (`analyses/`, `reproductions/`, `transpositions/`) and in the older layout (`<root>/analyses`, `reproductions`, `transpositions`, `declinaisons`). For each analysis: its format and duration, its title, whether the blueprint and the analysis are written, and each export package (`export/`, `export.zip`, `export-selection`, `export-transposition`) with its size. For each production: reproduction or transposition, the analysis it comes from and its prompt (from `remake.json`), the 3 most recent video files of `out/` (`--all` for every one) and its GIFs. `name` keeps the entries whose name contains it. `--json` for a script.
 
-### `vre remake <source> [prompt…] [--product folder] [--name N] [--root R] [-o folder] [--force]` → `BRIEF.md`, `NEXT.md`, `remake.json`
+### `capy remake <source> [prompt…] [--product folder] [--name N] [--root R] [-o folder] [--force]` → `BRIEF.md`, `NEXT.md`, `remake.json`
 
 The way back. `source` is the name of an analysis (searched in `<root>/capy-motion/analyses`, then in an older `<root>/analyses`, exact name or a unique part of it), or the path of an analysis folder, of an export package, of a transposition package or of an `export.zip` (if the zip or the package sits inside an analysis folder, that analysis is used). **Without a prompt: a reproduction** in `./capy-motion/reproductions/<name>/`: `BLUEPRINT.md` and `blueprint.json` (or the export package in `package/`), the fonts the blueprint names when `fonts-fetch` has them, the resynthesized soundtrack if there is one, and the clean-room brief filled at the video's format. **With a prompt: a transposition** in `./capy-motion/transpositions/<name>/` (name taken from the site the prompt names, otherwise from its words): `modules/` (`export --transpose`), `PROMPT.md` (the prompt word for word, the sites and folders it names, a section for the facts gathered), `BRIEF.md` for whoever makes the video (it delivers `out/video.mp4` and `out/timing.json`, the frame of every event, for placing sound afterwards), and `product/` with `--product` (`kit --copy`). Both get the render engine and `NEXT.md`. It prepares only: the scenario, the making and the review are the steps of `references/transposition.md` and `references/reproduction.md`. A transposition needs the analysis (or a `--transpose` package): an export package alone carries the story of the reference.
 
 ## 10. Fidelity and review
 
-### `vre compare D <reproduction.mp4 | analysis folder> [--name round-1]`
+### `capy compare D <reproduction.mp4 | analysis folder> [--name round-1]`
 Analyzes the reproduction with the same tools and compares: format, structure (boundaries within ± 3 frames), visual rhythm (correlation of the activity curves, best offset), camera, color (ΔE), layout frame by frame and per segment, text, sound. Writes `D/compare/<name>/`: `compare.json`, `COMPARE.md`, sheets `side_by_side_*.png` (each pair: original on the left, reproduction on the right, at the same moment), `side_by_side.mp4` (original on top), `least_faithful_frames.png` (the 12 worst pairs: start there). Reading the scores: `references/reproduction.md`, § 5.
 
 If the reproduction file has changed since the last comparison made under the same `--name`, it is analyzed again (previously the old analysis was reused without saying anything, and the previous render was compared).
@@ -279,7 +279,7 @@ The **exhaustive check** displayed at the end covers the whole duration, without
 
 `details_full_resolution_*.png` shows the center of the frame in real pixels at a dozen moments: outlines, glows, wires, small objects — what the thumbnails hide. `--all-frames` also makes `all_frames_NN.png`: all the frames, in pairs, 40 pairs per sheet. It is the way to "watch" the reproduction frame by frame; preferably to hand to a fresh agent that flags the pairs that differ.
 
-### `vre review D <video> [-o folder] [--label TRIAL] [--no-video] [--open]` → `index.html`, `REVIEW.md`, `side-by-side.mp4`, `sheets/`
+### `capy review D <video> [-o folder] [--label TRIAL] [--no-video] [--open]` → `index.html`, `REVIEW.md`, `side-by-side.mp4`, `sheets/`
 **The review kit** of a made video (transposition, reproduction, new pass) against the reference analysis `D`. You do not see motion and you do not hear sound: this command makes the energy measurement (the same as `energy --against`, written to the same place), then prepares the judgment of the person who can watch and listen, so that it is quick and comes back to you precise. Ten seconds for 22 s in 1080p.
 
 - `side-by-side.mp4`: the reference on the left, the reviewed video on the right, synchronized frame by frame over the duration of the reference, the frame number of each under its half (nothing is written on the picture). Sound of the reviewed video; `side-by-side_reference-sound.mp4` carries the same picture with the sound of the reference. A keyframe every half second: playback jumps and steps frame by frame without waiting.
@@ -292,7 +292,7 @@ What is listed "to review": a key moment of the reference missed, or found but t
 
 Limits, to tell the person: the kit **locates** the gaps, it scores nothing and does not say whether the video is a success. A measured gap may not show, and an obvious defect (a character that slides, a badly synced sound, a text unreadable in motion) may leave no trace in the measurement: that is why the page asks for an overall judgment. A key moment moved on purpose by the scenario comes out "missed". Sound hits compare moments, not timbres. A video of another frame rate or another duration is brought to the scale of the reference (and its sound stretched accordingly in the side-by-side video); if its frame rate was obtained by duplicating frames, the measurement reads as many extra jolts there. The page was checked in a Chromium-family browser; elsewhere, frame-by-frame stepping may be less precise.
 
-### `vre selftest [--keep folder] [--skip-text]`
+### `capy selftest [--keep folder] [--skip-text]`
 Makes a synthetic video whose ground truth is known (two cuts, a ×1.6 zoom, an 800 px pan, a text fading in, clicks at 120 BPM), analyzes it and compares. Serves to check an installation and to quantify the precision of the tools. It also checks, on the same video, `dots` (colored object found in its place), `glow` (no flash on a card without glow), `plate` (an element with sharp edges is removed from the background), `bands`, `export` (card in the right format, each prompt present only once, transposition package without meter; a square dimensioned in the world of a measured trajectory must land at 480,200 320×320 after the zoom, within 8 pixels, and its dimension line must be drawn on the plan; the camera coverage must distinguish declared screen space, measured trajectory and scene without measurement; a mechanic table and a description of more than 300 characters must come out whole; the four packages made pass the consistency check, and six defects planted in a copy are each found by their rule; the final fade is dated from f286 to f297, where the light really drops), `energy` (the two cuts come out as key moments, the video finds itself), `kit` and `cutout` on a fake product, `stills`, and `review`: the kit of a video reviewed against itself flags nothing; that of a variant frozen for thirty frames must find the freeze, the missed key moment and the extra jolt, each with its sheet; a second review in the same folder must build the table of passes. A second clip serves `pieces`: a scenery that slides by 200 px, a banner fixed on screen that opens, a label that grows and overshoots its size, an arm that rotates by ±20° around a known pivot, a cloth that ripples, a card that enters through the edge, a disc fading in, a square that changes tint. Measured: the slide at 200 px, the pivot within 1 px, the two loops to the frame, the angle at 39° for 38, the entry dates within 1 to 3 frames; the curve of the label, frame by frame, within 0.01 or 0.02 (0.29 0.43 0.57 0.71 0.83 0.97 1.11 for 0.30 0.43 0.57 0.70 0.83 0.97 1.10), its peak and its stop to the frame.
 
 ## 11. Dependencies and computing time

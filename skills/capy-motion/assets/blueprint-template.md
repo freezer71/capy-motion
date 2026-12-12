@@ -23,7 +23,7 @@ This document is enough, with `blueprint.json`, to remake the video **without ev
 |---|---|---|---|
 | 1. … | f… → f… | … | … |
 
-Events synced on a downbeat: [list "event (frame, bar)", from `vre rhythm --events`].
+Events synced on a downbeat: [list "event (frame, bar)", from `capy rhythm --events`].
 
 ## 2. Visual system
 
@@ -38,7 +38,7 @@ Events synced on a downbeat: [list "event (frame, bar)", from `vre rhythm --even
 [One sentence on the balance: high or low key, share of the accent in the frame.]
 
 ### 2.2 Typography
-| Role | Probable original font | Closest available (`vre font`) | Weight | Case |
+| Role | Probable original font | Closest available (`capy font`) | Weight | Case |
 |---|---|---|---|---|
 | Headings | … | … | … | … |
 | Body text / interface | … | … | … | … |
@@ -58,7 +58,7 @@ For each recurring element, in its space:
 
 ### 3.1 Surveyed tableaux
 
-One tableau per shot and per state of a long take, surveyed in full with `vre regions` then `vre layers` (`references/study-method.md`, § 5). The blueprint gives the list; the detail is in `tableaux/<name>/CARD.md`, with a plan per layer, a detail per element and the vector drawing of the tableau (`drawing.svg`, the starting point for whoever must redo it).
+One tableau per shot and per state of a long take, surveyed in full with `capy regions` then `capy layers` (`references/study-method.md`, § 5). The blueprint gives the list; the detail is in `tableaux/<name>/CARD.md`, with a plan per layer, a detail per element and the vector drawing of the tableau (`drawing.svg`, the starting point for whoever must redo it).
 
 | Tableau | Frame | Family | Layers (from farthest to nearest) | Elements | Range where it holds |
 |---|---|---|---|---|---|

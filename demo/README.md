@@ -10,7 +10,7 @@ Nobody who drew the right-hand side ever saw the left-hand side.
 
 1. **Analysis.** Three agents (Claude Opus 5.5), one per third of the film, followed the skill's instructions: extraction, frame-by-frame study, reproduction blueprint. 58 minutes of agent time in all, 321 tool calls.
 2. **Reproduction.** Three other agents (Claude Opus 5.5), one after the other, remade the film from the three blueprints alone. Strict clean room: no frame, no crop and no asset from the original, only the blueprint files and the render engine. 41 minutes, 181 tool calls, none of them outside the clean-room folder.
-3. **Comparison.** `vre compare`, the skill's own tool, on the two files.
+3. **Comparison.** `capy compare`, the skill's own tool, on the two files.
 
 This is a **first pass**: nobody corrected a blueprint and nobody retouched the reproduction. The six agents used about $33 of model usage at API prices (22.50 for the analysis, 10.50 for the reproduction).
 
@@ -35,7 +35,7 @@ Two findings the tools could not give on their own, and that the agents had to e
 
 ## The numbers
 
-From [`COMPARE.md`](COMPARE.md), written by `vre compare`:
+From [`COMPARE.md`](COMPARE.md), written by `capy compare`:
 
 | Dimension | Score | What was measured |
 |---|---|---|
@@ -75,14 +75,14 @@ Each reproducing agent lists everything it had to guess: [part 1](REPRODUCER-NOT
 
 The analysis agents worked around these with other commands and small scripts of their own, but they are real defects:
 
-- `vre motion` reported a shaky camera, zooms up to ×114 and rotations. There is no camera: the shapes move, the background is fixed.
-- `vre shots` reported hard cuts where shapes move fast. The film is one continuous take.
-- `vre color` reported no darkening of the edges, on a film whose background is a strong radial gradient.
-- `vre align`, the tool meant to settle camera questions, gave a meaningless answer or none on these nearly empty frames.
-- `vre tableaux` picked frames in the middle of a move as "held" frames, and missed real ones.
-- `vre pieces` inherited the false camera and gave wrong exit verdicts.
+- `capy motion` reported a shaky camera, zooms up to ×114 and rotations. There is no camera: the shapes move, the background is fixed.
+- `capy shots` reported hard cuts where shapes move fast. The film is one continuous take.
+- `capy color` reported no darkening of the edges, on a film whose background is a strong radial gradient.
+- `capy align`, the tool meant to settle camera questions, gave a meaningless answer or none on these nearly empty frames.
+- `capy tableaux` picked frames in the middle of a move as "held" frames, and missed real ones.
+- `capy pieces` inherited the false camera and gave wrong exit verdicts.
 - No command gives the angle of a radial figure frame by frame; the agents wrote their own.
-- `vre audio` fails on a file without sound, and `vre all` still exits as a success.
+- `capy audio` fails on a file without sound, and `capy all` still exits as a success.
 
 ## What this demo does not show
 

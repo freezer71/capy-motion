@@ -4,7 +4,7 @@
 # ///
 """Speech → text with word-by-word timestamps, locally (Parakeet TDT on MLX, Apple Silicon).
 
-Launched by `vre transcribe`. Writes a raw JSON: text, words {w, t0, t1, conf}, sentences.
+Launched by `capy transcribe`. Writes a raw JSON: text, words {w, t0, t1, conf}, sentences.
 On music without voice, Parakeet usually returns an empty text: that is the intended behavior.
 """
 import argparse

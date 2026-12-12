@@ -1,6 +1,6 @@
 {
  "measured": {
-  "_note": "Section produced by `vre blueprint` from the measurements: do not edit by hand, run the command again.",
+  "_note": "Section produced by `capy blueprint` from the measurements: do not edit by hand, run the command again.",
   "format": {
    "width": 1280,
    "height": 720,
@@ -249,7 +249,7 @@
   ]
  },
  "fonts": {
-  "_note": "no text in the video (vre text: 0 track; no text seen on any strip)"
+  "_note": "no text in the video (capy text: 0 track; no text seen on any strip)"
  },
  "components": {
   "row": {
@@ -332,7 +332,7 @@
       148
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (-1,-1) magenta hairline hatch \\": {
     "center": [
@@ -351,7 +351,7 @@
       137
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (0,-2) blue solid": {
     "center": [
@@ -370,7 +370,7 @@
       124
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (1,-1) magenta framed": {
     "center": [
@@ -389,7 +389,7 @@
       156
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (3,-1) magenta solid": {
     "center": [
@@ -408,7 +408,7 @@
       143
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (-4,0) blue framed": {
     "center": [
@@ -427,7 +427,7 @@
       133
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (-2,0) blue thin hatch /": {
     "center": [
@@ -446,7 +446,7 @@
       155
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (0,0) blue frame, white inside": {
     "center": [
@@ -465,7 +465,7 @@
       157
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (2,0) blue thick hatch \\": {
     "center": [
@@ -484,7 +484,7 @@
       158
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (-3,1) magenta outline": {
     "center": [
@@ -503,7 +503,7 @@
       127
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (-1,1) magenta target": {
     "center": [
@@ -522,7 +522,7 @@
       160
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (1,1) magenta thin hatch /": {
     "center": [
@@ -541,7 +541,7 @@
       148
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (3,1) magenta horizontal stripes": {
     "center": [
@@ -560,7 +560,7 @@
       141
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (0,2) blue multi-outline": {
     "center": [
@@ -579,7 +579,7 @@
       136
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    },
    "cell (4,2) blue target": {
     "center": [
@@ -598,7 +598,7 @@
       130
      ]
     ],
-    "_present_note": "settled in this cell (arrival end -> exit start), vre watch"
+    "_present_note": "settled in this cell (arrival end -> exit start), capy watch"
    }
   },
   "square": {
@@ -706,7 +706,7 @@
    "from": 56,
    "to": 156,
    "space": "screen",
-   "camera": "no camera: align f90..f158 -> f118 is the identity; the 'zoom x1.087 f150-f169' of vre motion is tiles leaving",
+   "camera": "no camera: align f90..f158 -> f118 is the identity; the 'zoom x1.087 f150-f169' of capy motion is tiles leaving",
    "keyframes": [
     104,
     118,
@@ -742,7 +742,7 @@
    "from": 239,
    "to": 263,
    "space": "screen",
-   "camera": "no camera: the 'landing zoom x1.571 f244-f256' of vre motion is the target growing",
+   "camera": "no camera: the 'landing zoom x1.571 f244-f256' of capy motion is the target growing",
    "keyframes": [
     245,
     263
@@ -802,7 +802,7 @@
        "{\"stripe_height\": 3.5, \"period\": 18.75, \"phase\": \"stripe centres y = 371.5 + 18.75 n (f118, x=1097)\", \"between\": \"bg\"}"
       ]
      ],
-     "source": "vre profile rows y=220/373/525/678 at f118 and y=373 at f52; zoom_f0118_6.png for orientations"
+     "source": "capy profile rows y=220/373/525/678 at f118 and y=373 at f52; zoom_f0118_6.png for orientations"
     }
    ]
   },
@@ -841,7 +841,7 @@
        1.0
       ]
      ],
-     "source": "vre profile, vertical through each apex, every frame (notes/study.md)"
+     "source": "capy profile, vertical through each apex, every frame (notes/study.md)"
     },
     {
      "title": "Order of the folds",
@@ -924,7 +924,7 @@
        "down"
       ]
      ],
-     "source": "vre profile per frame (k=13 read on the strip s1_a)"
+     "source": "capy profile per frame (k=13 read on the strip s1_a)"
     }
    ]
   },
@@ -956,7 +956,7 @@
        1.0
       ]
      ],
-     "source": "profile half-widths of (0,0) f72-f77 and (-3,-1) f98-f103; vre ease: easeInOutQuad, cubic-bezier(0.459,-0.036,0.514,1.114)"
+     "source": "profile half-widths of (0,0) f72-f77 and (-3,-1) f98-f103; capy ease: easeInOutQuad, cubic-bezier(0.459,-0.036,0.514,1.114)"
     }
    ]
   },
@@ -966,7 +966,7 @@
    "scene": "lattice",
    "from": 1,
    "to": 175,
-   "principle": "cells (a,b), centre (640+152.5a, 373+152.5b), a+b even. Each tile is born (fold, pop or wipe), gets its decoration grown from its centre, may jump to another cell, then leaves the frame in a straight line with an accelerating move. Dates: vre watch on each cell (arrive/leave windows), directions observed on every-frame strips.",
+   "principle": "cells (a,b), centre (640+152.5a, 373+152.5b), a+b even. Each tile is born (fold, pop or wipe), gets its decoration grown from its centre, may jump to another cell, then leaves the frame in a straight line with an accelerating move. Dates: capy watch on each cell (arrive/leave windows), directions observed on every-frame strips.",
    "counts": {
     "tiles": 15,
     "cells filled at f118": 15,
@@ -1355,7 +1355,7 @@
        456
       ]
      ],
-     "source": "vre profile vertical, every frame"
+     "source": "capy profile vertical, every frame"
     }
    ]
   },
