@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import math
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -718,6 +719,29 @@ def cmd_selftest(args):
                f"sheet tool {'delivered' if (tr_dir / 'tools' / 'sheet.py').exists() else 'missing'}") if ok else f"error ({err})",
               ok and "{{" in scen and f"f{CUTS[0]}" in scen and (en / "CUE_SHEET.md").exists() and not list(tr_dir.rglob("check_energy.py"))
               and not {"theme", "texts", "editing", "recipe"} & set(bricks) and not (tr_dir / "sequences").exists() and (tr_dir / "tools" / "sheet.py").exists())
+        # make: the way back, from the analysis to a production folder (a transposition with a prompt, a reproduction without)
+        mk = tmp / "make-transposition"
+        shutil.rmtree(mk, ignore_errors=True)
+        ok, err = quiet(["make", str(wd_path), "a", "video", "for", "https://example.com", "about", "booking", "-o", str(mk)])
+        mj = json.loads((mk / "make.json").read_text(encoding="utf-8")) if ok and (mk / "make.json").exists() else {}
+        brief = (mk / "BRIEF.md").read_text(encoding="utf-8") if (mk / "BRIEF.md").exists() else ""
+        prm = (mk / "PROMPT.md").read_text(encoding="utf-8") if (mk / "PROMPT.md").exists() else ""
+        mr = tmp / "make-reproduction"
+        shutil.rmtree(mr, ignore_errors=True)
+        made_bp = not (wd_path / "BLUEPRINT.md").exists()
+        if made_bp:
+            (wd_path / "BLUEPRINT.md").write_text("# Blueprint (selftest)\n", encoding="utf-8")
+        ok2, err2 = quiet(["make", str(wd_path), "-o", str(mr)])
+        if made_bp:
+            (wd_path / "BLUEPRINT.md").unlink()
+        rbrief = (mr / "BRIEF.md").read_text(encoding="utf-8") if (mr / "BRIEF.md").exists() else ""
+        check("way back (make)", "with a prompt: scenario to fill, prompt kept with its site, brief at the video's format; without: blueprint and clean-room brief",
+              (f"transposition: {mj.get('mode')}, scenario {'present' if (mk / 'modules' / 'SCENARIO.md').exists() else 'missing'}, "
+               f"site {'noted' if 'https://example.com' in prm else 'missing'}; reproduction: {'blueprint and brief' if (mr / 'BLUEPRINT.md').exists() and rbrief else 'missing'}")
+              if ok and ok2 else f"error ({err or err2})",
+              ok and ok2 and mj.get("mode") == "transpose" and (mk / "modules" / "SCENARIO.md").exists() and "https://example.com" in prm
+              and f"exactly {N} frames" in brief and "{{" not in brief and (mk / "render.mjs").exists()
+              and (mr / "BLUEPRINT.md").exists() and (mr / "render.mjs").exists() and f"exactly {N} frames" in rbrief and "[" + "number]" not in rbrief)
     except Exception as e:
         check("energy and transposition", "without error", f"error: {e}", False)
 

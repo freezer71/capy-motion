@@ -80,7 +80,7 @@ npx skills add freezer71/capy-motion -g                   # for every project (u
 npx skills add freezer71/capy-motion -g -a claude-code    # for Claude Code only
 ```
 
-Then open a new session of your agent: the skill `capy-motion` is in its list.
+Then open a new session of your agent: the skills `capy-motion` and `capy-motion-make` are in its list. `capy-motion-make` needs `capy-motion` next to it (it uses its toolbox): install both.
 
 ### By hand
 
@@ -88,6 +88,7 @@ Then open a new session of your agent: the skill `capy-motion` is in its list.
 git clone https://github.com/freezer71/capy-motion.git
 mkdir -p ~/.claude/skills
 ln -s "$PWD/capy-motion/skills/capy-motion" ~/.claude/skills/capy-motion
+ln -s "$PWD/capy-motion/skills/capy-motion-make" ~/.claude/skills/capy-motion-make
 ```
 
 ### Check
@@ -96,15 +97,15 @@ ln -s "$PWD/capy-motion/skills/capy-motion" ~/.claude/skills/capy-motion
 ~/.claude/skills/capy-motion/scripts/vre.sh selftest
 ```
 
-The first call installs Python 3.12 and the dependencies into the skill's `scripts/.venv` (about 460 MB); `uv` also keeps its downloads in its own cache. The self-test then builds a synthetic video whose truth is known, analyzes it and compares: it must end on `53/53 checks passed`. It takes about a minute, plus the installation time the first time.
+The first call installs Python 3.12 and the dependencies into the skill's `scripts/.venv` (about 460 MB); `uv` also keeps its downloads in its own cache. The self-test then builds a synthetic video whose truth is known, analyzes it and compares: it must end on `54/54 checks passed`. It takes about a minute, plus the installation time the first time.
 
 For a project-level install, the path is `.claude/skills/capy-motion/scripts/vre.sh`.
 
 ### Remove
 
 ```bash
-npx skills remove capy-motion              # when installed with npx skills
-rm ~/.claude/skills/capy-motion            # when linked by hand (the link only)
+npx skills remove capy-motion capy-motion-make   # when installed with npx skills
+rm ~/.claude/skills/capy-motion ~/.claude/skills/capy-motion-make   # when linked by hand (the links only)
 rm -rf ~/.cache/vre                        # the fonts downloaded by vre fonts-fetch
 ```
 
@@ -129,6 +130,24 @@ Ask in your own words, or call the skill by name:
 
 A full study is long: extracting a 20-second video takes a few minutes, the frame-by-frame study and the writing much longer. For a precise question, one measurement is often enough.
 
+### The way back: make a video from a package
+
+`capy-motion-make`, the second skill of the repository, goes the other way: from a video already taken apart, a new one.
+
+```
+/capy-motion-make <package> [prompt]
+```
+
+The package is the name of an analysis (`launch-film`) or the full path of an analysis folder, an export folder or an `export.zip`. The prompt is whatever you want the new video to be about.
+
+```
+/capy-motion-make launch-film
+/capy-motion-make launch-film a video for https://example.com that shows how the booking works, brand assets in ~/work/example-brand
+```
+
+- **No prompt**: the same video, remade from its blueprint by an agent that never sees the original, then compared to it.
+- **With a prompt**: it reads the sites and folders you name, writes a scenario on your subject with the reference's motion, rhythm and transitions, and **stops for your approval**. Once you say go, an agent that never sees the reference makes the video, and you get the side-by-side review kit to judge it.
+
 ### By hand
 
 The toolbox also works on its own. Run it from the folder where you want to keep your analyses:
@@ -136,12 +155,13 @@ The toolbox also works on its own. Run it from the folder where you want to keep
 ```bash
 VRE=~/.claude/skills/capy-motion/scripts/vre.sh
 
-$VRE --help                          # the 54 commands
+$VRE --help                          # the 55 commands
 $VRE <command> --help                # the options of one command
 $VRE all "<link or file>"            # full extraction → ./analyses/<name>/
 $VRE strip analyses/<name> --from f60 --to f84     # an animation, frame by frame
 $VRE export analyses/<name> --zip    # the reusable package → analyses/<name>/export/
 $VRE review analyses/<name> my-video.mp4 --open    # your video against the reference, side by side
+$VRE make <name> "a video for my site…"             # the way back: a production folder (scenario to fill, brief)
 ```
 
 Every command is detailed in [`skills/capy-motion/references/tools.md`](skills/capy-motion/references/tools.md).
@@ -195,11 +215,12 @@ Everything runs locally. The network is only used to download the video, free fo
 
 ```
 capy-motion/                  the repository
-├── skills/capy-motion/       the skill
-│   ├── SKILL.md              the instructions the agent reads: the seven-step method, the table of tools
+├── skills/capy-motion/       the skill that takes a video apart
+│   ├── SKILL.md              the instructions the agent reads: the method, the table of tools
 │   ├── references/           tools, study method, typography, sound, analysis grid, reproduction, export, transposition, vocabulary
 │   ├── assets/               blueprint and analysis templates, briefs, render engine, review page
 │   └── scripts/              the toolbox: vre.sh (launcher), vre/ (Python package), heavy/ (heavy tools, isolated)
+├── skills/capy-motion-make/  the way back: from a package and a prompt, a new video (uses the toolbox above)
 ├── demo/                     a whole film taken apart and remade: blueprints, comparison, what went wrong
 ├── brand/                    the logo, the colors, the banners (see brand/BRAND.md)
 └── README.md
