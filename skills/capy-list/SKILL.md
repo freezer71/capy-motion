@@ -1,6 +1,6 @@
 ---
 name: capy-list
-description: Capy List — shows what Capy Motion already has on this machine: the videos taken apart (analyses), their export packages (export/, export.zip, selections, transposition packages) and the videos made from them (reproductions, transpositions), each with its absolute path, size and format. Use it whenever the user asks what has been analyzed or exported, where an export is, which videos were made, says "/capy-list", "list my exports", "where are my analyses?", "quels films j'ai exportés ?", "liste les exports", "où est l'export de …", even if they do not name the skill. Requires the capy-motion skill installed next to it.
+description: Capy List — shows what Capy Motion already has on this machine — the videos taken apart (analyses), their export packages (export/, export.zip, selections, transposition packages) and the videos made from them (reproductions, transpositions), each with its absolute path, size and format. Use it whenever the user asks what has been analyzed or exported, where an export is, which videos were made, says "/capy-list", "list my exports", "where are my analyses?", "quels films j'ai exportés ?", "liste les exports", "où est l'export de …", even if they do not name the skill. Requires the capy-motion skill installed next to it.
 ---
 
 # Capy List — what is already there
