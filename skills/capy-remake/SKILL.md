@@ -12,14 +12,14 @@ description: Capy Remake — the way back of Capy Motion. From a video already t
 /capy-remake                      # no argument: what is there to start from
 ```
 
-- `<package>`: the name of an analysis (`launch-film`, searched in `./capy-motion/analyses/`, then in an older `./analyses/`), or the full path of an analysis folder, of an export package (`…/export`, `…/export-transposition`) or of an `export.zip`.
+- `<package>`: the name of an analysis (`launch-film`, searched in `~/capy-motion/analyses/`, then in `./capy-motion/analyses/` and an older `./analyses/` of the current folder), or the full path of an analysis folder, of an export package (`…/export`, `…/export-transposition`) or of an `export.zip`.
 - `[prompt]`: what the new video is about, in the user's words. It may name a site to read, a project folder to take the logo and colors from, a tone, a length. **No prompt: a reproduction of the same video.**
 
 Examples:
 
 ```
 /capy-remake launch-film
-/capy-remake /Users/me/videos/capy-motion/analyses/launch-film/export.zip
+/capy-remake /Users/me/capy-motion/analyses/launch-film/export.zip
 /capy-remake launch-film a video for https://example.com that shows how the booking works, assets in ~/work/example-brand
 ```
 
@@ -46,7 +46,7 @@ Split the arguments: the first is the package, the rest is the prompt, kept word
 $CAPY remake <package> <prompt…> [--product <folder>] [-o <folder>]
 ```
 
-It finds the package, then writes the production folder (`./capy-motion/transpositions/<name>/` with a prompt, `./capy-motion/reproductions/<name>/` without): the render engine, the brief for whoever makes the video (`BRIEF.md`), `NEXT.md` (the steps left), and
+It finds the package, then writes the production folder (`~/capy-motion/transpositions/<name>/` with a prompt, `~/capy-motion/reproductions/<name>/` without; `--here` puts it in `./capy-motion/` of the current folder): the render engine, the brief for whoever makes the video (`BRIEF.md`), `NEXT.md` (the steps left), and
 
 - **reproduction**: the blueprint (`BLUEPRINT.md`, `blueprint.json`, or the export package in `package/`), the fonts it names, the resynthesized sound if there is one;
 - **transposition**: `modules/` (the bricks that do not depend on the subject, and `SCENARIO.md` to fill), `PROMPT.md` (the prompt, the sites and folders it names), `product/` if a folder was given.

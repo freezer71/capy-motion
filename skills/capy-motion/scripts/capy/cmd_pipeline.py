@@ -27,7 +27,8 @@ STEPS = [
 def register(sub):
     p = sub.add_parser("all", help="full automatic extraction: ingest → shots → sheets → keyframes → motion → color → audio → text → rhythm → overview")
     p.add_argument("source", help="URL, video file, or existing analysis folder")
-    p.add_argument("-o", "--out", default="capy-motion/analyses", help="root folder of the analyses (default: ./capy-motion/analyses)")
+    p.add_argument("-o", "--out", help="root folder of the analyses (default: ~/capy-motion/analyses, or $CAPY_HOME/analyses)")
+    p.add_argument("--here", action="store_true", help="keeps the analysis in ./capy-motion/analyses of the current folder")
     p.add_argument("--name", help="name of the analysis folder")
     p.add_argument("--workdir", help="exact analysis folder")
     p.add_argument("--force", action="store_true", help="redo the steps already done")
@@ -58,7 +59,7 @@ def cmd_all(args):
     if src.is_dir() and (src / "meta.json").exists():
         wd = Workdir(src)
     else:
-        argv = ["ingest", args.source, "-o", args.out]
+        argv = ["ingest", args.source] + (["-o", args.out] if args.out else []) + (["--here"] if args.here else [])
         if args.name:
             argv += ["--name", args.name]
         if args.workdir:

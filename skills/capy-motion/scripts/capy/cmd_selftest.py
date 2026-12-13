@@ -6,6 +6,7 @@ tools (is a cut dated to the exact frame? is a ×1.6 zoom measured as ×1.6?).
 from __future__ import annotations
 
 import json
+import os
 import math
 import shutil
 import subprocess
@@ -742,10 +743,10 @@ def cmd_selftest(args):
               ok and ok2 and mj.get("mode") == "transpose" and (mk / "modules" / "SCENARIO.md").exists() and "https://example.com" in prm
               and f"exactly {N} frames" in brief and "{{" not in brief and (mk / "render.mjs").exists()
               and (mr / "BLUEPRINT.md").exists() and (mr / "render.mjs").exists() and f"exactly {N} frames" in rbrief and "[" + "number]" not in rbrief)
-        # list: what is there, in the ./capy-motion/ layout (analyses, their export packages, the videos made)
+        # list: what is there, in the global folder ($CAPY_HOME) and in a project's ./capy-motion/
         lr = tmp / "list-root"
         shutil.rmtree(lr, ignore_errors=True)
-        la_dir = lr / "capy-motion" / "analyses" / wd_path.name  # the analysis, with the transposition package made above inside it
+        la_dir = lr / "home" / "analyses" / wd_path.name  # the analysis, with the transposition package made above inside it
         la_dir.mkdir(parents=True)
         for n_ in ("meta.json", "data"):
             (la_dir / n_).symlink_to(wd_path / n_)
@@ -755,14 +756,19 @@ def cmd_selftest(args):
         (mk / "out").mkdir(exist_ok=True)
         (mk / "out" / "video.mp4").write_bytes(b"\0" * 10)
         buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            ok, err = run_step(parser, ["list", "--root", str(lr), "--json"])
+        old_home = os.environ.get("CAPY_HOME")
+        os.environ["CAPY_HOME"] = str(lr / "home")
+        try:
+            with contextlib.redirect_stdout(buf):
+                ok, err = run_step(parser, ["list", "--root", str(lr), "--json"])
+        finally:
+            os.environ.pop("CAPY_HOME") if old_home is None else os.environ.__setitem__("CAPY_HOME", old_home)
         try:
             lj = json.loads(buf.getvalue()) if ok else {}
         except ValueError:
             lj = {}
         la, lv = lj.get("analyses") or [], lj.get("videos") or []
-        check("what is there (list)", "the analysis with its export package, the transposition with its video",
+        check("what is there (list)", "the analysis in the global folder with its export package, the project's transposition with its video",
               f"{len(la)} analysis, {sum(len(a['exports']) for a in la)} export package(s); {len(lv)} video folder(s), "
               f"{sum(len(v['videos']) for v in lv)} video file(s)" if ok else f"error ({err})",
               ok and len(la) == 1 and [e["kind"] for e in la[0]["exports"]] == ["export-transposition"] and len(lv) == 1
@@ -1086,7 +1092,6 @@ def cmd_selftest(args):
     # Long read of a video with timestamps rounded to the millisecond (files that came from YouTube, webm remuxed to mp4):
     # ffmpeg then writes an error line for one frame in three; if nobody reads these lines, the reading freezes.
     try:
-        import os
         import threading
 
         from .common import Video

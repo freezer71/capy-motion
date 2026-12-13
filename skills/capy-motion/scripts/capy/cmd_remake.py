@@ -17,7 +17,7 @@ import shutil
 import zipfile
 from pathlib import Path
 
-from .common import die, info
+from .common import capy_home, die, info, place, places
 
 SKILL = Path(__file__).resolve().parents[2]
 RENDERER = SKILL / "assets" / "renderer"
@@ -29,14 +29,15 @@ URL = re.compile(r"https?://[^\s)>\]\"']+")
 def register(sub):
     p = sub.add_parser("remake", help="the way back: from an analysis or an export package, prepares the folder to make a video "
                                     "(no prompt: a reproduction; with a prompt: a transposition on your subject) → BRIEF.md, NEXT.md")
-    p.add_argument("source", help="name of an analysis (searched in ./capy-motion/analyses, then ./analyses), or the path of an analysis folder, "
+    p.add_argument("source", help="name of an analysis (searched in ~/capy-motion/analyses, then ./capy-motion/analyses and ./analyses), or the path of an analysis folder, "
                                   "of an export package (export/, export-transposition/) or of export.zip")
     p.add_argument("prompt", nargs="*", help="what the new video is about, in your words (URLs and folders it names are noted). "
                                              "Leave empty to reproduce the same video")
-    p.add_argument("-o", "--out", help="production folder (default: ./capy-motion/transpositions/<name> with a prompt, ./capy-motion/reproductions/<name> without)")
+    p.add_argument("-o", "--out", help="production folder (default: ~/capy-motion/transpositions/<name> with a prompt, ~/capy-motion/reproductions/<name> without)")
+    p.add_argument("--here", action="store_true", help="makes the production in ./capy-motion of the current folder")
     p.add_argument("--name", help="name of the production (default: derived from the prompt, or from the source)")
     p.add_argument("--product", help="project or brand folder of the product: its resources are inventoried into <out>/product (capy kit --copy)")
-    p.add_argument("--root", default=".", help="where to look for ./capy-motion/analyses when the source is a name (default: current folder)")
+    p.add_argument("--root", default=".", help="project folder also searched for ./capy-motion/analyses when the source is a name, after the global folder (default: current folder)")
     p.add_argument("--force", action="store_true", help="writes into a production folder that already exists")
     p.set_defaults(func=cmd_remake)
 
@@ -75,9 +76,9 @@ def _resolve(source: str, root: Path, scratch: Path):
                 f"nor a transposition package (SCENARIO.md + bricks/)")
         parent = home if _kind(home) == "analysis" else None
         return k, p, (p if k == "analysis" else parent)
-    bases = [b for b in (root.resolve() / "capy-motion" / "analyses", root.resolve() / "analyses") if b.is_dir()]  # the second: older layout
+    bases = places("analyses", root)  # the global folder, then the project folder (and its older layout)
     if not bases:
-        die(f"no folder {root.resolve() / 'capy-motion' / 'analyses'}: give the path of the analysis or of the package, or --root")
+        die(f"no folder {capy_home() / 'analyses'}: give the path of the analysis or of the package, or --root")
     cands = []
     for base in bases:
         exact = base / source
@@ -174,7 +175,7 @@ def _make(args, scratch: Path):
     kind, pkg, analysis = _resolve(args.source, root, scratch)
     src_name = (analysis or pkg).name if kind != "transposition" else (analysis.name if analysis else pkg.parent.name)
     name = args.name or (_slug(prompt, src_name) if prompt else src_name)
-    out = out_hint or (Path.cwd() / "capy-motion" / ("transpositions" if prompt else "reproductions") / name)
+    out = out_hint or (place("transpositions" if prompt else "reproductions", args.here) / name)
     if mode == "transpose" and kind == "export" and not analysis:
         die(f"{args.source} is an export package without its analysis: a transposition needs the analysis folder "
             f"(or a package made with `capy export --transpose`)")

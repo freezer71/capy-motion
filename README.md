@@ -162,20 +162,20 @@ The package is the name of an analysis (`launch-film`) or the full path of an an
 
 ### By hand
 
-The toolbox also works on its own. Run it from the folder where you want to keep your work: everything it writes goes into `./capy-motion/`.
+The toolbox also works on its own, from any folder: everything it writes goes into one folder for the whole machine, `~/capy-motion/` (set `CAPY_HOME` to put it elsewhere, or add `--here` to `all`, `ingest` or `remake` to keep a project in `./capy-motion/` of the current folder).
 
 ```bash
 CAPY=~/.claude/skills/capy-motion/scripts/capy.sh
-A=capy-motion/analyses
+A=~/capy-motion/analyses
 
 $CAPY --help                                  # the 56 commands
 $CAPY <command> --help                        # the options of one command
-$CAPY all "<link or file>"                    # full extraction → ./capy-motion/analyses/<name>/
+$CAPY all "<link or file>"                    # full extraction → ~/capy-motion/analyses/<name>/
 $CAPY strip $A/<name> --from f60 --to f84     # an animation, frame by frame
-$CAPY export $A/<name> --zip                  # the reusable package → ./capy-motion/analyses/<name>/export/
+$CAPY export $A/<name> --zip                  # the reusable package → ~/capy-motion/analyses/<name>/export/
 $CAPY review $A/<name> my-video.mp4 --open    # your video against the reference, side by side
 $CAPY list                                    # what is there: analyses, export packages, videos made, with their paths
-$CAPY remake <name> "a video for my site…"    # the way back → ./capy-motion/transpositions/<name>/
+$CAPY remake <name> "a video for my site…"    # the way back → ~/capy-motion/transpositions/<name>/
 ```
 
 Every command is detailed in [`skills/capy-motion/references/tools.md`](skills/capy-motion/references/tools.md).
@@ -201,10 +201,10 @@ The work follows seven steps, described in [`skills/capy-motion/SKILL.md`](skill
 
 ## What you get
 
-Each video has its analysis folder, in `./capy-motion/analyses/` of the folder where you run the command (the videos made from it go next to it, in `./capy-motion/reproductions/` and `./capy-motion/transpositions/`):
+Each video has its analysis folder, in `~/capy-motion/analyses/` wherever you run the command (the videos made from it go next to it, in `~/capy-motion/reproductions/` and `~/capy-motion/transpositions/`; `CAPY_HOME` moves the whole folder):
 
 ```
-capy-motion/analyses/<name>/
+~/capy-motion/analyses/<name>/
 ├── OVERVIEW.md                    summary of the measurements
 ├── BLUEPRINT.md, blueprint.json   the reproduction blueprint
 ├── ANALYSIS.md                    why it works, references, recipe

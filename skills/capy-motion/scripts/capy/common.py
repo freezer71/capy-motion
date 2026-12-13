@@ -23,6 +23,38 @@ from typing import Iterator, Sequence
 # --------------------------------------------------------------------------
 
 
+# --------------------------------------------------------------------------
+# Where things live: one folder for the whole machine
+# --------------------------------------------------------------------------
+
+KINDS = ("analyses", "reproductions", "transpositions")
+OLDER = {"transpositions": ("transpositions", "declinaisons")}  # names used in a project folder before ./capy-motion/
+
+
+def capy_home() -> Path:
+    """The folder that holds every analysis and every video made: $CAPY_HOME, or ~/capy-motion."""
+    import os
+    return Path(os.environ.get("CAPY_HOME") or Path.home() / "capy-motion").expanduser().resolve()
+
+
+def place(kind: str, here: bool = False) -> Path:
+    """Where a new analysis, reproduction or transposition goes: the global folder, or ./capy-motion with --here."""
+    return (Path.cwd() / "capy-motion" / kind).resolve() if here else capy_home() / kind
+
+
+def places(kind: str, root: Path | None = None) -> list[Path]:
+    """Where to look for existing ones: the global folder first, then <root>/capy-motion and the older
+    <root>/analyses, <root>/reproductions, <root>/transpositions (root: the current folder by default)."""
+    root = (root or Path.cwd()).expanduser().resolve()
+    cands = [capy_home() / kind, root / "capy-motion" / kind, *(root / k for k in OLDER.get(kind, (kind,)))]
+    seen, out = set(), []
+    for b in cands:
+        if b.is_dir() and b.resolve() not in seen:
+            seen.add(b.resolve())
+            out.append(b)
+    return out
+
+
 def die(msg: str, code: int = 2):
     """Stops the command with a readable message (no Python traceback)."""
     print(f"capy: error: {msg}", file=sys.stderr)

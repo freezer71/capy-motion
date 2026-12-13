@@ -30,13 +30,13 @@ If neither exists, say that `capy-motion` must be installed (`npx skills add fre
 
 ## Workflow
 
-1. Run it from the current folder, passing the user's words through (`analyses`, `exports`, `videos`, a name):
+1. Run it, passing the user's words through (`analyses`, `exports`, `videos`, a name):
 
    ```bash
    $CAPY list [analyses|exports|videos] [name]
    ```
 
-   It looks in `./capy-motion/` (and in the older `./analyses/`, `./reproductions/`, `./transpositions/`). If it finds nothing, ask once where the user ran their analyses and run it again with `--root <that folder>`. Add `--all` when the user wants every video file of a production, not only the 3 most recent.
+   It looks in the global folder `~/capy-motion/` (or `$CAPY_HOME`), where every analysis and video goes, wherever it was made; then in `./capy-motion/` of the current folder and the older `./analyses/`, `./reproductions/`, `./transpositions/`. If it finds nothing, ask once whether the user kept some work in a project folder and run it again with `--root <that folder>`. Add `--all` when the user wants every video file of a production, not only the 3 most recent.
 
 2. Show what it printed, without summarizing the paths away: every path stays **absolute and whole**, ready to copy. Group by analysis; for each one, its export packages; then the videos made. Say plainly when there is no export yet, and the command that would make one (`capy export <analysis> --zip`).
 

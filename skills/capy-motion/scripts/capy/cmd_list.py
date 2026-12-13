@@ -1,7 +1,8 @@
 """`capy list`: what is already there. The analyses, their export packages, and the videos made from them.
 
-Looks in `<root>/capy-motion/` (analyses/, reproductions/, transpositions/) and, for folders made before that
-layout, in `<root>/analyses`, `<root>/reproductions`, `<root>/transpositions` (or `declinaisons`). Every path is printed absolute,
+Looks in the global folder (`~/capy-motion/`, or `$CAPY_HOME`: analyses/, reproductions/, transpositions/), then in
+the project folder `<root>/capy-motion/` and, for folders made before that layout, `<root>/analyses`,
+`<root>/reproductions`, `<root>/transpositions` (or `declinaisons`). Every path is printed absolute,
 ready to give to `capy remake`, `capy review` or anything else.
 """
 from __future__ import annotations
@@ -9,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .common import die
+from .common import capy_home, die, places
 
 EXPORTS = ("export", "export-selection", "export-transposition")
 
@@ -20,7 +21,7 @@ def register(sub):
                    help="analyses: the videos taken apart; exports: the packages (export/, export.zip…); "
                         "videos: the reproductions and transpositions. Default: all")
     p.add_argument("name", nargs="?", help="only the entries whose name contains this")
-    p.add_argument("--root", default=".", help="folder holding ./capy-motion (default: current folder)")
+    p.add_argument("--root", default=".", help="project folder also searched, after the global ~/capy-motion (default: current folder)")
     p.add_argument("--all", action="store_true", help="every video file of a production, not only the 3 most recent")
     p.add_argument("--json", action="store_true", help="prints JSON instead of text")
     p.set_defaults(func=cmd_list)
@@ -43,11 +44,8 @@ def _read(p: Path) -> dict:
         return {}
 
 
-OLDER = {"transpositions": ("transpositions", "declinaisons")}  # names used before ./capy-motion/
-
-
 def _bases(root: Path, kind: str) -> list[Path]:
-    return [b for b in (root / "capy-motion" / kind, *(root / k for k in OLDER.get(kind, (kind,)))) if b.is_dir()]
+    return places(kind, root)
 
 
 def _analyses(root: Path) -> list[dict]:
@@ -112,7 +110,7 @@ def _dur(a: dict) -> str:
 def cmd_list(args):
     root = Path(args.root).expanduser().resolve()
     if not _bases(root, "analyses") and not _bases(root, "reproductions") and not _bases(root, "transpositions"):
-        die(f"nothing in {root / 'capy-motion'}: run `capy all <link>` here first, or give --root")
+        die(f"nothing in {capy_home()} nor in {root / 'capy-motion'}: run `capy all <link>` first, or give --root")
     keep = (lambda n: args.name.lower() in n.lower()) if args.name else (lambda n: True)
     analyses = [a for a in _analyses(root) if keep(a["name"])] if args.what in ("all", "analyses", "exports") else []
     videos = [v for v in _videos(root) if keep(v["name"])] if args.what in ("all", "videos") else []
@@ -120,7 +118,7 @@ def cmd_list(args):
         analyses = [a for a in analyses if a["exports"]]
 
     if args.json:
-        print(json.dumps({"root": str(root), "analyses": analyses, "videos": videos}, ensure_ascii=False, indent=1))
+        print(json.dumps({"home": str(capy_home()), "root": str(root), "analyses": analyses, "videos": videos}, ensure_ascii=False, indent=1))
         return
 
     if args.what in ("all", "analyses", "exports"):

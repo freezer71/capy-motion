@@ -37,8 +37,10 @@ The toolbox is in `scripts/` of this skill. A single entry point, which installs
 CAPY="<folder of this skill>/scripts/capy.sh"
 $CAPY --help                      # all the commands
 $CAPY selftest                    # checks the installation on a synthetic video with known ground truth (≈ 1 min)
-$CAPY all "https://x.com/…/status/…"   # full extraction → ./capy-motion/analyses/<name>/
+$CAPY all "https://x.com/…/status/…"   # full extraction → ~/capy-motion/analyses/<name>/
 ```
+
+Everything goes into **one folder for the whole machine**, `~/capy-motion/` (`analyses/`, `reproductions/`, `transpositions/`), whatever the current folder: `$CAPY list` and `/capy-remake <name>` find it from anywhere. `CAPY_HOME` moves it; `--here` (on `all`, `ingest`, `remake`) keeps a project in `./capy-motion/` of the current folder instead. Give the user absolute paths.
 
 Each video has its **analysis folder**: `source/` (video and metadata of the post), `data/` (measurements in JSON), `frames/` (sheets, keyframes), `viz/` (timelines, palettes, spectrograms), `probes/` (outputs of the on-demand tools), `notes/`, then the deliverables `OVERVIEW.md`, `blueprint.json`, `BLUEPRINT.md`, `ANALYSIS.md`.
 
@@ -84,10 +86,10 @@ Write `ANALYSIS.md` from `assets/analysis-template.md`, with the grid of `refere
 
 ### 5. Reproduce and compare (when asked, or to prove the blueprint)
 
-Follow `references/reproduction.md`: a `capy-motion/reproductions/<name>/` folder that contains only the blueprint, the render engine (`assets/renderer/`), the fonts and the resynthesized soundtrack (`$CAPY synth`); a fresh agent, launched with `assets/reproduction-brief.md`, which never sees the original; then
+Follow `references/reproduction.md`: a `~/capy-motion/reproductions/<name>/` folder that contains only the blueprint, the render engine (`assets/renderer/`), the fonts and the resynthesized soundtrack (`$CAPY synth`); a fresh agent, launched with `assets/reproduction-brief.md`, which never sees the original; then
 
 ```bash
-$CAPY compare <analysis folder> capy-motion/reproductions/<name>/out/reproduction.mp4
+$CAPY compare <analysis folder> ~/capy-motion/reproductions/<name>/out/reproduction.mp4
 ```
 
 A good score is not enough: read the exhaustive check, look at `details_full_resolution_*.png`, have all the frames reviewed (`compare --all-frames`) by a fresh agent, then measure the original where it diverges (`glow`, `bands`, `zoom`) and correct **the blueprint** with numbers. Start again. Two levels of proof, to be stated clearly: *strict clean room* (descriptions only, substitute media, resynthesized sound) and *with extracted resources* (`$CAPY assets` for the embedded shots, original sound track). It is long and costly: warn the user before committing to it if they did not ask for it. To look at a precise frame of the rendered file without analyzing it, `$CAPY stills`; to have it judged in playback by the user, `$CAPY review <analysis folder> <reproduction>` (step 7, review).
@@ -110,11 +112,11 @@ The package is modular: one standalone brick per dimension (transitions, camera,
 Follow `references/transposition.md`. It is not a reproduction: the story changes, only the kind of animation, the rhythm and the sound remain.
 
 ```bash
-$CAPY export <analysis folder> --transpose -o capy-motion/transpositions/<product>/modules   # the bricks without the subject, and SCENARIO.md to fill in
-$CAPY kit <project folder> -o capy-motion/transpositions/<product>/product                  # what the product owns: animations, photos, fonts, colors, where it is used
+$CAPY export <analysis folder> --transpose -o ~/capy-motion/transpositions/<product>/modules   # the bricks without the subject, and SCENARIO.md to fill in
+$CAPY kit <project folder> -o ~/capy-motion/transpositions/<product>/product                  # what the product owns: animations, photos, fonts, colors, where it is used
 $CAPY cutout <animation on a plain background> -o …                             # characters and objects cut out, frame by frame
 $CAPY stills <the delivered video> --frames 1,7,15,300-312 -o …                  # check of the scenario: the frames it names, pulled from the final file
-$CAPY review <analysis folder> <the delivered video> -o capy-motion/transpositions/<product>/review --open
+$CAPY review <analysis folder> <the delivered video> -o ~/capy-motion/transpositions/<product>/review --open
                                                                                # review: energy measurement, then the kit to have judged (side by side, sheets, page)
 ```
 

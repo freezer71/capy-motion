@@ -7,13 +7,14 @@ import shutil
 from fractions import Fraction
 from pathlib import Path
 
-from .common import Workdir, die, ffmpeg, ffprobe_json, info, load_json, need, run, save_json, tc
+from .common import Workdir, die, place, ffmpeg, ffprobe_json, info, load_json, need, run, save_json, tc
 
 
 def register(sub):
     p = sub.add_parser("ingest", help="downloads or copies a video, probes it, extracts the audio → meta.json")
     p.add_argument("source", help="URL (X, YouTube, Instagram, TikTok… anything yt-dlp can read) or path to a file")
-    p.add_argument("-o", "--out", default="capy-motion/analyses", help="root folder of the analyses (default: ./capy-motion/analyses)")
+    p.add_argument("-o", "--out", help="root folder of the analyses (default: ~/capy-motion/analyses, or $CAPY_HOME/analyses)")
+    p.add_argument("--here", action="store_true", help="keeps the analysis in ./capy-motion/analyses of the current folder")
     p.add_argument("--name", help="name of the analysis folder (default: derived from the source)")
     p.add_argument("--workdir", help="exact analysis folder (takes precedence over --out/--name)")
     p.add_argument("--max-height", type=int, default=1080, help="maximum downloaded height (0 = no limit)")
@@ -128,7 +129,7 @@ def cmd_ingest(args):
             name = _slug(f"{m.group(1)}-{m.group(2)}") if m else _slug(re.sub(r"^https?://(www\.)?", "", src))
         else:
             name = _slug(Path(src).stem)
-        wd_path = Path(args.out) / name
+        wd_path = (Path(args.out) if args.out else place("analyses", getattr(args, "here", False))) / name
     wd = Workdir(wd_path, create=True)
     sdir = wd.source_dir
     existing = [p for p in sdir.iterdir() if p.stem == "source" and p.suffix.lower() in (".mp4", ".mkv", ".webm", ".mov", ".m4v", ".avi")]
