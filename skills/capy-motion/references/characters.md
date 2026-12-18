@@ -94,13 +94,15 @@ $CAPY character style ink <folder>                 # the video → <folder>/out/
 
 | Style | Where the look comes from | What to change first |
 |---|---|---|
-| flat | `player.js`: a skeleton with key poses, limbs as `F.ribbon` with a width per joint, cloth that follows 0.05 s late | `K` (the poses), `C` (the colors) |
-| ink | `ink.js`: any species of `world`, colored as ink, then the `brush` filter; mane and tail are `hairs` | the species and its gait |
+| flat | `human.js`: a body made of joint angles; `player.js`: its poses, its drawing, cloth and braids that follow late | `KEY` (each joint over time), `C` (the colors) |
+| ink | `ink.js`: any species of `world`, colored as ink; the `lavis` filter darkens the edges and keeps the volume, `dry` streaks only the mane and the tail | the species and its gait |
 | riso | `riso.js`: four inks, halftone patterns clipped in each shape, grain on top | the person, the word, the beat `bt` |
 | paper | `paper.js`: each `sheet(…)` gets an edge, a grain and a shadow | one `sheet` per piece that should stand out |
 | pixel | `pixel.js`: drawn large, then reduced to 320 × 180 and 40 colors by the command | the sprites, written as rows of letters |
 
 - A style is a decision on the whole frame: palette, background, texture and rhythm. A filter laid on a finished scene looks like a filter.
+- **A realistic person: pose the joints, not the hands and feet.** In `human.js` a limb is `[angle, fold]` and a fold is never negative, so an elbow or a knee cannot bend backwards. Placing only hands and feet gives arms crossed on the chest and squat legs. What carries the body decides the rest: the planted foot stays locked to the floor (`carry`), in the air the hips follow a parabola, hanging from a rim the body is placed from the hand.
+- Proportions come first: about seven heads tall, legs half of the height. Then check that no arm hides the face on the strongest pose.
 - Files already in the folder are never overwritten: edit them, then run the command again.
 - These scenes are not seen by `character check`: look at consecutive frames, at the hands, the joints and the planted feet, then use `/capy-check`.
 - For a README, `scripts/light_gif.py` makes a GIF with one palette per scene and still grain.

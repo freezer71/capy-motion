@@ -20,7 +20,7 @@ SKILL = Path(__file__).resolve().parents[2]
 KIT, RENDERER = SKILL / "assets" / "characters", SKILL / "assets" / "renderer"
 ENGINE = ["engine.js", "bricks.js", "acting.js", "creature.js", "prop.js", "stage.js", "tools.mjs", "scene.html", "sheet.html"]
 OWN = ["cast.js", "scene.js"]
-STYLES = {"flat": "a basketball player dunks: flat illustration, muscles and late cloth (player.js, dunk.js)",
+STYLES = {"flat": "a basketball player dunks: flat illustration, real joint angles, braids and cloth that follow (human.js, player.js, dunk.js)",
           "ink": "a horse gallops: ink brush on rice paper (ink.js)",
           "riso": "a saxophonist plays: printed poster, halftone dots (riso.js)",
           "paper": "an elephant and its calf walk: cut paper, cast shadows (paper.js)",
