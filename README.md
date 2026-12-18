@@ -21,25 +21,47 @@ npx skills add freezer71/capy-motion
 
 ## What you can do
 
+Each example comes with a prompt to copy. A good prompt says **who**, **what happens** and **what it looks like**: the style, the colors, the light. You can also attach an image or a link and say what to take from it.
+
 ### Create characters
 
 People, animals, creatures, even objects that come to life, in the drawing style you want: flat illustration, storybook, ink brush, printed poster, cut paper, pixel art, or realistic, like a 3D animated film.
 
 <a href="showcase/characters.mp4"><img src="showcase/characters.gif" alt="Six characters in six styles: a basketball player dunks, a panda eats bamboo, an ink horse gallops, a saxophonist plays on a jazz poster, paper elephants walk, a pixel dragon breathes fire on a knight." width="100%"></a>
 
-> "A saxophonist on a vintage jazz poster, swaying to the beat."
+```text
+Use capy-motion, printed poster style (riso).
+Who: a saxophonist in a hat and dark glasses, seen from the waist up.
+Action: he sways to the beat, notes fly out of the saxophone, the letters of JAZZ jump one by one.
+Look: vintage screen-printed jazz poster. Navy, coral red, warm yellow and teal on cream paper,
+halftone dots, slightly misaligned inks, a big red sun with yellow rays behind him.
+```
 
 The realistic style sculpts the character in volume, with real light and hair drawn strand by strand. This sailor is code too: no 3D software, no photo, no video model.
 
 <a href="showcase/sailor.mp4"><img src="showcase/sailor.gif" alt="An old sailor with a white beard and a yellow raincoat looks at the sea under the snow, notices us, laughs, then waves." width="100%"></a>
 
-> "An old sailor alone by the sea. He notices us, laughs, and waves."
+```text
+Use capy-motion, realistic style (real).
+Who: an old sailor with a long white beard, navy wool hat, yellow raincoat, green boots.
+Story: alone and sad by the sea, he notices us, is surprised, laughs, then waves.
+Look: 3D animated film, not a photo. Visible skin texture, beard drawn hair by hair, snow on the wool.
+Light: warm low sun on one side, cold blue sea behind, blurred background.
+Camera: close-up on the face, then pull back to the whole body on a snowy wooden quay.
+```
 
 ### Film nature, the Earth and space
 
 Animals in their habitat, a globe to travel over, the solar system, a nebula. That is the film at the top of this page.
 
-> "Show penguins leaping out of the water, then pull back to the whole Earth."
+```text
+Use capy-motion, nature film.
+Scene: emperor penguins leap out of the water onto the ice and slide on their bellies,
+then the camera pulls back to the whole Earth.
+Look: flat illustration seen from the side, clean shapes, two or three tones per color, no outlines.
+Colors: pale blue ice, deep blue water, a low cream sun, small orange touches on the penguins.
+Sound: wind, splashes, the colony in the distance.
+```
 
 ### Borrow the rhythm of a video you like
 
@@ -47,7 +69,13 @@ Give it a link. It measures the cuts, camera, colors, fonts, text, music and tim
 
 <img src="showcase/own-story.gif" alt="A short film with an original story, built on the rhythm of another film." width="100%">
 
-> "I want the same energy, for my product."
+```text
+Use capy-motion to take this video apart: <link>
+Then use capy-remake to make one for my product: <your project folder>
+Keep: its rhythm, its transitions and its camera moves.
+Replace: the story, the words, the images and the characters.
+Look: my own colors, fonts and logo, taken from the folder, and the images I attach here.
+```
 
 ## Get started
 
