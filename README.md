@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="brand/banner.png" alt="Capy Motion, a motion framework for coding agents" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="brand/banner.png">
+    <img src="brand/banner.gif" alt="Capy Motion, a motion framework for coding agents. A capybara sleeps; its bubble pops, the letters jump, it opens one eye and dozes off again." width="100%">
+  </picture>
 </p>
 
 # Capy Motion

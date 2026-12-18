@@ -46,6 +46,7 @@ Computed contrast ratios: earth on meadow 9.0; cream on night 15.3; earth on cre
 | Piece | File | Size |
 |---|---|---|
 | README banner | `banner.png` (meadow), `banner-dark.png` | 1280 × 400 |
+| Animated README banner, 8 s loop | `banner.gif`, made by `animate.py` | 1280 × 400 |
 | Social preview (the repository's "Social preview" setting) | `social-preview.png` | 1280 × 640 |
 | Overview sheet | `overview.png` | 1600 × 1699 |
 
@@ -54,6 +55,7 @@ Computed contrast ratios: earth on meadow 9.0; cream on night 15.3; earth on cre
 ```bash
 skills/capy-motion/scripts/capy.sh fonts-fetch        # once: downloads the free fonts, DM Mono among them
 skills/capy-motion/scripts/.venv/bin/python3 brand/build.py
+skills/capy-motion/scripts/.venv/bin/python3 brand/animate.py     # the animated banner (needs ffmpeg)
 ```
 
 A lossless source picture placed next to it (`source/capybara.png`, 1024 × 1024) takes precedence over the JPEG file.
@@ -61,5 +63,4 @@ A lossless source picture placed next to it (`source/capybara.png`, 1024 × 1024
 ## Not done yet
 
 - No full alphabet: the lettering can only write the name.
-- No animated version of the character.
 - The source picture is a JPEG file; the edges of the cut-out would be cleaner from the original file.
