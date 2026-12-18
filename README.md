@@ -25,21 +25,9 @@ Each example comes with a prompt to copy. A good prompt says **who**, **what hap
 
 ### Create characters
 
-People, animals, creatures, even objects that come to life, in the drawing style you want: flat illustration, storybook, ink brush, printed poster, cut paper, pixel art, or realistic, like a 3D animated film.
+People, animals, creatures, even objects that come to life, in the style you want: flat illustration, storybook, ink brush, printed poster, cut paper, pixel art, or realistic, like a 3D animated film.
 
-<a href="showcase/characters.mp4"><img src="showcase/characters.gif" alt="Six characters in six styles: a basketball player dunks, a panda eats bamboo, an ink horse gallops, a saxophonist plays on a jazz poster, paper elephants walk, a pixel dragon breathes fire on a knight." width="100%"></a>
-
-```text
-Use capy-motion, printed poster style (riso).
-Who: a saxophonist in a hat and dark glasses, seen from the waist up.
-Action: he sways to the beat, notes fly out of the saxophone, the letters of JAZZ jump one by one.
-Look: vintage screen-printed jazz poster. Navy, coral red, warm yellow and teal on cream paper,
-halftone dots, slightly misaligned inks, a big red sun with yellow rays behind him.
-```
-
-The realistic style sculpts the character in volume, with real light and hair drawn strand by strand. This sailor is code too: no 3D software, no photo, no video model.
-
-<a href="showcase/sailor.mp4"><img src="showcase/sailor.gif" alt="An old sailor with a white beard and a yellow raincoat looks at the sea under the snow, notices us, laughs, then waves." width="100%"></a>
+<a href="showcase/characters.mp4"><img src="showcase/characters.gif" alt="Seven characters in seven styles: a basketball player dunks, a panda eats bamboo, an ink horse gallops, a saxophonist plays on a jazz poster, paper elephants walk, a pixel dragon breathes fire on a knight, a realistic old sailor laughs and waves." width="100%"></a>
 
 ```text
 Use capy-motion, realistic style (real).
