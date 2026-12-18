@@ -13,6 +13,4 @@
 | Mountain stream | DrTrumpet | CC0 |
 | [Cricket](https://commons.wikimedia.org/wiki/File:Acheta-domesticus-Stridulation.ogg) | Morray | CC BY 3.0 |
 
-**remake.gif**: on the left, "[Abstract Motion graphics](https://commons.wikimedia.org/wiki/File:Abstract_Motion_graphics.webm)" by I-Cheng Lee, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0); on the right, its reproduction.
-
 **own-story.gif**: original story; its motion was measured on a [launch film](https://x.com/higgsfield_ai/status/2128999630969213057).

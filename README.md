@@ -32,19 +32,9 @@ Animals in their habitat, a globe to travel over, the solar system, a nebula. Th
 
 > "Show penguins leaping out of the water, then pull back to the whole Earth."
 
-### Take a video apart, and remake it
+### Borrow the rhythm of a video you like
 
-Give it a link. It measures the cuts, camera, colors, fonts, text, music and timing, then writes a blueprint. Below, the original is on the left. On the right, a first pass by agents that never saw it and only had the blueprint.
-
-<img src="showcase/remake.gif" alt="Left: the original film. Right: its reproduction from the blueprint alone." width="100%">
-
-> "Analyze this video: https://…"
-
-[What worked and what did not, in numbers](demo/README.md)
-
-### Use its rhythm for your own story
-
-Keep the pace, transitions and camera moves of a video you like. Change the subject, the images and the words.
+Give it a link. It measures the cuts, camera, colors, fonts, text, music and timing, then keeps the pace and the transitions for your own subject, images and words.
 
 <img src="showcase/own-story.gif" alt="A short film with an original story, built on the rhythm of another film." width="100%">
 
