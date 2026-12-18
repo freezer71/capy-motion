@@ -20,11 +20,16 @@ SKILL = Path(__file__).resolve().parents[2]
 KIT, RENDERER = SKILL / "assets" / "characters", SKILL / "assets" / "renderer"
 ENGINE = ["engine.js", "bricks.js", "acting.js", "creature.js", "prop.js", "stage.js", "tools.mjs", "scene.html", "sheet.html"]
 OWN = ["cast.js", "scene.js"]
+STYLES = {"flat": "a basketball player dunks: flat illustration, muscles and late cloth (player.js, dunk.js)",
+          "ink": "a horse gallops: ink brush on rice paper (ink.js)",
+          "riso": "a saxophonist plays: printed poster, halftone dots (riso.js)",
+          "paper": "an elephant and its calf walk: cut paper, cast shadows (paper.js)",
+          "pixel": "a dragon breathes fire on a knight: 16-bit game (dragon.js, pixel.js)"}
 
 
 def register(sub):
     p = sub.add_parser("character", help="new characters in the style of a reference (humans, animals and fantastic creatures, objects that come alive), animated with verbs")
-    s = p.add_subparsers(dest="what", metavar="bricks|init|sheet|check|render|pose", required=True)
+    s = p.add_subparsers(dest="what", metavar="bricks|init|sheet|check|render|pose|style", required=True)
     s.add_parser("bricks", help="everything that can be chosen: bodies, hair, clothes, body plans, wings, shapes, gestures, moods, verbs").set_defaults(func=cmd_bricks)
     q = s.add_parser("init", help="a folder ready to work in: the engine, cast.js (who plays) and scene.js (what happens), filled with an example")
     q.add_argument("folder")
@@ -46,6 +51,12 @@ def register(sub):
     q.add_argument("--samples", type=int, default=1, help="sub-frames of motion blur (default: 1, none, as in flat design)")
     q.add_argument("--no-check", action="store_true")
     q.set_defaults(func=cmd_render)
+    q = s.add_parser("style", help="five finished scenes, each in its own drawing style (flat, ink, riso, paper, pixel): without a name, the list; with a name and a folder, its source to adapt and its video")
+    q.add_argument("name", nargs="?", choices=list(STYLES))
+    q.add_argument("folder", nargs="?")
+    q.add_argument("--stills", help="frames to render as images instead of the video, e.g. 0,30,60")
+    q.add_argument("--duration", type=float, default=2.8)
+    q.set_defaults(func=cmd_style)
     q = s.add_parser("pose", help="one character in one pose, on a transparent background, for a slide or a page → .svg or .png")
     q.add_argument("folder")
     q.add_argument("name")
@@ -191,4 +202,37 @@ def cmd_pose(args):
     q = subprocess.run(["node", "--input-type=module", "-e", js, str(out), str(args.height)], cwd=d, env=_browser(), input=r.stdout, text=True, capture_output=True)
     if q.returncode:
         die("pose: " + q.stderr[-600:])
+    info(str(out))
+
+
+def cmd_style(args):
+    if not args.name:
+        for k, v in STYLES.items():
+            print(f"{k:7} {v}")
+        return
+    if not args.folder:
+        die(f"give a folder: capy character style {args.name} <folder>")
+    d, src, world = Path(args.folder).expanduser().resolve(), KIT / "styles", SKILL / "assets" / "world"
+    d.mkdir(parents=True, exist_ok=True)
+    files = [f for f in src.glob("*.js")] + [world / "engine" / f for f in ("gallop.js", "fauna.js", "decor.js")] + [world / "examples" / "species-takhi.js", RENDERER / "render.mjs"]
+    for f in files:
+        if not (d / f.name).exists():  # what was adapted in the folder is never overwritten
+            shutil.copy(f, d / f.name)
+    page = d / f"{args.name}.html"
+    if not page.exists():
+        page.write_text((src / "page.html").read_text().replace('STYLE="flat"', f'STYLE="{args.name}"'))
+    out = d / "out" / f"{args.name}.mp4"
+    out.parent.mkdir(exist_ok=True)
+    if args.stills:
+        _render(d, "--page", page.name, "--out", str(out), "--fps", "30", "--samples", "1", "--stills", args.stills)
+        info(f"{out.parent / 'stills'}")
+        return
+    _render(d, "--page", page.name, "--out", str(out), "--fps", "30", "--samples", "1", "--duration", str(args.duration))
+    if args.name == "pixel":  # 320 x 180, 40 colors, no smoothing: that is what makes it a game
+        need("ffmpeg")
+        raw = out.with_name("pixel_full.mp4")
+        out.rename(raw)
+        r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(raw), "-filter_complex", "fps=15,scale=320:180:flags=area,split[a][b];[a]palettegen=max_colors=40:reserve_transparent=0[p];[b][p]paletteuse=dither=none,scale=1920:1080:flags=neighbor,fps=30,format=yuv420p", "-crf", "15", str(out)], text=True, capture_output=True)
+        if r.returncode:
+            die("reduction to pixels failed:\n" + r.stderr[-800:])
     info(str(out))

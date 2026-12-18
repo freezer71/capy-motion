@@ -23,11 +23,11 @@ npx skills add freezer71/capy-motion
 
 ### Create characters
 
-People, creatures, or objects that come to life. You approve the character first, then it walks, talks, points and jumps.
+People, animals, creatures, even objects that come to life, in the drawing style you want: flat illustration, storybook, ink brush, printed poster, cut paper, pixel art.
 
-<img src="showcase/characters.gif" alt="A teacher in a white coat, a CV with arms and legs, and a dragon act together." width="100%">
+<a href="showcase/characters.mp4"><img src="showcase/characters.gif" alt="Six characters in six styles: a basketball player dunks, a panda eats bamboo, an ink horse gallops, a saxophonist plays on a jazz poster, paper elephants walk, a pixel dragon breathes fire on a knight." width="100%"></a>
 
-> "Make a short video where a CV comes to life and gets hired."
+> "A saxophonist on a vintage jazz poster, swaying to the beat."
 
 ### Film nature, the Earth and space
 

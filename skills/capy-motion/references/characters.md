@@ -11,6 +11,7 @@ A character is judged **in motion**, not on its portrait. The engine does the ge
 5. Making them act
 6. What the check sees, and what it does not
 7. Limits
+8. Other drawing styles
 
 ## 1. The steps
 
@@ -79,4 +80,27 @@ Does not see: two actors overlapping, an ugly character, a boring scene, a lip m
 
 ## 7. Limits
 
-Flat vector drawing only: no painted, photorealistic or 3D style. The mouth follows the text of `say`, not a recorded voice. Objects never show their bare edge: they walk in three-quarter view. The reference's characters are not measured automatically: proportions and gait are read by eye on its frames.
+The bricks give flat vector drawing only; for ink, print, cut paper or pixels, see section 8. No photorealistic or 3D style. The mouth follows the text of `say`, not a recorded voice. Objects never show their bare edge: they walk in three-quarter view. The reference's characters are not measured automatically: proportions and gait are read by eye on its frames.
+
+## 8. Other drawing styles
+
+The bricks are quick and simple. When the user wants a strong image or a style of its own, start from a finished scene:
+
+```bash
+$CAPY character style                              # the list
+$CAPY character style ink <folder> --stills 0,30   # its source, and two frames to look at
+$CAPY character style ink <folder>                 # the video → <folder>/out/ink.mp4 (paper takes about 2 minutes)
+```
+
+| Style | Where the look comes from | What to change first |
+|---|---|---|
+| flat | `player.js`: a skeleton with key poses, limbs as `F.ribbon` with a width per joint, cloth that follows 0.05 s late | `K` (the poses), `C` (the colors) |
+| ink | `ink.js`: any species of `world`, colored as ink, then the `brush` filter; mane and tail are `hairs` | the species and its gait |
+| riso | `riso.js`: four inks, halftone patterns clipped in each shape, grain on top | the person, the word, the beat `bt` |
+| paper | `paper.js`: each `sheet(…)` gets an edge, a grain and a shadow | one `sheet` per piece that should stand out |
+| pixel | `pixel.js`: drawn large, then reduced to 320 × 180 and 40 colors by the command | the sprites, written as rows of letters |
+
+- A style is a decision on the whole frame: palette, background, texture and rhythm. A filter laid on a finished scene looks like a filter.
+- Files already in the folder are never overwritten: edit them, then run the command again.
+- These scenes are not seen by `character check`: look at consecutive frames, at the hands, the joints and the planted feet, then use `/capy-check`.
+- For a README, `scripts/light_gif.py` makes a GIF with one palette per scene and still grain.

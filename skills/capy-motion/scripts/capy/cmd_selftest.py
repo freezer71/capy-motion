@@ -703,6 +703,8 @@ def cmd_selftest(args):
         node = lambda *a: subprocess.run(["node", str(kit / "tools.mjs"), *a], text=True, capture_output=True)
         r = node("draw-all", str(kit))
         check("bricks of the characters (character)", "every brick of the three families, under eight angles", (r.stdout or r.stderr).strip()[:300], r.returncode == 0)
+        r = subprocess.run(["node", str(kit / "styles" / "check.mjs")], text=True, capture_output=True)
+        check("drawing styles (character style)", "flat, ink, riso, paper and pixel draw at every moment", (r.stdout or r.stderr).strip()[-300:], r.returncode == 0)
         r = node("check", str(kit))
         check("example scene (character check)", "a human, a dragon and an object hold together", (r.stdout or r.stderr).strip().splitlines()[-1], r.returncode == 0)
         for part, rule in (("head", "the body follows the pelvis"), ("feet", "planted feet do not slide")):

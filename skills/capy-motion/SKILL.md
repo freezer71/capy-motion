@@ -132,6 +132,7 @@ $CAPY character init <folder>          # cast.js (who plays) and scene.js (what 
 $CAPY character sheet <folder>         # five angles, six moods: STOP, have it approved
 $CAPY character check <folder>         # feet, pelvis, chest, head, hands, jumps
 $CAPY character render <folder>        # the video; `pose` gives a still for a slide or a page
+$CAPY character style                  # five finished scenes in five drawing styles, to adapt: see section 8 of the reference
 ```
 
 ### 9. Animals in nature, the Earth and the sky
