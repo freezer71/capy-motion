@@ -1,0 +1,18 @@
+# Credits
+
+**world-tour** (`world-tour.gif`, `world-tour.mp4`): drawn and animated with Capy Motion. Map of the Earth: Natural Earth, public domain. Music and most sounds are synthesized. The real recordings below were cut, filtered and mixed:
+
+| Sound | Author | License |
+|---|---|---|
+| [Distant lion](https://commons.wikimedia.org/wiki/File:Lionroar.wav) | J. Growcott, A. Lobora, A. Markham, C. E. Searle, J. Wahlström, M. Wijers, B. I. Simmons | CC BY 4.0 |
+| [Lion, close-up](https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg) | த*உழவன் | public domain |
+| [Elephant rumbles](https://commons.wikimedia.org/wiki/File:Bee-Threat-Elicits-Alarm-Call-in-African-Elephants-pone.0010346.s001.ogg) | L. King, J. Soltis, I. Douglas-Hamilton, A. Savage, F. Vollrath (PLoS ONE) | CC BY 2.5 |
+| [Elephant trumpeting](https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg) | தகவலுழவன் | CC0 |
+| [Emperor penguin colony, "Life in the Colony"](https://commons.wikimedia.org/wiki/File:Life_in_the_Colony.ogv) | Christopher Michel | CC BY 2.0 |
+| [Cuckoo](https://upload.wikimedia.org/wikipedia/commons/4/44/Cuculus_canorus_v01.ogg) | Σ64 | CC BY 3.0 |
+| Mountain stream | DrTrumpet | CC0 |
+| [Cricket](https://commons.wikimedia.org/wiki/File:Acheta-domesticus-Stridulation.ogg) | Morray | CC BY 3.0 |
+
+**remake.gif**: on the left, "[Abstract Motion graphics](https://commons.wikimedia.org/wiki/File:Abstract_Motion_graphics.webm)" by I-Cheng Lee, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0); on the right, its reproduction.
+
+**own-story.gif**: original story; its motion was measured on a [launch film](https://x.com/higgsfield_ai/status/2128999630969213057).

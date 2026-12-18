@@ -6,7 +6,7 @@ A first state of the identity: one character, one drawn name, five colors. Every
 
 ## The name
 
-- **Capy Motion**, two words. Under the name, when there is room: "video reverse engineering".
+- **Capy Motion**, two words. Under the name, when there is room: "a motion framework for coding agents".
 - The motto, taken from the skill's own instructions: "You don't watch a video. You measure it."
 - The skill is called `capy-motion` (folder, name in `SKILL.md`, command `/capy-motion`). Its toolbox keeps its name, `capy`.
 

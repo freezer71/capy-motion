@@ -1,6 +1,6 @@
 # Demo: a whole film taken apart, then remade from the description alone
 
-![The original on the left, the reproduction on the right](side-by-side.gif)
+![The original on the left, the reproduction on the right](../showcase/remake.gif)
 
 **Source video.** "Abstract Motion graphics" by I-Cheng Lee (2012), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Abstract_Motion_graphics.webm). The whole film is used: 930 frames, 31 seconds, scaled down for the pictures on this page. The reproduction is an adaptation made from a written description of the film.
 
@@ -99,5 +99,5 @@ The analysis agents worked around these with other commands and small scripts of
 | [`ANALYSIS.md`](ANALYSIS.md) | the short analysis of the opening |
 | [`REPRODUCER-NOTES-part1.md`](REPRODUCER-NOTES-part1.md), [`-part2`](REPRODUCER-NOTES-part2.md), [`-part3`](REPRODUCER-NOTES-part3.md) | what each reproducing agent guessed, simplified and checked |
 | [`COMPARE.md`](COMPARE.md) | the comparison report |
-| `side-by-side.gif`, `pairs.jpg`, `least-faithful-frames.jpg` | pictures of this page; they contain frames of the original, © I-Cheng Lee, CC BY 3.0 |
+| `../showcase/remake.gif`, `pairs.jpg`, `least-faithful-frames.jpg` | pictures of this page; they contain frames of the original, © I-Cheng Lee, CC BY 3.0 |
 | `measured.png` | four series taken from the blueprints |

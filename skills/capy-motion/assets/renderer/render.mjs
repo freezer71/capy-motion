@@ -35,12 +35,12 @@ function parseArgs(argv) {
 const args = parseArgs(process.argv);
 if (!args.page || !args.out) {
   console.error("usage: node render.mjs --page page.html --out output.mp4 [--fps 24] [--frames N | --duration S] [--width 1920 --height 1080]\n" +
-                "        [--samples 8] [--shutter 0.5] [--workers 6] [--from F --to F] [--audio sound.wav] [--stills f1,f2,…] [--crf 15]");
+                "        [--samples 8] [--shutter 0.5] [--workers 6] [--from F --to F] [--audio sound.wav] [--stills f1,f2,…] [--crf 15] [--gpu]");
   process.exit(2);
 }
 const fps = args.fps;
 const total = args.frames ?? Math.round((args.duration ?? 0) * fps);
-if (!total && !args.stills) { console.error("give --frames or --duration"); process.exit(2); }
+if (!total && args.stills === undefined) { console.error("give --frames or --duration"); process.exit(2); }
 const first = args.from ?? 0;
 const last = args.to ?? total - 1;
 const samples = Math.max(1, args.samples);
@@ -51,7 +51,10 @@ const pageUrl = pathToFileURL(resolve(String(args.page))).href;
 
 const { chromium } = await import("playwright");
 async function launch() {
-  const opts = { args: ["--force-color-profile=srgb", "--font-render-hinting=none", "--disable-lcd-text"] };
+  const opts = { args: ["--force-color-profile=srgb", "--font-render-hinting=none", "--disable-lcd-text",
+    // --gpu: WebGL on the graphics card; headless Chromium otherwise draws it on the processor, about ten times slower
+    ...(args.gpu ? ["--use-gl=angle", ...(process.platform === "darwin" ? ["--use-angle=metal"] : []), "--enable-gpu", "--ignore-gpu-blocklist"] : [])] };
+  if (process.env.CAPY_CHROME) return await chromium.launch({ ...opts, executablePath: process.env.CAPY_CHROME });
   try { return await chromium.launch(opts); }
   catch (e) { // Playwright's Chromium is missing: fall back to the system Chrome
     console.error("Playwright's Chromium is unavailable, trying Chrome…");
@@ -68,14 +71,14 @@ async function openPage(browser) {
   await page.goto(pageUrl);
   await page.evaluate(async () => { if (window.ready) await window.ready; if (document.fonts) await document.fonts.ready; });
   const ok = await page.evaluate(() => typeof window.renderAt === "function");
-  if (!ok) throw new Error("la page n'expose pas window.renderAt(t)");
+  if (!ok) throw new Error("the page does not expose window.renderAt(t)");
   return { page, errors };
 }
 
 const browser = await launch();
 
 // ---- still frames for checking ----
-if (args.stills) {
+if (args.stills !== undefined) {
   const { page, errors } = await openPage(browser);
   const dir = join(outDir, "stills");
   mkdirSync(dir, { recursive: true });
@@ -94,7 +97,7 @@ if (args.stills) {
 const nFrames = last - first + 1;
 const workers = Math.max(1, Math.min(args.workers, nFrames));
 const chunk = Math.ceil(nFrames / workers);
-const tmpDir = join(outDir, ".chunks");
+const tmpDir = join(outDir, `.chunks-${process.pid}`);
 rmSync(tmpDir, { recursive: true, force: true });
 mkdirSync(tmpDir, { recursive: true });
 let done = 0;

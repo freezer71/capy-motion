@@ -697,6 +697,65 @@ def cmd_selftest(args):
     except Exception as e:
         check("tracing of a disc, a rectangle and a stroke (tracer)", "without error", f"error: {type(e).__name__}: {e}", False)
 
+    # characters: every brick draws, the example scene holds together, and the check sees a movement broken on purpose
+    try:
+        kit = Path(__file__).resolve().parents[2] / "assets" / "characters"
+        node = lambda *a: subprocess.run(["node", str(kit / "tools.mjs"), *a], text=True, capture_output=True)
+        r = node("draw-all", str(kit))
+        check("bricks of the characters (character)", "every brick of the three families, under eight angles", (r.stdout or r.stderr).strip()[:300], r.returncode == 0)
+        r = node("check", str(kit))
+        check("example scene (character check)", "a human, a dragon and an object hold together", (r.stdout or r.stderr).strip().splitlines()[-1], r.returncode == 0)
+        for part, rule in (("head", "the body follows the pelvis"), ("feet", "planted feet do not slide")):
+            r = node("check", str(kit), "--sabotage", part)
+            seen = [x for x in r.stdout.splitlines() if "FAIL" in x and rule in x]
+            check(f"movement broken on purpose: {part} (character check)", "refused", f"refused ({len(seen)} actor(s))" if seen and r.returncode == 1 else "accepted", bool(seen) and r.returncode == 1)
+    except Exception as e:
+        check("characters (character)", "without error", f"error: {type(e).__name__}: {e}", False)
+
+    # world: feet planted for every species, the example journey planned and drawn, and an impossible walk refused
+    try:
+        kit = Path(__file__).resolve().parents[2] / "assets" / "world"
+        node = lambda what, d: subprocess.run(["node", str(kit / "engine" / "tools.mjs"), what, str(d)], text=True, capture_output=True)
+        r = node("check", kit)
+        check("animals and example scene (world check)", "planted feet, scene drawn, legs against ground", (r.stdout or r.stderr).strip().splitlines()[-1], r.returncode == 0)
+        plan = json.loads(node("plan", kit).stdout)
+        check("example journey (world plan)", "to the stop, the scene, the retreat, without a gap", " → ".join(p["id"] for p in plan["pieces"]),
+              [p["id"] for p in plan["pieces"]] == ["to_savanna", "savanna", "retreat"] and plan["frames"] == sum(p["frames"] for p in plan["pieces"]))
+        with tempfile.TemporaryDirectory() as broken:
+            d = Path(broken); (d / "scenes").mkdir(); shutil.copy(kit / "trip.js", d); shutil.copy(kit / "scenes" / "savanna.py", d / "scenes")
+            src = (kit / "scenes" / "savanna.js").read_text()
+            for name, old, new, seen in (("ground faster than the legs", "const ground = (t) => RUN * t, zph = (t) => ground(t)", "const ground = (t) => RUN * 1.2 * t, zph = (t) => RUN * t", "legs against ground"), ("random drawing", "const z = F.draw(", "o += Math.random(); const z = F.draw(", "pure function")):
+                assert old in src
+                (d / "scenes" / "savanna.js").write_text(src.replace(old, new)); r = node("check", d)
+                hit = [x for x in r.stdout.splitlines() if "FAIL" in x and seen in x]
+                check(f"scene broken on purpose: {name} (world check)", "refused", "refused" if hit and r.returncode == 1 else "accepted", bool(hit) and r.returncode == 1)
+    except Exception as e:
+        check("animals and journey (world)", "without error", f"error: {type(e).__name__}: {e}", False)
+
+    # inspect: the cuts found, an incomplete grid refused at each step, and one line per cause in the report
+    try:
+        rv = tmp / "review"; shutil.rmtree(rv, ignore_errors=True)
+        ok, err = quiet(["inspect", "start", str(video), "-o", str(rv)])
+        g = json.loads((rv / "grid.json").read_text()); starts = [round(s["from"] * FPS) for s in g["shots"]]
+        check("review: shots (inspect)", f"a shot starts at f{CUTS[0]} and f{CUTS[1]}", ", ".join(f"f{x}" for x in starts), ok and all(min(abs(c - x) for x in starts) <= 2 for c in CUTS[:2]))
+        save = lambda: (rv / "grid.json").write_text(json.dumps(g))
+        t0, t1 = g["shots"][0]["from"], g["shots"][0]["to"]; at = {f"{t0 + (t1 - t0) * k / 5:.2f}": [100, 100, 200, 150] for k in range(1, 5)}
+        for s in g["shots"][1:]:
+            s["empty"] = "nobody"
+        parts = {"shape": {"expected": "one card", "at": dict(at)}, "gesture": {"expected": "it slides", "at": dict(at)}}
+        g["shots"][0]["subjects"] = [{"name": "card", "kind": "object", "parts": parts}]; save()
+        refused, why = quiet(["inspect", "crops", str(rv)])
+        check("review: a part left out (inspect)", "refused", "accepted" if refused else "refused", not refused)
+        parts["attachment"] = {"hidden": "nothing holds it"}; save()
+        ok, err = quiet(["inspect", "crops", str(rv)]); early, _ = quiet(["inspect", "report", str(rv)])
+        check("review: close-ups made, empty answers refused (inspect)", "made, refused", f"{'made' if ok and list((rv / 'pages').glob('*.jpg')) else 'missing'}, {'accepted' if early else 'refused'}", ok and bool(list((rv / "pages").glob("*.jpg"))) and not early)
+        for x in ("shape", "gesture"):
+            parts[x].update(seen="the card is cut in two halves", verdict="defect", level="obvious", when=float(list(at)[1]), cause="cut card")
+        save(); ok, err = quiet(["inspect", "report", str(rv)]); text = (rv / "REPORT.md").read_text() if ok else err
+        check("review: one line per cause (inspect)", "1 defect(s)", text.splitlines()[2] if ok else str(err), ok and text.splitlines()[2].startswith("1 defect(s)") and "also: card, gesture" in text)
+    except Exception as e:
+        check("review (inspect)", "without error", f"error: {type(e).__name__}: {e}", False)
+
     # energy: the cue sheet finds the two cuts again, and a video compared with itself is judged identical
     try:
         ok, err = quiet(["energy", str(wd_path), "--against", str(video)])

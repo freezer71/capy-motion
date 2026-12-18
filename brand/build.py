@@ -134,7 +134,7 @@ def banner(character: Image.Image, background, ink) -> Image.Image:
     place(b, character.crop((0, 128, 1024, 928)).reduce(2), (112, 0))
     name = wordmark(["CAPY", "MOTION"], 8, ink)
     place(b, name, (668, 82))
-    write(b, (670, 82 + name.height + 26), "video reverse engineering", 24, ink)
+    write(b, (670, 82 + name.height + 26), "a motion framework for coding agents", 24, ink)
     return b
 
 

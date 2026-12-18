@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0}</style><svg id="s"></svg>
+<script src="runtime.js"></script><script src="engine.js"></script><script src="bricks.js"></script><script src="acting.js"></script><script src="creature.js"></script><script src="prop.js"></script><script src="cast.js"></script><script src="scene.js"></script><script src="stage.js"></script><script>
+const st=document.getElementById("s"),play=Stage.build(SCENE,CAST);st.setAttribute("width",play.width);st.setAttribute("height",play.height);window.renderAt=t=>{st.innerHTML=play.frame(t)};</script>

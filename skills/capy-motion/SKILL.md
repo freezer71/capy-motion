@@ -1,6 +1,6 @@
 ---
 name: capy-motion
-description: Capy Motion — complete reverse engineering of a video (ad, explainer, motion design, reel, trailer, AI-generated video) from a URL (X, YouTube, Instagram, TikTok…) or a file — cutting, camera moves and animation curves, palette, typography and fonts, on-screen text, music (tempo, key, structure), sound effects, voice, picture/sound sync — measured frame by frame with a local toolbox (`capy`), then gathered into a reproduction blueprint precise enough to remake the video without the original, an analysis (why it works, style and references, a recipe transposable to another product), a compact export package (card, documentation, resources, ready-to-paste prompts for a coding agent, a video model or a music model) and, on request, a clean-room reproduction compared in numbers, or a transposition for another product (inventory of its resources, scenario to fill in, energy measurement, side-by-side review kit). Use it whenever the user wants to break down, reverse-engineer, analyze in detail or understand how a video is made, extract its style, storyboard, rhythm, music, font or animations, take inspiration from it for their own product, or reproduce it — even if they only say "analyze this video", "how was this made?", "why does this work?", "I want the same one for my product", "what font / music / style is this?", or paste a video link asking what makes it effective, or name "Capy Motion".
+description: Capy Motion — complete reverse engineering of a video (ad, explainer, motion design, reel, trailer, AI-generated video) from a URL (X, YouTube, Instagram, TikTok…) or a file — cutting, camera moves and animation curves, palette, typography and fonts, on-screen text, music (tempo, key, structure), sound effects, voice, picture/sound sync — measured frame by frame with a local toolbox (`capy`), then gathered into a reproduction blueprint precise enough to remake the video without the original, an analysis (why it works, style and references, a recipe transposable to another product), a compact export package (card, documentation, resources, ready-to-paste prompts for a coding agent, a video model or a music model) and, on request, a clean-room reproduction compared in numbers, or a transposition for another product (inventory of its resources, scenario to fill in, energy measurement, side-by-side review kit). Use it whenever the user wants to break down, reverse-engineer, analyze in detail or understand how a video is made, extract its style, storyboard, rhythm, music, font or animations, take inspiration from it for their own product, or reproduce it — even if they only say "analyze this video", "how was this made?", "why does this work?", "I want the same one for my product", "what font / music / style is this?", or paste a video link asking what makes it effective, or name "Capy Motion". Also use it to create and animate characters, real animals in their habitat, creatures or objects that come alive, and journeys over the Earth, the solar system and space.
 ---
 
 # Capy Motion — video reverse engineering: you don't watch a video, you measure it
@@ -17,7 +17,7 @@ Two ideas carry the whole method.
 - Draw a recipe from it for another product, or reproduce it.
 - Answer a precise question ("what font?", "what tempo?", "what does the camera do at 0:05?"): a single command is often enough, see the table of tools.
 
-This skill is not for writing the script of a new video or for generating shots: for that, the `video-pedagogique` and `prompt-video-ia` skills if they are installed. It supplies them with material.
+This skill is not for writing the script of a new video or for generating shots with a video model: for that, the `video-pedagogique` and `prompt-video-ia` skills if they are installed. It supplies them with material.
 
 ## Guiding principles for answers
 
@@ -122,13 +122,38 @@ $CAPY review <analysis folder> <the delivered video> -o ~/capy-motion/transposit
 
 Four rules, each paid for by a failed trial. **Ask for the project folder**, not just the public website: the brand resources are there, in better quality. **Write the scenario from what the product really does**, on the grid and the key moments of the reference, inventing nothing. **Do not hand the energy meter to the agent that makes the video**: it receives the cue sheet (where the key moments are), the measurement is done at review. **Never judge the result on still frames**: `review` measures the energy and prepares the review kit; check the scenario on sheets, then open the kit's `index.html` for the user, telling them what you could not judge. Their remarks, copied from the page, each carry their frame number: it is these, translated into staging words, that you hand back to whoever makes the video. Review each new pass in the same folder: the table of passes builds itself.
 
-### 8. Make a video from a package (the way back)
+### 8. Create and animate characters
+
+Any request with a character (a person, an animal, a fantastic creature, an object that must act) goes through `references/characters.md`. Do not draw a character by hand: choose bricks, invent with `build`, `parts` and `art`, have the **sheet approved**, then write one line per beat.
+
+```bash
+$CAPY character bricks                 # everything that can be chosen
+$CAPY character init <folder>          # cast.js (who plays) and scene.js (what happens), with an example
+$CAPY character sheet <folder>         # five angles, six moods: STOP, have it approved
+$CAPY character check <folder>         # feet, pelvis, chest, head, hands, jumps
+$CAPY character render <folder>        # the video; `pose` gives a still for a slide or a page
+```
+
+### 9. Animals in nature, the Earth and the sky
+
+A nature film, real animals doing what they really do, a trip over the globe, the solar system or a nebula: follow `references/world.md`. Start each gesture from real footage, and check on stills what is attached, what pushes, what is free.
+
+```bash
+$CAPY world init <folder>              # the engine, trip.js (the journey), an example scene with its sound
+$CAPY world species <folder>           # the sheet of the animals that exist
+$CAPY world check <folder>             # planted feet, scenes drawn over their whole length, legs against ground
+$CAPY world render <folder> [piece]    # the film with its sound; one piece, or --stills, to look first
+```
+
+### 10. Make a video from a package (the way back)
 
 The other skill of this repository, `capy-remake`, does the reverse of steps 1 to 6: from an analysis or an export package and a free prompt, a new video. `/capy-remake <package> [prompt]`. Without a prompt it prepares a clean-room reproduction; with one, a transposition on the user's subject, and it stops after the scenario for the user's go. The mechanical part is a command of this toolbox:
 
 ```bash
 $CAPY remake <analysis name | analysis folder | export/ | export-transposition/ | export.zip> [prompt…] [--product <folder>] [-o folder]
 ```
+
+**Before delivering any video you made** (reproduction, transposition, characters, journey), have it reviewed with the sibling skill `/capy-check`: a fresh agent looks at every subject part by part, in close-up, for anatomy, gestures, contacts and coherence. The measuring tools do not see a badly drawn mouth or a hand that holds nothing.
 
 `$CAPY list` (the third skill, `/capy-list`, runs it) shows what is already there, with absolute paths: the analyses, their export packages, and the videos made from them (`list exports`, `list videos`, a part of a name to filter, `--json`).
 
@@ -182,10 +207,12 @@ It writes the production folder: render engine, brief for whoever makes the vide
 | Package for another subject: bricks without the story, scenario to fill in | `export --transpose` | `export-transposition/`: `SCENARIO.md`, `bricks/` |
 | The way back: a production folder from an analysis or an export package, to reproduce it or to make a video on another subject from a prompt | `remake` | `BRIEF.md`, `NEXT.md`, the blueprint or `modules/` + `SCENARIO.md` + `PROMPT.md` |
 | Resources of a product: animations, images, fonts, colors, where they are used | `kit` | `INVENTORY.md`, sheets |
+| New characters in the same style, animated with verbs: humans, animals, dinosaurs, dragons, objects that come alive (a CV, a pencil, a logo) | `character` (`bricks`, `init`, `sheet`, `check`, `render`, `pose`) | a working folder; one sheet per character, the scene as a video, poses as transparent SVG or PNG |
+| Real animals in their habitat, a journey over the Earth, the solar system, a nebula, with sound | `world` (`init`, `species`, `check`, `sound`, `render`) | a working folder; one scene per place, the whole film; only what changed is rendered again |
 | Cut out an animation or an image on a plain background | `cutout` | transparent PNG series, check sheet of the edge |
 | Fidelity of a reproduction | `compare` | scores per dimension, exhaustive check (frame by frame, motion, waveform), sheets and side-by-side video; `--all-frames` to review every frame |
 | What is already there: analyses, export packages, videos made from them | `list` | absolute paths, sizes, formats; `--json` |
-| Check the installation, quantify the precision | `selftest` | 55 checks on a synthetic video (50 without text reading), study, export, transposition, way back and review tools included |
+| Check the installation, quantify the precision | `selftest` | 59 checks on a synthetic video (54 without text reading), study, export, transposition, way back and review tools included |
 
 Details of each command, options, limits: `references/tools.md`.
 
@@ -201,6 +228,8 @@ Details of each command, options, limits: `references/tools.md`.
 | Clean-room reproduction, render engine, comparison | `references/reproduction.md` |
 | Export package: contents, layout and mechanics to store in `blueprint.json`, consistency check, what must be written, prompts | `references/export.md` |
 | Transposing for another product: resources, scenario, production, review | `references/transposition.md` |
+| Characters: creating, inventing, animating, checking the movement | `references/characters.md` |
+| Real animals in their habitat, journey over the Earth and out to the nebula, their sound | `references/world.md` |
 | Exact words to describe cuts, camera, animations, typography, sound | `references/vocabulary.md` |
 
 ## Ready-to-use templates

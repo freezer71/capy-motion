@@ -34,6 +34,8 @@ $CAPY cutout <animation on a plain background> -o ~/capy-motion/transpositions/<
 
 An animation shot on a plain background is cut out with `cutout`, from its largest source. Look at `check.png` (the edge, on a dark background and on a light background) before using it. If the product puts an outline around its characters, reproduce it (`--outline`).
 
+If the story needs a character or a mascot that the product does not own, or an object of the product that must act (its logo, a document, a tool), create it with `capy character` (`characters.md`), in the style of the reference, and have its sheet approved before writing the scenario.
+
 ## 3. The scenario
 
 Fill `SCENARIO.md`. It already carries the bar grid, the key moments of the reference frame by frame, the density of each sequence and its exit transitions. What remains for you to write:
