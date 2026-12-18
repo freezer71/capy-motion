@@ -23,11 +23,17 @@ npx skills add freezer71/capy-motion
 
 ### Create characters
 
-People, animals, creatures, even objects that come to life, in the drawing style you want: flat illustration, storybook, ink brush, printed poster, cut paper, pixel art.
+People, animals, creatures, even objects that come to life, in the drawing style you want: flat illustration, storybook, ink brush, printed poster, cut paper, pixel art, or realistic, like a 3D animated film.
 
 <a href="showcase/characters.mp4"><img src="showcase/characters.gif" alt="Six characters in six styles: a basketball player dunks, a panda eats bamboo, an ink horse gallops, a saxophonist plays on a jazz poster, paper elephants walk, a pixel dragon breathes fire on a knight." width="100%"></a>
 
 > "A saxophonist on a vintage jazz poster, swaying to the beat."
+
+The realistic style sculpts the character in volume, with real light and hair drawn strand by strand. This sailor is code too: no 3D software, no photo, no video model.
+
+<a href="showcase/sailor.mp4"><img src="showcase/sailor.gif" alt="An old sailor with a white beard and a yellow raincoat looks at the sea under the snow, notices us, laughs, then waves." width="100%"></a>
+
+> "An old sailor alone by the sea. He notices us, laughs, and waves."
 
 ### Film nature, the Earth and space
 
@@ -98,7 +104,7 @@ Analyses and the videos made from them go into `~/capy-motion/`.
 ## Good to know
 
 - **Watch the result yourself.** The agent cannot judge the rhythm in playback, the beauty of a movement or the sound, and it still misses some badly drawn faces.
-- **It draws, it does not film.** The style is illustration and motion design. Live footage inside a video is described, not remade.
+- **It draws, it does not film.** The style is illustration and motion design; even the realistic characters look like an animated film, not like a filmed person. Live footage inside a video is described, not remade.
 - **Tested on macOS (Apple Silicon)**, not on Linux or Windows.
 - **Long videos** (over two or three minutes) are slow to analyze.
 - **Other people's videos:** a remake is for learning. To publish, use your own story, brand and images.
@@ -109,7 +115,7 @@ Analyses and the videos made from them go into `~/capy-motion/`.
 - [Characters](skills/capy-motion/references/characters.md) · [Nature, Earth and space](skills/capy-motion/references/world.md) · [The whole method](skills/capy-motion/SKILL.md)
 - [Credits of the films and sounds](showcase/CREDITS.md)
 
-Check your installation, in about a minute and a half (it must end on `67/67 checks passed`):
+Check your installation, in about a minute and a half (it must end on `68/68 checks passed`):
 
 ```bash
 ~/.claude/skills/capy-motion/scripts/capy.sh selftest

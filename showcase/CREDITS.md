@@ -16,3 +16,5 @@
 **own-story.gif**: original story; its motion was measured on a [launch film](https://x.com/higgsfield_ai/status/2128999630969213057).
 
 **characters** (`characters.gif`, `characters.mp4`): drawn and animated with Capy Motion, without sound. The horse's gallop was read on Eadweard Muybridge's plates (1887, public domain).
+
+**sailor** (`sailor.gif`, `sailor.mp4`): a fictional character, sculpted and animated in code with Capy Motion, without sound.

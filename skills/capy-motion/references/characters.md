@@ -80,7 +80,7 @@ Does not see: two actors overlapping, an ugly character, a boring scene, a lip m
 
 ## 7. Limits
 
-The bricks give flat vector drawing only; for ink, print, cut paper or pixels, see section 8. No photorealistic or 3D style. The mouth follows the text of `say`, not a recorded voice. Objects never show their bare edge: they walk in three-quarter view. The reference's characters are not measured automatically: proportions and gait are read by eye on its frames.
+The bricks give flat vector drawing only; for ink, print, cut paper, pixels or a realistic person in volume, see section 8. Nothing here passes for filmed footage. The mouth follows the text of `say`, not a recorded voice. Objects never show their bare edge: they walk in three-quarter view. The reference's characters are not measured automatically: proportions and gait are read by eye on its frames.
 
 ## 8. Other drawing styles
 
@@ -89,7 +89,7 @@ The bricks are quick and simple. When the user wants a strong image or a style o
 ```bash
 $CAPY character style                              # the list
 $CAPY character style ink <folder> --stills 0,30   # its source, and two frames to look at
-$CAPY character style ink <folder>                 # the video → <folder>/out/ink.mp4 (paper takes about 2 minutes)
+$CAPY character style ink <folder>                 # the video → <folder>/out/ink.mp4 (paper takes about 2 minutes, real between 5 and 6)
 ```
 
 | Style | Where the look comes from | What to change first |
@@ -99,10 +99,18 @@ $CAPY character style ink <folder>                 # the video → <folder>/out/
 | riso | `riso.js`: four inks, halftone patterns clipped in each shape, grain on top | the person, the word, the beat `bt` |
 | paper | `paper.js`: each `sheet(…)` gets an edge, a grain and a shadow | one `sheet` per piece that should stand out |
 | pixel | `pixel.js`: drawn large, then reduced to 320 × 180 and 40 colors by the command | the sprites, written as rows of letters |
+| real | `real-sculpt.js`: head, hands and clothes as distances; `real-light.js`: skin, eyes, snow, and each hair drawn one by one | `real-look.js` (colors, beard, lamp), then `real-act.js` (the story) |
 
 - A style is a decision on the whole frame: palette, background, texture and rhythm. A filter laid on a finished scene looks like a filter.
 - **A realistic person: pose the joints, not the hands and feet.** In `human.js` a limb is `[angle, fold]` and a fold is never negative, so an elbow or a knee cannot bend backwards. Placing only hands and feet gives arms crossed on the chest and squat legs. What carries the body decides the rest: the planted foot stays locked to the floor (`carry`), in the air the hips follow a parabola, hanging from a rim the body is placed from the hand.
 - Proportions come first: about seven heads tall, legs half of the height. Then check that no arm hides the face on the strongest pose.
+- **The realistic person** (`real`) looks like a fine 3D animated film, not like a photograph; say so before starting. What made him work, in order:
+  - *Look at him closer than the film does.* Wide shots hide everything: open the page with `?_foc=14&_cam=0,-.1,9` and check nose, eyelids, mouth, hands.
+  - *Emotion needs a visible mouth and mobile brows*, and a camera near enough to read them. Write a story of states (alone, surprised, recognizes, laughs), not a list of movements. The eyes leave before the head; a blink goes with the turn. Controls: `sad`, `brow`, `frown`, `lid`, `blink`, `squint`, `smile`, `open`.
+  - *What lies on a moving thing is computed in the frame of that thing* (`cloth`): otherwise snow and drops slide over the hat and the sleeves as they move.
+  - Hair: thin, many, shorter and sparser at the edge of the beard. A thick strand or a sharp hairline reads as plastic.
+  - Widen the box `b0`, `b1` in `real-light.js` if a gesture leaves it: a hand outside it is cut off.
+  - Not proven: a beardless or young face, a walk, speech, cloth that really folds. Try it on stills before promising it.
 - Files already in the folder are never overwritten: edit them, then run the command again.
 - These scenes are not seen by `character check`: look at consecutive frames, at the hands, the joints and the planted feet, then use `/capy-check`.
 - For a README, `scripts/light_gif.py` makes a GIF with one palette per scene and still grain.
