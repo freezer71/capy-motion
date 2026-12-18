@@ -56,7 +56,7 @@ def register(sub):
     q.add_argument("name", nargs="?", choices=list(STYLES))
     q.add_argument("folder", nargs="?")
     q.add_argument("--stills", help="frames to render as images instead of the video, e.g. 0,30,60")
-    q.add_argument("--duration", type=float, help="seconds (default: 2.8, and 15 for real)")
+    q.add_argument("--duration", type=float, help="seconds (default: 2.8; for real, the sum of its beats)")
     q.set_defaults(func=cmd_style)
     q = s.add_parser("pose", help="one character in one pose, on a transparent background, for a slide or a page → .svg or .png")
     q.add_argument("folder")
@@ -206,6 +206,14 @@ def cmd_pose(args):
     info(str(out))
 
 
+def _story(d: Path) -> float:
+    """Length of the realistic film: the sum of the beats written in real-act.js."""
+    r = subprocess.run(["node", "-e", "const v=require('vm'),f=require('fs'),c=v.createContext({});v.runInContext(f.readFileSync(process.argv[1],'utf8')+';this.D=DUR',c);console.log(c.D)", str(d / "real-act.js")], text=True, capture_output=True)
+    if r.returncode:
+        die("real-act.js:\n" + r.stderr[-800:])
+    return round(float(r.stdout), 3)
+
+
 def cmd_style(args):
     if not args.name:
         for k, v in STYLES.items():
@@ -232,7 +240,7 @@ def cmd_style(args):
         _render(d, "--page", page.name, "--out", str(out), "--fps", "30", "--samples", "1", "--stills", args.stills, *gpu)
         info(f"{out.parent / 'stills'}")
         return
-    _render(d, "--page", page.name, "--out", str(out), "--fps", "30", "--samples", "1", "--duration", str(args.duration or (15 if real else 2.8)), *gpu)
+    _render(d, "--page", page.name, "--out", str(out), "--fps", "30", "--samples", "1", "--duration", str(args.duration or (_story(d) if real else 2.8)), *gpu)
     if args.name == "pixel":  # 320 x 180, 40 colors, no smoothing: that is what makes it a game
         need("ffmpeg")
         raw = out.with_name("pixel_full.mp4")

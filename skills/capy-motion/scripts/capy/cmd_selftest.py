@@ -723,6 +723,12 @@ def cmd_selftest(args):
         plan = json.loads(node("plan", kit).stdout)
         check("example journey (world plan)", "to the stop, the scene, the retreat, without a gap", " → ".join(p["id"] for p in plan["pieces"]),
               [p["id"] for p in plan["pieces"]] == ["to_savanna", "savanna", "retreat"] and plan["frames"] == sum(p["frames"] for p in plan["pieces"]))
+        with tempfile.TemporaryDirectory() as short:
+            d = Path(short); (d / "scenes").mkdir(); shutil.copy(kit / "scenes" / "savanna.js", d / "scenes")
+            (d / "trip.js").write_text('window.TRIP = { intro: false, music: false, stops: [{ id: "savanna", lon: 37, lat: -3, scene: "scenes/savanna.js" }], retreat: { views: [], earth: { lat: -46 } } };')
+            r = node("plan", d); got = json.loads(r.stdout) if r.returncode == 0 else {"pieces": []}
+            check("from a scene to the Earth, nothing else (world plan)", "the scene, then the retreat; no music", " → ".join(p["id"] for p in got["pieces"]) or r.stderr.strip()[-200:],
+                  [p["id"] for p in got["pieces"]] == ["savanna", "retreat"] and got["music"] is False and got["pieces"][0]["in"] is False)
         with tempfile.TemporaryDirectory() as broken:
             d = Path(broken); (d / "scenes").mkdir(); shutil.copy(kit / "trip.js", d); shutil.copy(kit / "scenes" / "savanna.py", d / "scenes")
             src = (kit / "scenes" / "savanna.js").read_text()

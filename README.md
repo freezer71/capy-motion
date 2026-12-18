@@ -21,7 +21,7 @@ npx skills add freezer71/capy-motion
 
 ## What you can do
 
-Each example comes with a prompt to copy. A good prompt says **who**, **what happens** and **what it looks like**: the style, the colors, the light. You can also attach an image or a link and say what to take from it.
+Each example comes with a prompt to copy. A good prompt says **who**, **what happens** and **what it looks like**: the style, the colors, the light. Add the length and the sound you want. You can also attach an image or a link and say what to take from it.
 
 ### Create characters
 
@@ -36,6 +36,7 @@ Story: alone and sad by the sea, he notices us, is surprised, laughs, then waves
 Look: 3D animated film, not a photo. Visible skin texture, beard drawn hair by hair, snow on the wool.
 Light: warm low sun on one side, cold blue sea behind, blurred background.
 Camera: close-up on the face, then pull back to the whole body on a snowy wooden quay.
+Format: 15 seconds, landscape, no sound. He ends looking back at the sea.
 ```
 
 ### Film nature, the Earth and space
@@ -48,7 +49,8 @@ Scene: emperor penguins leap out of the water onto the ice and slide on their be
 then the camera pulls back to the whole Earth.
 Look: flat illustration seen from the side, clean shapes, two or three tones per color, no outlines.
 Colors: pale blue ice, deep blue water, a low cream sun, small orange touches on the penguins.
-Sound: wind, splashes, the colony in the distance.
+Sound: wind, splashes, the colony in the distance, no music.
+Format: 20 seconds, landscape. Opens on the penguins, ends on the Earth, no text.
 ```
 
 ### Borrow the rhythm of a video you like
@@ -131,7 +133,7 @@ Analyses and the videos made from them go into `~/capy-motion/`.
 - [Characters](skills/capy-motion/references/characters.md) · [Nature, Earth and space](skills/capy-motion/references/world.md) · [The whole method](skills/capy-motion/SKILL.md)
 - [Credits of the films and sounds](showcase/CREDITS.md)
 
-Check your installation, in about a minute and a half (it must end on `68/68 checks passed`):
+Check your installation, in about a minute and a half (it must end on `69/69 checks passed`):
 
 ```bash
 ~/.claude/skills/capy-motion/scripts/capy.sh selftest

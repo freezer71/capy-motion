@@ -86,8 +86,8 @@ def _page(d: Path, p: dict) -> tuple[Path, str]:
     else:
         files = _lib(d) + [p["scene"], "engine/clouds.js"]
         html = HEAD + SVG + "<script>window.NOFADE=1</script>" + src(*files) + (
-            f'<script>{{const z0={p["z"]},out={int(p["out"])},T1=window.TOTAL,S=x=>{{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}},E=document.getElementById("s");'
-            "window.renderAt=t=>{const k=1-S((t-.04)/.41),e=out?S((t-T1+.45)/.41):0,K=Math.max(k,e),z=1+.28*k*k+.16*e*e;"
+            f'<script>{{const z0={p["z"]},out={int(p["out"])},inn={int(p.get("in", True))},T1=window.TOTAL,S=x=>{{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}},E=document.getElementById("s");'
+            "window.renderAt=t=>{const k=inn?1-S((t-.04)/.41):0,e=out?S((t-T1+.45)/.41):0,K=Math.max(k,e),z=1+.28*k*k+.16*e*e;"
             "E.innerHTML='<g transform=\"translate('+(960-960*z)+' '+(540-540*z)+') scale('+z+')\">'+frame(t)+'</g>'+Clouds(K,k>e?z0+t*2.4:z0+.5+(T1-t)*2.4)}}</script>")
     page = d / "pages" / f"{p['id']}.html"
     page.parent.mkdir(exist_ok=True)

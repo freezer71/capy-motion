@@ -108,6 +108,8 @@ $CAPY character style ink <folder>                 # the video → <folder>/out/
   - *Look at him closer than the film does.* Wide shots hide everything: open the page with `?_foc=14&_cam=0,-.1,9` and check nose, eyelids, mouth, hands.
   - *Emotion needs a visible mouth and mobile brows*, and a camera near enough to read them. Write a story of states (alone, surprised, recognizes, laughs), not a list of movements. The eyes leave before the head; a blink goes with the turn. Controls: `sad`, `brow`, `frown`, `lid`, `blink`, `squint`, `smile`, `open`.
   - *What lies on a moving thing is computed in the frame of that thing* (`cloth`): otherwise snow and drops slide over the hat and the sleeves as they move.
+  - Approval: there is no `character sheet` here. Render three stills (face, emotion at its strongest, whole body) with `--stills`, show them, and wait for the go before the film.
+  - The story is the list `BEATS` at the top of `real-act.js` (seconds per beat) and `END` (he turns back to the sea, or keeps looking at us). The film has **no sound**: say so, and add a track with `ffmpeg` if one is wanted.
   - Hair: thin, many, shorter and sparser at the edge of the beard. A thick strand or a sharp hairline reads as plastic.
   - Widen the box `b0`, `b1` in `real-light.js` if a gesture leaves it: a hand outside it is cut off.
   - Not proven: a beardless or young face, a walk, speech, cloth that really folds. Try it on stills before promising it.
