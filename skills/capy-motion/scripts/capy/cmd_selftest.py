@@ -740,6 +740,100 @@ def cmd_selftest(args):
     except Exception as e:
         check("animals and journey (world)", "without error", f"error: {type(e).__name__}: {e}", False)
 
+    # explain: the example film accepted, and defects put back on purpose refused
+    try:
+        from concurrent.futures import ThreadPoolExecutor
+        from .cmd_character import _browser, _playwright
+        kit = Path(__file__).resolve().parents[2] / "assets" / "explain"
+        cases = {"as it is": None, "in a tall frame": None, "the lock": None, "the lock with punch, shakes and all": None, "the volcano with punch": None, "the coffee with punch, in a tall frame": None, "the story of the coat": None, "the notebook of the boat": None, "a notebook where the hand must be in two places": ("film.js", "book({", "ink(9.02, [[0, 0], [400, 300]], { d: 1 }); ink(9.1, [[900, 0], [400, 300]], { d: 1 }); book({", "hand"), "layers that flash when they start": ("kit.js", "|| (u < 1 && !T.some((e) => age(e) > 0))", "", "flashes"),
+                 "the bare world": None, "a world where a part floats": ("film.js", "grey, 0, 2.15, 0)", "grey, 0, 2.3, 0)", "every part holds"), "a world where the camera goes through a pillar": ("film.js", "ball_.position.x - 5, 1.5, .3", "ball_.position.x - 3, 1.5, 1.1", "goes through nothing"),
+                 "nothing on the first frame": ("film.js", "const IN = [-1.6", "const IN = [.4", "first frame"), "a name cut by the edge": ("film.js", "[1600, 680]]", "[1780, 680]]", "inside the frame"),
+                 "no look chosen": ("film.js", "look({", "void ({", "no look chosen"), "a spot that appears for two frames in the middle of a shake": ("film.js", "  if (t < 9.9) { world(t, NIGHT);", "  if (t < 9.9) { world(t, NIGHT); if (t > 3.6 && t < 3.66) disc(1600, 300, 110, CREAM);", "flashes"),
+                 "a chart without a source": ("film.js", ', source: "Source: Our World in Data, Population. Rounded."', "", "no source")}
+        with tempfile.TemporaryDirectory() as root:
+            def play(item):
+                d = Path(root) / str(list(cases).index(item[0])); shutil.copytree(kit, d, ignore=shutil.ignore_patterns("examples")); _playwright(d)
+                if item[0] == "the lock":
+                    shutil.copy(kit / "examples" / "lock" / "film.js", d / "film.js")
+                if "notebook" in item[0]:
+                    shutil.copy(kit / ("starters/notebook.js" if item[1] else "examples/boat-notebook/film.js"), d / "film.js")
+                    (d / "page.html").write_text((d / "page.html").read_text().replace('<script src="film.js">', '<script src="notebook.js"></script><script src="film.js">'))
+                if "story" in item[0]:
+                    shutil.copy(kit / "examples" / "coat-story" / "film.js", d / "film.js")
+                    (d / "page.html").write_text((d / "page.html").read_text().replace('<script src="film.js">', '<script src="punch.js"></script><script src="story.js"></script><script src="film.js">'))
+                if "punch" in item[0] or "shake" in item[0]:
+                    shutil.copy(kit / "examples" / next(f"{k}-punch" for k in ("volcano", "coffee", "lock") if k in item[0] or k == "lock") / "film.js", d / "film.js")
+                    (d / "page.html").write_text((d / "page.html").read_text().replace('<script src="film.js">', '<script src="punch.js"></script><script src="film.js">'))
+                if "world" in item[0]:
+                    shutil.copy(kit / "starters" / "world.js", d / "film.js")
+                    (d / "page.html").write_text((d / "page.html").read_text().replace('<script src="film.js">', '<script src="three.js"></script><script src="world.js"></script><script src="film.js">'))
+                if "tall" in item[0]:
+                    (d / "page.html").write_text((d / "page.html").read_text().replace('width="1920" height="1080"', 'width="1080" height="1920"'))
+                if item[1]:
+                    f, old, new, _ = item[1]; src = (d / f).read_text(); assert src.count(old) == 1, old; (d / f).write_text(src.replace(old, new))
+                return subprocess.run(["node", "check.mjs", "page.html"], cwd=d, env=_browser(), text=True, capture_output=True)
+            with ThreadPoolExecutor(3) as pool:
+                done = list(pool.map(play, cases.items()))
+        for (name, case), r in zip(cases.items(), done):
+            if case is None:
+                check(f"example film, {name} (explain check)", "accepted", "accepted" if r.returncode == 0 else (r.stdout + r.stderr)[-300:], r.returncode == 0)
+            else:
+                hit = any(x.startswith("FAIL") and case[3] in x for x in r.stdout.splitlines())
+                check(f"film broken on purpose: {name} (explain check)", "refused", "refused" if hit and r.returncode == 1 else "accepted", hit and r.returncode == 1)
+        # the soundtrack: every impact heard at the second it was declared
+        from .explain_sound import SR, build
+        import wave
+        wav, at = tmp / "cues.wav", [.5, 1.25, 2.0, 2.6]
+        unknown = build(3.5, [{"t": t, "sound": s, "gain": 1} for t, s in zip(at, ("hit", "clack", "pop", "boom"))] + [{"t": 3, "sound": "nothing"}], None, wav)
+        with wave.open(str(wav)) as w:
+            e = np.abs(np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, 2).mean(1)).astype(float)
+        e = e[:len(e) // 240 * 240].reshape(-1, 240).max(1)
+        heard = [max(range(int(t * SR / 240) - 12, int(t * SR / 240) + 13), key=lambda i: e[i] - e[i - 2:i].max()) * 240 / SR for t in at]
+        check("impacts in the soundtrack (explain sound)", "each within 10 ms of its second, an unknown sound named", f"{[round(1000 * (a - b)) for a, b in zip(heard, at)]} ms; {unknown}", all(abs(a - b) <= .01 for a, b in zip(heard, at)) and unknown == ["nothing"])
+        from .explain_sound import REAL, RECORDED, _cue
+        takes = [x for v in RECORDED.values() for x in v]
+        bad = [x["file"] for x in takes if x["licence"] != "CC0-1.0" or not x["author"] or not x["page"] or not (REAL / x["file"]).is_file()]
+        bad += [p.name for p in REAL.glob("*.ogg") if p.name not in {x["file"] for x in takes}]
+        bad += [f"{s}: {len(x) / SR:.2f} s" for s in ("pencil", "scratch", "wind", "chalk") for d in (.05, 12) for x in [_cue(s, 1, d, 0)[0]] if abs(len(x) / SR - d) > .02 or not np.abs(x).max() > .01]
+        check("the recorded sounds (explain sound)", "each with its file, its author, its source and its licence; a lasting one as long as asked", f"{len(takes)} recordings; faults: {bad}", len(takes) > 30 and not bad)
+        # the voice: a recorded one (nothing to download), its words, its place in the film, and the faults that must be refused
+        def voiced():  # its own names: this long test shares its variables
+            from .explain_voice import speak, spread, words_of
+            d = tmp / "spoken"
+            shutil.copytree(kit, d, ignore=shutil.ignore_patterns("examples")); _playwright(d); (d / "voice" / "own").mkdir(parents=True)
+            for name, f in (("one", 300), ("two", 500)):
+                subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", f"sine=f={f}:d=1", "-af", "adelay=200,apad=pad_dur=0.2", str(d / "voice" / "own" / f"{name}.wav")], check=True)
+            speak({"provider": "files"}, [(x, "", d / "voice" / f"{x}.wav") for x in ("one", "two")], d)
+            from .explain_voice import QWEN, READY
+            lens = [subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(READY / f"{v}-fr.wav")], capture_output=True, text=True).stdout.strip() for v in QWEN]
+            check("the voices that are ready (explain voices)", "3 recordings of 2 to 8 s", ", ".join(lens), len(lens) == 3 and all(x and 2 < float(x) < 8 for x in lens))
+            W = words_of("Elle tombe : c’est l’automne !")
+            S = spread(W, [[.2, 1.2]])
+            check("words of a line (explain voice)", "4 words, signs kept, from 0.2 to 1.2 s, in order", f"{W}, {S[0][0]:.2f} → {S[-1][1]:.2f}", len(W) == 4 and W[1].endswith(":") and abs(S[0][0] - .2) < .01 and abs(S[-1][1] - 1.2) < .01 and all(a < b for a, b in S))
+            (d / "voice" / "voice.js").write_text("window.VOICE = " + json.dumps([{"id": x, "text": "Elle tombe : c’est l’automne !", "seconds": 1.4, "words": [[w, a, b] for w, (a, b) in zip(W, S)]} for x in ("one", "two")]))
+            (d / "page.html").write_text((d / "page.html").read_text().replace('<script src="film.js">', '<script src="voice/voice.js"></script><script src="film.js">'))
+            film = 'look({ bg: "#FFFFFF", ink: "#222222", accent: "#C4481F", font: "Arial" }); say("one", .5); %s film(%s, (t) => { disc(960, 400, 200, "#C4481F"); if (t > when("one", "automne")) disc(1400, 400, 90, "#222222"); captions(t); });'
+            faults = {"as it should be": ('say("two", 2.5);', 5, None), "two lines at once": ('say("two", 1.2);', 5, "one at a time"), "a line cut by the end": ('say("two", 2.5);', 3, "cut by the end"), "a line never said": ("", 5, "never said"), "a word that is not in the line": ('say("two", 2.5); when("two", "hiver");', 5, "does not say")}
+
+            def spoken(item):
+                e = tmp / f"spoken-{list(faults).index(item[0])}"; shutil.copytree(d, e, symlinks=True); (e / "film.js").write_text(film % item[1][:2])
+                return subprocess.run(["node", "check.mjs", "page.html"], cwd=e, env=_browser(), text=True, capture_output=True).stdout
+            with ThreadPoolExecutor(3) as pool:
+                for (name, (_, _, want)), r in zip(faults.items(), pool.map(spoken, faults.items())):
+                    check(f"film with a voice: {name} (explain check)", "accepted" if want is None else "refused", r[-300:] if want is None and "FAIL" in r else "accepted" if "FAIL" not in r else "refused", "FAIL" not in r and bool(r) if want is None else any(x.startswith("FAIL") and want in x for x in r.splitlines()))
+            build(5, [], {"bpm": 120, "ranges": [[0, 5]], "groove": "drive", "root": 55, "line": [0]}, wav, [(.5, d / "voice" / "one.wav"), (2.5, d / "voice" / "two.wav")])
+            with wave.open(str(wav)) as w:
+                x = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, 2).mean(1).astype(float)
+
+            def share(f, a, b):
+                q = np.abs(np.fft.rfft(x[int(a * SR):int(b * SR)] * np.hanning(int(b * SR) - int(a * SR)))); k = round(f * (b - a)); return float(np.sqrt((q[k - 3:k + 4] ** 2).sum() / (q ** 2).sum()))
+            got = [share(300, .8, 1.6), share(500, 2.8, 3.6), share(300, 3.9, 4.7)]
+            check("a voice over the music (explain sound)", "each line at its place, in front of the music", ", ".join(f"{v:.2f}" for v in got), got[0] > .7 and got[1] > .7 and got[2] < .3)
+
+        voiced()
+    except Exception as e:
+        check("explained films (explain)", "without error", f"error: {type(e).__name__}: {e}", False)
+
     # inspect: the cuts found, an incomplete grid refused at each step, and one line per cause in the report
     try:
         rv = tmp / "review"; shutil.rmtree(rv, ignore_errors=True)

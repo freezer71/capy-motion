@@ -1,6 +1,6 @@
 ---
 name: capy-motion
-description: Capy Motion — complete reverse engineering of a video (ad, explainer, motion design, reel, trailer, AI-generated video) from a URL (X, YouTube, Instagram, TikTok…) or a file — cutting, camera moves and animation curves, palette, typography and fonts, on-screen text, music (tempo, key, structure), sound effects, voice, picture/sound sync — measured frame by frame with a local toolbox (`capy`), then gathered into a reproduction blueprint precise enough to remake the video without the original, an analysis (why it works, style and references, a recipe transposable to another product), a compact export package (card, documentation, resources, ready-to-paste prompts for a coding agent, a video model or a music model) and, on request, a clean-room reproduction compared in numbers, or a transposition for another product (inventory of its resources, scenario to fill in, energy measurement, side-by-side review kit). Use it whenever the user wants to break down, reverse-engineer, analyze in detail or understand how a video is made, extract its style, storyboard, rhythm, music, font or animations, take inspiration from it for their own product, or reproduce it — even if they only say "analyze this video", "how was this made?", "why does this work?", "I want the same one for my product", "what font / music / style is this?", or paste a video link asking what makes it effective, or name "Capy Motion". Also use it to create and animate characters, real animals in their habitat, creatures or objects that come alive, and journeys over the Earth, the solar system and space.
+description: Capy Motion — complete reverse engineering of a video (ad, explainer, motion design, reel, trailer, AI-generated video) from a URL (X, YouTube, Instagram, TikTok…) or a file — cutting, camera moves and animation curves, palette, typography and fonts, on-screen text, music (tempo, key, structure), sound effects, voice, picture/sound sync — measured frame by frame with a local toolbox (`capy`), then gathered into a reproduction blueprint precise enough to remake the video without the original, an analysis (why it works, style and references, a recipe transposable to another product), a compact export package (card, documentation, resources, ready-to-paste prompts for a coding agent, a video model or a music model) and, on request, a clean-room reproduction compared in numbers, or a transposition for another product (inventory of its resources, scenario to fill in, energy measurement, side-by-side review kit). Use it whenever the user wants to break down, reverse-engineer, analyze in detail or understand how a video is made, extract its style, storyboard, rhythm, music, font or animations, take inspiration from it for their own product, or reproduce it — even if they only say "analyze this video", "how was this made?", "why does this work?", "I want the same one for my product", "what font / music / style is this?", or paste a video link asking what makes it effective, or name "Capy Motion". Also use it to create and animate characters, real animals in their habitat, creatures or objects that come alive, and journeys over the Earth, the solar system and space; and to explain something with a film ("why does…", "how does … work"): a place in volume invented for the subject, or flat animated diagrams and charts.
 ---
 
 # Capy Motion — video reverse engineering: you don't watch a video, you measure it
@@ -146,7 +146,21 @@ $CAPY world check <folder>             # planted feet, scenes drawn over their w
 $CAPY world render <folder> [piece]    # the film with its sound; one piece, or --stills, to look first
 ```
 
-### 10. Make a video from a package (the way back)
+### 10. Explain: a film that makes something understood
+
+Why a thing happens, how it works, what it is made of: follow `references/explain.md`. Invent a place for the subject (point of view, matter, light, journey) in `WORLD.md`, build it in volume, and let the camera show it; never a decorated diagram. Flat diagrams, charts, a hand that draws, a punchy post: `references/explain-flat.md`, when the user asks for that. Never invent a number: every chart carries its source. Someone on screen, in volume: model them in one skin and make them act with `references/volume-character.md` (Blender), and show the character alone before any film.
+
+```bash
+$CAPY explain init <folder> [--format 9:16]   # the stage and a bare film to replace (--genre calm|punch|story|notebook: the flat ones)
+$CAPY explain voices --lang fr -o <folder>/voice/samples   # a voice-over: ask the user which provider, let them listen and choose (references/explain.md, § 6)
+$CAPY explain voice <folder> --pick provider:voice   # the lines spoken, the second of every word
+$CAPY explain render <folder> --stills 0,2,5 --sheet   # look first: one numbered sheet
+$CAPY explain closeups <folder>        # every object alone, from four sides: gaps, floating parts
+$CAPY explain check <folder>           # every frame played: empty or flashing pictures, words cut, parts that float, a camera through a wall
+$CAPY explain render <folder>          # the film, with its sound
+```
+
+### 11. Make a video from a package (the way back)
 
 The other skill of this repository, `capy-remake`, does the reverse of steps 1 to 6: from an analysis or an export package and a free prompt, a new video. `/capy-remake <package> [prompt]`. Without a prompt it prepares a clean-room reproduction; with one, a transposition on the user's subject, and it stops after the scenario for the user's go. The mechanical part is a command of this toolbox:
 
@@ -210,10 +224,11 @@ It writes the production folder: render engine, brief for whoever makes the vide
 | Resources of a product: animations, images, fonts, colors, where they are used | `kit` | `INVENTORY.md`, sheets |
 | New characters in the same style, animated with verbs: humans, animals, dinosaurs, dragons, objects that come alive (a CV, a pencil, a logo) | `character` (`bricks`, `init`, `sheet`, `check`, `render`, `pose`) | a working folder; one sheet per character, the scene as a video, poses as transparent SVG or PNG |
 | Real animals in their habitat, a journey over the Earth, the solar system, a nebula, with sound | `world` (`init`, `species`, `check`, `sound`, `render`) | a working folder; one scene per place, the whole film; only what changed is rendered again |
+| A film that explains: a place invented for the subject, in volume; or flat: diagrams, charts with their sources | `explain` (`init`, `voices`, `voice`, `closeups`, `check`, `sound`, `render`) | a working folder; the film |
 | Cut out an animation or an image on a plain background | `cutout` | transparent PNG series, check sheet of the edge |
 | Fidelity of a reproduction | `compare` | scores per dimension, exhaustive check (frame by frame, motion, waveform), sheets and side-by-side video; `--all-frames` to review every frame |
 | What is already there: analyses, export packages, videos made from them | `list` | absolute paths, sizes, formats; `--json` |
-| Check the installation, quantify the precision | `selftest` | 59 checks on a synthetic video (54 without text reading), study, export, transposition, way back and review tools included |
+| Check the installation, quantify the precision | `selftest` | 97 checks on a synthetic video (a few less without text reading), study, export, transposition, way back and review tools included |
 
 Details of each command, options, limits: `references/tools.md`.
 
@@ -231,6 +246,12 @@ Details of each command, options, limits: `references/tools.md`.
 | Transposing for another product: resources, scenario, production, review | `references/transposition.md` |
 | Characters: creating, inventing, animating, checking the movement | `references/characters.md` |
 | Real animals in their habitat, journey over the Earth and out to the nebula, their sound | `references/world.md` |
+| Explaining with a film: inventing the world, light, matter, journey, voice, checks | `references/explain.md` |
+| A character in volume for such a film: one skin, rigged, lip sync, checks (Blender) | `references/volume-character.md` |
+| The flat films: which form for which idea, the kit, charts | `references/explain-flat.md` |
+| The same with impact: close camera, huge words, hits on the beat, sound | `references/explain-punch.md` |
+| The same as a story: people who act, a place, a wrong belief turned round | `references/explain-story.md` |
+| The same drawn by a hand on a page, step by step | `references/explain-notebook.md` |
 | Exact words to describe cuts, camera, animations, typography, sound | `references/vocabulary.md` |
 
 ## Ready-to-use templates

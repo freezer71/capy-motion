@@ -13,6 +13,8 @@
 | Mountain stream | DrTrumpet | CC0 |
 | [Cricket](https://commons.wikimedia.org/wiki/File:Acheta-domesticus-Stridulation.ogg) | Morray | CC BY 3.0 |
 
+**explain** (`explain.gif`, `explain.mp4`): built and animated with Capy Motion in 3D (three.js). The voice is synthesized on the computer. The sound effects are real recordings in the public domain (CC0), listed with their authors in [`skills/capy-motion/assets/sounds/README.md`](../skills/capy-motion/assets/sounds/README.md).
+
 **own-story.gif**: original story; its motion was measured on a [launch film](https://x.com/higgsfield_ai/status/2128999630969213057).
 
 **characters** (`characters.gif`, `characters.mp4`): drawn and animated with Capy Motion, without sound. The horse's gallop was read on Eadweard Muybridge's plates (1887, public domain). The sailor is a fictional character.

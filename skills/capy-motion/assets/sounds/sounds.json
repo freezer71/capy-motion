@@ -1,0 +1,449 @@
+{
+ "whoosh": [
+  {
+   "file": "whoosh-1.ogg",
+   "gain": 1.7,
+   "peak": 0.275,
+   "title": "Long, Medium Swish",
+   "author": "deleted_user_6479820",
+   "page": "https://freesound.org/s/395019/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "whoosh-2.ogg",
+   "gain": 1.7,
+   "peak": 0.055,
+   "title": "Swosh swoosh whoosh air sound, free, high quality",
+   "author": "qubodup",
+   "page": "https://freesound.org/people/qubodup/sounds/60026",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "whoosh-3.ogg",
+   "gain": 1.7,
+   "peak": 0.245,
+   "title": "whoosh 24",
+   "author": "qubodup",
+   "page": "https://freesound.org/s/60011/",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "thud": [
+  {
+   "file": "thud-1.ogg",
+   "gain": 0.8,
+   "peak": 0,
+   "title": "Wood slam 01",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "thud-2.ogg",
+   "gain": 0.715,
+   "peak": 0.005,
+   "title": "Hit 08",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "thud-3.ogg",
+   "gain": 0.681,
+   "peak": 0.015,
+   "title": "Wood hit 03",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-sfx-2",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "hit": [
+  {
+   "file": "hit-1.ogg",
+   "gain": 1.7,
+   "peak": 0.005,
+   "title": "Hit 07",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "hit-2.ogg",
+   "gain": 1.7,
+   "peak": 0,
+   "title": "Hit 06",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "hit-3.ogg",
+   "gain": 0.914,
+   "peak": 0,
+   "title": "VSH-50-thump-bright-plastic-slam-med",
+   "author": "newagesoup",
+   "page": "https://freesound.org/s/369107/",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "boom": [
+  {
+   "file": "boom-1.ogg",
+   "gain": 1.076,
+   "peak": 0.015,
+   "title": "Explosion 01",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/50-cc0-sci-fi-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "boom-2.ogg",
+   "gain": 0.427,
+   "peak": 0,
+   "title": "Bang 09",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "boom-3.ogg",
+   "gain": 0.468,
+   "peak": 0,
+   "title": "Cannon 02",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "clack": [
+  {
+   "file": "clack-1.ogg",
+   "gain": 1.7,
+   "peak": 0,
+   "title": "Slam 05",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "clack-2.ogg",
+   "gain": 1.7,
+   "peak": 0,
+   "title": "Slam 07",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-sfx",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "metal": [
+  {
+   "file": "metal-1.ogg",
+   "gain": 1.0,
+   "peak": 0.01,
+   "title": "Metal hit 03",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "metal-2.ogg",
+   "gain": 0.59,
+   "peak": 0,
+   "title": "VSH-24-knuckle-thump-metal pipe-long",
+   "author": "newagesoup",
+   "page": "https://freesound.org/s/369094/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "metal-3.ogg",
+   "gain": 0.895,
+   "peak": 0.055,
+   "title": "Metal 01",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-sfx-2",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "pop": [
+  {
+   "file": "pop-1.ogg",
+   "gain": 1.031,
+   "peak": 0,
+   "title": "Drop 002",
+   "author": "Kenney",
+   "page": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop-2.ogg",
+   "gain": 0.951,
+   "peak": 0,
+   "title": "Drop 004",
+   "author": "Kenney",
+   "page": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop-3.ogg",
+   "gain": 1.224,
+   "peak": 0.005,
+   "title": "Pop (made by DuffyBro)",
+   "author": "DuffyBro",
+   "page": "https://freesound.org/people/DuffyBro/sounds/319107",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "bubble": [
+  {
+   "file": "bubble-1.ogg",
+   "gain": 0.42,
+   "peak": 0.06,
+   "title": "Bubble 01",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "bubble-2.ogg",
+   "gain": 0.555,
+   "peak": 0.01,
+   "title": "Slime 16",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "bubble-3.ogg",
+   "gain": 0.714,
+   "peak": 0,
+   "title": "bubbles-03.aif",
+   "author": "kijjaz",
+   "page": "https://freesound.org/people/kijjaz/sounds/16738",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "splash": [
+  {
+   "file": "splash-1.ogg",
+   "gain": 1.7,
+   "peak": 0.02,
+   "title": "Medium Splash 1",
+   "author": "timgormly",
+   "page": "https://freesound.org/s/148317/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "splash-2.ogg",
+   "gain": 1.385,
+   "peak": 0.005,
+   "title": "Splash 01",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "splash-3.ogg",
+   "gain": 1.7,
+   "peak": 0,
+   "title": "Splash 14",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "ding": [
+  {
+   "file": "ding-1.ogg",
+   "gain": 1.7,
+   "peak": 0.025,
+   "title": "Bell 01",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-sfx",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "snap": [
+  {
+   "file": "snap-1.ogg",
+   "gain": 1.7,
+   "peak": 0,
+   "title": "Wood cracking 04",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "snap-2.ogg",
+   "gain": 1.7,
+   "peak": 0.005,
+   "title": "Wood cracking 02",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "snap-3.ogg",
+   "gain": 1.7,
+   "peak": 0,
+   "title": "Wood cracking 01",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "shatter": [
+  {
+   "file": "shatter-1.ogg",
+   "gain": 0.636,
+   "peak": 0,
+   "title": "Glass Break 001",
+   "author": "VSokorelos",
+   "page": "https://freesound.org/s/346173/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "shatter-2.ogg",
+   "gain": 0.83,
+   "peak": 0,
+   "title": "Breaking-Glass",
+   "author": "wjl",
+   "page": "https://freesound.org/s/267889/",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "click": [
+  {
+   "file": "click-1.ogg",
+   "gain": 1.7,
+   "peak": 0,
+   "title": "Switch 01",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-sfx",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "click-2.ogg",
+   "gain": 1.7,
+   "peak": 0.005,
+   "title": "Switch 01",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-sfx-2",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "click-3.ogg",
+   "gain": 1.7,
+   "peak": 0.005,
+   "title": "Switch 02",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/100-cc0-sfx-2",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "tick": [
+  {
+   "file": "tick-1.ogg",
+   "gain": 1.7,
+   "peak": 0,
+   "title": "Tick 001",
+   "author": "Kenney",
+   "page": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "page": [
+  {
+   "file": "page-1.ogg",
+   "gain": 1.7,
+   "peak": 0.08,
+   "title": "paper flip 1.wav",
+   "author": "gynation",
+   "page": "https://freesound.org/people/gynation/sounds/82377",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "page-2.ogg",
+   "gain": 1.7,
+   "peak": 0.075,
+   "title": "paper flip 3.wav",
+   "author": "gynation",
+   "page": "https://freesound.org/people/gynation/sounds/82379",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "pencil": [
+  {
+   "file": "pencil-1.ogg",
+   "gain": 1.7,
+   "peak": 0.01,
+   "title": "Writing_by_hand",
+   "author": "Albaaa3",
+   "page": "https://freesound.org/s/153150/",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "marker": [
+  {
+   "file": "marker-1.ogg",
+   "gain": 1.7,
+   "peak": 0.115,
+   "title": "Writing_whiteboard",
+   "author": "Albaaa3",
+   "page": "https://freesound.org/s/153143/",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "chalk": [
+  {
+   "file": "chalk-1.ogg",
+   "gain": 1.576,
+   "peak": 0,
+   "title": "Writing on black board1",
+   "author": "ta8keiteasy",
+   "page": "https://freesound.org/s/231454/",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "wind": [
+  {
+   "file": "wind-1.ogg",
+   "gain": 0.3,
+   "peak": 0.275,
+   "title": "Wind Gust",
+   "author": "crashoverride6",
+   "page": "https://freesound.org/people/crashoverride6/sounds/146932",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "wind-2.ogg",
+   "gain": 1.7,
+   "peak": 0.53,
+   "title": "Wind blowing through leaves",
+   "author": "chrillz3r",
+   "page": "https://freesound.org/s/336652/",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "riser": [
+  {
+   "file": "riser-1.ogg",
+   "gain": 1.7,
+   "peak": 4.835,
+   "title": "Scary Hits & Risers 001",
+   "author": "Xinematix",
+   "page": "https://freesound.org/people/Xinematix/sounds/396161",
+   "licence": "CC0-1.0"
+  }
+ ],
+ "scrape": [
+  {
+   "file": "scrape-1.ogg",
+   "gain": 0.175,
+   "peak": 0.105,
+   "title": "pan scraping",
+   "author": "lolamadeus",
+   "page": "https://freesound.org/s/144184/",
+   "licence": "CC0-1.0"
+  }
+ ]
+}

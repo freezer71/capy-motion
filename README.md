@@ -53,6 +53,22 @@ Sound: wind, splashes, the colony in the distance, no music.
 Format: 20 seconds, landscape. Opens on the penguins, ends on the Earth, no text.
 ```
 
+### Explain something with a film
+
+Ask why something happens or how it works. It invents a small world for the subject, in volume, with its light, its sounds and a voice, and lets the camera show the answer instead of drawing a diagram.
+
+<a href="showcase/explain.mp4"><img src="showcase/explain.gif" alt="A paper-craft night: a little bear points at the Moon hanging on a thread, the camera flies close to its craters, the Moon turns around a tiny Earth, then the Sun lights it from behind." width="100%"></a>
+
+<p align="center"><em><a href="showcase/explain.mp4">Watch the whole film, with its voice in French (39 s)</a></em></p>
+
+```text
+Use capy-motion to explain why the Moon changes shape, for children.
+Look: a paper and cardboard world at night, a Moon hanging on a thread, a little bear who watches it.
+Show it: the Sun lights one side, the Moon goes around us, we see more or less of the lit side.
+Voice: calm and warm, in French, short sentences. Sound: wind, soft hits, no music.
+Format: 40 seconds, landscape, a title at the start.
+```
+
 ### Borrow the rhythm of a video you like
 
 Give it a link. It measures the cuts, camera, colors, fonts, text, music and timing, then keeps the pace and the transitions for your own subject, images and words.
@@ -90,7 +106,7 @@ You rarely need their names: your agent picks the right one. You can also call t
 
 | Skill | What it does |
 |---|---|
-| `/capy-motion` | creates characters and nature films, takes videos apart |
+| `/capy-motion` | creates characters, nature films and films that explain, takes videos apart |
 | `/capy-remake` | makes a new video from one already taken apart, after you approve the scenario |
 | `/capy-check` | reviews a video in close-up: bodies, gestures, contacts, coherence |
 | `/capy-list` | shows your analyses and your videos, and where they are |
@@ -123,6 +139,7 @@ Analyses and the videos made from them go into `~/capy-motion/`.
 
 - **Watch the result yourself.** The agent cannot judge the rhythm in playback, the beauty of a movement or the sound, and it still misses some badly drawn faces.
 - **It draws, it does not film.** The style is illustration and motion design; even the realistic characters look like an animated film, not like a filmed person. Live footage inside a video is described, not remade.
+- **Voices made on your computer read clearly but do not act.** For a voice with real emotion, record one or use a paid voice service: the skill takes either.
 - **Tested on macOS (Apple Silicon)**, not on Linux or Windows.
 - **Long videos** (over two or three minutes) are slow to analyze.
 - **Other people's videos:** a remake is for learning. To publish, use your own story, brand and images.
@@ -130,10 +147,10 @@ Analyses and the videos made from them go into `~/capy-motion/`.
 ## Go further
 
 - [Every command of the toolbox](skills/capy-motion/references/tools.md)
-- [Characters](skills/capy-motion/references/characters.md) · [Nature, Earth and space](skills/capy-motion/references/world.md) · [The whole method](skills/capy-motion/SKILL.md)
+- [Characters](skills/capy-motion/references/characters.md) · [Nature, Earth and space](skills/capy-motion/references/world.md) · [Films that explain](skills/capy-motion/references/explain.md) · [The whole method](skills/capy-motion/SKILL.md)
 - [Credits of the films and sounds](showcase/CREDITS.md)
 
-Check your installation, in about a minute and a half (it must end on `69/69 checks passed`):
+Check your installation, in a few minutes (it must end on `97/97 checks passed`):
 
 ```bash
 ~/.claude/skills/capy-motion/scripts/capy.sh selftest
