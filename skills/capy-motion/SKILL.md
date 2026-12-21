@@ -228,7 +228,7 @@ It writes the production folder: render engine, brief for whoever makes the vide
 | Cut out an animation or an image on a plain background | `cutout` | transparent PNG series, check sheet of the edge |
 | Fidelity of a reproduction | `compare` | scores per dimension, exhaustive check (frame by frame, motion, waveform), sheets and side-by-side video; `--all-frames` to review every frame |
 | What is already there: analyses, export packages, videos made from them | `list` | absolute paths, sizes, formats; `--json` |
-| Check the installation, quantify the precision | `selftest` | 97 checks on a synthetic video (a few less without text reading), study, export, transposition, way back and review tools included |
+| Check the installation, quantify the precision | `selftest` | 98 checks on a synthetic video (a few less without text reading), study, export, transposition, way back and review tools included |
 
 Details of each command, options, limits: `references/tools.md`.
 

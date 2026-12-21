@@ -85,7 +85,7 @@ Most films that teach are better with someone speaking. **Ask the user**: with a
 | `piper` | this machine, free | many languages and voices, plainer; each voice has its own licence, linked beside its sample |
 | `system` | this machine, free | the voices of macOS: a draft; read Apple's terms before publishing |
 | `elevenlabs` | online, paid | key in `ELEVENLABS_API_KEY`, set by the user in their terminal, never typed in the conversation; the text is sent there |
-| `command` | anything else | a service or a tool of theirs: `"command": ["my-tts", "--voice", "{voice}", "--in", "{text_file}", "--out", "{out}"]` in `script.json` |
+| `command` | anything else | a service or a tool of theirs, set by the user in their own terminal (never in `script.json`, a project file does not run programs): `export CAPY_VOICE_COMMAND='["my-tts", "--voice", "{voice}", "--in", "{text_file}", "--out", "{out}"]'` |
 | `files` | their own voice | one recording per line, `voice/own/<id>.wav` (mp3, m4a…) |
 
 ```bash

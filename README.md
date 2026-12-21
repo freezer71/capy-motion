@@ -150,7 +150,7 @@ Analyses and the videos made from them go into `~/capy-motion/`.
 - [Characters](skills/capy-motion/references/characters.md) · [Nature, Earth and space](skills/capy-motion/references/world.md) · [Films that explain](skills/capy-motion/references/explain.md) · [The whole method](skills/capy-motion/SKILL.md)
 - [Credits of the films and sounds](showcase/CREDITS.md)
 
-Check your installation, in a few minutes (it must end on `97/97 checks passed`):
+Check your installation, in a few minutes (it must end on `98/98 checks passed`):
 
 ```bash
 ~/.claude/skills/capy-motion/scripts/capy.sh selftest

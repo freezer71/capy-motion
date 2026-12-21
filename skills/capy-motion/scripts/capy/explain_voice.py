@@ -208,6 +208,17 @@ def _apple() -> bool:
     return platform.system() == "Darwin" and platform.machine() == "arm64"
 
 
+def _command(cfg: dict) -> list | None:
+    """The command of the `command` provider is the user's, set in their own terminal; a project file never runs a program."""
+    if "command" in cfg:
+        die('voice: script.json may not hold a command, a project file must not run programs. Set it in your terminal instead: export CAPY_VOICE_COMMAND=\'["my-tts", "--voice", "{voice}", "--in", "{text_file}", "--out", "{out}"]\'')
+    raw = os.environ.get("CAPY_VOICE_COMMAND", "")
+    try:
+        return json.loads(raw) if raw else die('voice: the provider "command" needs CAPY_VOICE_COMMAND, a JSON list set in your terminal: export CAPY_VOICE_COMMAND=\'["my-tts", "--in", "{text_file}", "--out", "{out}"]\'')
+    except json.JSONDecodeError:
+        die("voice: CAPY_VOICE_COMMAND is not a JSON list")
+
+
 def _invented() -> Path:
     return capy_home() / "voices"
 
@@ -230,6 +241,8 @@ def _qwen(voice: str, lang: str) -> dict:
         die("qwen runs on Apple Silicon only: choose another provider")
     l2 = lang[:2].lower()
     language = QWEN_LANG.get(l2) or die(f"qwen does not speak {lang}. Languages: {', '.join(QWEN_LANG)}")
+    if not re.fullmatch(r"[a-z0-9-]+", voice or ""):
+        die(f"qwen: {voice!r} is not a voice name (small letters, digits, -)")
     own = _invented() / f"{voice}.json"
     if voice not in QWEN and not own.is_file():
         die(f"qwen: no voice called {voice}. Ready: {', '.join(QWEN)}; or invent one: capy explain voices --lang {l2} --provider qwen --describe {voice}=\"…\"")
@@ -343,8 +356,8 @@ def speak(cfg: dict, jobs: list[tuple[str, str, Path]], folder: Path | None = No
                 if r.returncode:
                     die(f"voice: {r.stderr.strip()[-300:]}")
         elif p == "command":
-            c = cfg.get("command")
-            if not isinstance(c, list) or not any("{out}" in x for x in c) or not any("{text}" in x or "{text_file}" in x for x in c):
+            c = _command(cfg)
+            if not isinstance(c, list) or not all(isinstance(x, str) for x in c) or not any("{out}" in x for x in c) or not any("{text}" in x or "{text_file}" in x for x in c):
                 die('voice: "command" is a list, with {out} and {text} or {text_file}: ["my-tts", "--voice", "{voice}", "--in", "{text_file}", "--out", "{out}"]')
             for i, (_, text, _) in enumerate(jobs):
                 (tmp / f"{i}.txt").write_text(text)
@@ -446,7 +459,7 @@ def cmd_voice(folder: Path, args):
 
     def mark(i, text, say):
         own = [str(x.stat().st_mtime_ns) for x in sorted((d / "own").glob(f"{i}.*"))] if cfg["provider"] == "files" else []
-        return hashlib.sha256(json.dumps([cfg.get(k) for k in ("provider", "voice", "lang", "speed", "model", "command")] + [text, say, own]).encode()).hexdigest()[:16]
+        return hashlib.sha256(json.dumps([cfg.get(k) for k in ("provider", "voice", "lang", "speed", "model")] + [os.environ.get("CAPY_VOICE_COMMAND", "") if cfg.get("provider") == "command" else None] + [text, say, own]).encode()).hexdigest()[:16]
     todo = [x for x in lines if args.again or old.get(x[0], {}).get("mark") != mark(*x) or not (d / f"{x[0]}.wav").is_file()]
     if todo:
         if cfg["provider"] == "elevenlabs":

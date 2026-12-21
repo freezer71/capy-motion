@@ -1279,6 +1279,19 @@ def cmd_selftest(args):
     except Exception as e:
         check("long read without freezing (millisecond timestamps)", "without error", f"error: {type(e).__name__}: {e}", False)
 
+    # a project file never runs a program nor writes outside the voices folder
+    try:
+        from . import explain_voice as ev
+        refused = []
+        for name, cfg in (("a command in script.json", {"provider": "command", "command": ["touch", "x"]}), ("a voice name that climbs out", {"provider": "qwen", "voice": "../../x"})):
+            try:
+                ev._command(cfg) if cfg["provider"] == "command" else ev._qwen(cfg["voice"], "fr")
+            except SystemExit:
+                refused.append(name)
+        check("voice settings that a project cannot abuse", "a command in script.json and a voice name with ../ both refused", "refused: " + (", ".join(refused) or "none"), len(refused) == 2)
+    except Exception as e:
+        check("voice settings that a project cannot abuse", "without error", f"error: {type(e).__name__}: {e}", False)
+
     # the help of each command: a "%" not doubled in a help text makes `capy <command> --help` fail
     try:
         import argparse
